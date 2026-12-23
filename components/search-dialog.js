@@ -34,8 +34,22 @@ export default function SearchDialog({ lang, t, onClose }) {
     if (!d.open) d.showModal();
     const root = document.documentElement;
     root.classList.add("no-scroll");
+    // Le clavier d'un téléphone recouvre la page sans la redimensionner (iOS) : la liste
+    // s'arrête au-dessus de lui.
+    const view = window.visualViewport;
+    const fit = () => {
+      d.style.setProperty("--vh", `${Math.round(view.height)}px`);
+      d.style.setProperty("--vt", `${Math.round(view.offsetTop)}px`);
+    };
+    if (view) {
+      fit();
+      view.addEventListener("resize", fit);
+      view.addEventListener("scroll", fit);
+    }
     return () => {
       live = false;
+      view?.removeEventListener("resize", fit);
+      view?.removeEventListener("scroll", fit);
       root.classList.remove("no-scroll");
     };
   }, [lang]);

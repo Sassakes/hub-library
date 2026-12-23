@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import postcss from "postcss";
 import { dict } from "../lib/i18n-dict.js";
 import { LANGS, resolveLang } from "../lib/i18n-constants.js";
 import { LESSONS, TRACKS, docTitle, isAutoTitle, pathOf, slugOf, trackName } from "../lib/curriculum.js";
@@ -187,6 +188,27 @@ test("les légendes de l'accueil décrivent bien les bougies dessinées", () => 
     assert.match(dict[l].readings.flow[1], /980/);
     assert.match(dict[l].readings.footprint[1], /914/);
   }
+});
+
+/* ── Téléphone et tablette ── */
+
+test("chaque figure a son cadre défilant, sauf l'icône d'un bouton", () => {
+  const m = `<h1>T</h1><section><h2>A</h2><figure class="figure"><svg viewBox="0 0 900 300"><text>x</text></svg><figcaption>L</figcaption></figure><button><svg viewBox="0 0 16 16"></svg></button></section>`;
+  const { body } = buildLesson(m, { lang: "fr", slug: "x" });
+  assert.equal(body.match(/class="fx"/g)?.length, 1);
+  assert.match(body, /<div class="fx"><svg viewBox="0 0 900 300">/);
+});
+
+test("au doigt : aucun survol ne reste collé, aucune marge d'ancre comptée deux fois, champs de 16 px", () => {
+  for (const f of ["app/site.css", "app/lesson.css", "app/(admin)/admin/admin.css"]) {
+    postcss.parse(readFileSync(f, "utf8")).walkRules(/:hover/, (r) => {
+      let p = r.parent;
+      while (p && !/hover: hover/.test(p.params || "")) p = p.parent;
+      assert.ok(p, `${f} : ${r.selector} hors de (hover: hover)`);
+    });
+  }
+  assert.doesNotMatch(readFileSync("app/site.css", "utf8"), /scroll-padding-top/);
+  assert.match(readFileSync("app/(admin)/admin/admin.css", "utf8"), /pointer: coarse[\s\S]*font-size: 16px/);
 });
 
 /* ── La recherche ── */

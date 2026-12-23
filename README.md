@@ -24,7 +24,8 @@ fichier envoyé.
 | `lib/lesson.js` | un module → une leçon ; les retouches de dessin (`RETOUCHES`) |
 | `lib/glossary.js` | les sigles et leur définition |
 | `lib/i18n-dict.js` | tous les textes du site |
-| `lib/fit-text.js` | grandit les textes d'une figure autant qu'elle le permet, mesuré dans la page |
+| `lib/fit-text.js` | règle une figure à l'écran : textes agrandis, marges vides rendues au dessin, défilement si besoin |
+| `lib/tips.js` | la bulle d'un sigle (souris, clavier, doigt) |
 | `lib/progress.js` | la progression, gardée sur l'appareil (`localStorage.gexHub`), jamais envoyée |
 | `app/site.css`, `app/lesson.css` | l'habillage ; `app/(admin)/admin/admin.css` pour l'admin |
 

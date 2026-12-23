@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { FONTS } from "@/app/fonts";
 import { LANGS } from "@/lib/i18n-constants";
 
-export const viewport = { themeColor: "#07070a", colorScheme: "dark" };
+// `cover` : la page va jusqu'aux bords d'un téléphone couché ; .wrap tient son texte à
+// l'écart de l'encoche.
+export const viewport = { themeColor: "#07070a", colorScheme: "dark", viewportFit: "cover" };
 
 // Les quatre langues sont connues ; leurs pages se fabriquent à la première visite
 // puis se servent toutes faites (le contenu vient du stockage, pas du dépôt).

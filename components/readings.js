@@ -10,6 +10,18 @@ import { useRef, useState } from "react";
 export default function Readings({ items, label, cta, sample, children }) {
   const [on, setOn] = useState(0);
   const refs = useRef([]);
+  const start = useRef(null);
+
+  // Au doigt, on passe d'une lecture à l'autre en balayant le graphique.
+  function onTouchEnd(e) {
+    const a = start.current;
+    const b = e.changedTouches[0];
+    start.current = null;
+    if (!a) return;
+    const dx = b.clientX - a.x;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(b.clientY - a.y) * 1.6) return;
+    setOn((i) => Math.min(items.length - 1, Math.max(0, i + (dx < 0 ? 1 : -1))));
+  }
 
   function onKey(e) {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -40,11 +52,26 @@ export default function Readings({ items, label, cta, sample, children }) {
           </button>
         ))}
       </div>
-      <div className="rd-plot" id="rd-panel" role="tabpanel" aria-labelledby={`rd-${item.key}`}>
+      <div
+        className="rd-plot"
+        id="rd-panel"
+        role="tabpanel"
+        aria-labelledby={`rd-${item.key}`}
+        aria-describedby={`rd-text-${item.key}`}
+        onTouchStart={(e) => (start.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null)}
+        onTouchEnd={onTouchEnd}
+      >
         {children}
       </div>
       <figcaption className="rd-cap">
-        <p aria-live="polite">{item.text}</p>
+        {/* les quatre textes occupent la même case : la plus longue fixe la hauteur, rien ne saute */}
+        <div className="rd-texts">
+          {items.map((it, i) => (
+            <p key={it.key} id={`rd-text-${it.key}`} className={i === on ? "on" : ""}>
+              {it.text}
+            </p>
+          ))}
+        </div>
         <a className="link" href={item.href}>
           {cta}
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">

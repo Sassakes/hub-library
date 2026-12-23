@@ -20,6 +20,7 @@ export default function Nav({ lang, paths, t, appUrl, here }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(null); // null | "menu" | "lang" | "search"
   const [admin, setAdmin] = useState(false);
+  const [keys, setKeys] = useState("Ctrl K");
   const ref = useRef(null);
   const langBtn = useRef(null);
   const menuBtn = useRef(null);
@@ -36,6 +37,10 @@ export default function Nav({ lang, paths, t, appUrl, here }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     setAdmin(/(?:^|;\s*)hub_admin=1/.test(document.cookie));
+    if (/Mac/.test(navigator.platform)) setKeys("\u2318 K");
+    // iOS ne montre l'état « pressé » (:active) que si la page écoute le toucher.
+    const touched = () => {};
+    document.addEventListener("touchstart", touched, { passive: true });
     const onKey = (e) => {
       const typing = /^(input|textarea|select)$/i.test(e.target?.tagName || "");
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
@@ -45,6 +50,7 @@ export default function Nav({ lang, paths, t, appUrl, here }) {
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      document.removeEventListener("touchstart", touched);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
     };
@@ -111,7 +117,7 @@ export default function Nav({ lang, paths, t, appUrl, here }) {
               <path d="M10.4 10.4L14 14" />
             </svg>
             <span>{t.search}</span>
-            <kbd>Ctrl K</kbd>
+            <kbd>{keys}</kbd>
           </button>
           <div className="nav-lang">
             <button ref={langBtn} type="button" aria-expanded={open === "lang"} aria-controls="lang-menu" aria-label={`${t.language}, ${LANG_META[lang].name}`} onClick={() => setOpen(open === "lang" ? null : "lang")}>

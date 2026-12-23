@@ -9,8 +9,8 @@
 
 .read {
   position: fixed;
-  inset: 64px 0 auto;
-  z-index: 49;
+  inset: calc(64px + env(safe-area-inset-top)) 0 auto;
+  z-index: 51;
   height: 2px;
   background: var(--light);
   transform: scaleX(var(--p, 0));
@@ -54,8 +54,10 @@
 .lh nav a {
   transition: color 0.18s;
 }
-.lh nav a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .lh nav a:hover {
+    color: var(--text);
+  }
 }
 .lh h1 {
   max-width: 880px;
@@ -162,8 +164,10 @@
 [data-toc] a[aria-current] {
   color: var(--text);
 }
-[data-toc] li a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  [data-toc] li a:hover {
+    color: var(--text);
+  }
 }
 .lb > aside .link {
   margin-top: 18px;
@@ -185,7 +189,7 @@
   align-items: center;
   gap: 12px;
   min-height: 48px;
-  padding: 0 24px;
+  padding: 0 max(var(--gut), env(safe-area-inset-right)) 0 max(var(--gut), env(safe-area-inset-left));
   font-size: 14.5px;
   cursor: pointer;
   list-style: none;
@@ -212,7 +216,8 @@
 .tocm ol {
   max-height: 60dvh;
   overflow-y: auto;
-  padding: 2px 24px 14px;
+  overscroll-behavior: contain;
+  padding: 2px max(var(--gut), env(safe-area-inset-right)) 14px max(var(--gut), env(safe-area-inset-left));
 }
 .tocm li a {
   padding: 10px 0;
@@ -274,8 +279,10 @@
   text-decoration-color: rgba(255, 255, 255, 0.24);
   text-underline-offset: 4px;
 }
-.fin-nav a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .fin-nav a:hover {
+    color: var(--text);
+  }
 }
 .gf {
   position: sticky;
@@ -442,15 +449,17 @@
   color: var(--text);
   border: 0;
 }
-.lesson a:not(.gl-more) {
+.lesson a {
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.3);
   text-underline-offset: 4px;
   transition: text-decoration-color 0.18s;
 }
-.lesson a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .lesson a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 .lesson code {
   padding: 2px 6px;
@@ -485,6 +494,34 @@
   border-radius: var(--r);
   background: linear-gradient(180deg, #0f0f15, #0b0b10);
   box-shadow: inset 0 0 0 1px var(--line);
+}
+/* Une figure ou un tableau plus large que l'écran défile dans son cadre, et un
+   fondu le dit du côté où il en reste (components/lesson-runtime.js). */
+.lesson :is(.fx, .table, .formula) {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  --l: 0px;
+  --r2: 0px;
+}
+.lesson :is(.fx, .table, .formula)::-webkit-scrollbar {
+  display: none;
+}
+.lesson :is(.fx, .table)[data-left] {
+  --l: 32px;
+}
+.lesson :is(.fx, .table)[data-right] {
+  --r2: 44px;
+}
+.lesson :is(.fx, .table):is([data-left], [data-right]) {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r2)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r2)), transparent);
+}
+/* Les barres d'une figure grandissent depuis leur propre bord. Sans cela, « right » était
+   le bord du dessin entier : elles arrivaient de l'autre côté. Une origine écrite en
+   pixels, elle, se compte bien dans le dessin. */
+.lesson svg :is(.gbar, .hbar, .ice):not([style*="px"]) {
+  transform-box: fill-box;
 }
 .lesson .intro > :first-child {
   margin-top: 0;
@@ -539,9 +576,11 @@
   flex: none;
   width: 14px;
 }
-.lesson .replay:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.09);
+@media (hover: hover) {
+  .lesson .replay:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.09);
+  }
 }
 .lesson .replay:active {
   transform: scale(0.985);
@@ -815,10 +854,6 @@
 
 .lesson .table {
   margin-top: 26px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 .lesson table {
   width: 100%;
@@ -857,8 +892,10 @@
   font-weight: 500;
   color: var(--text);
 }
-.lesson tr:hover td {
-  background: none;
+@media (hover: hover) {
+  .lesson tr:hover td {
+    background: none;
+  }
 }
 .lesson :is(.ok, .ko, .mid) {
   font-weight: 500;
@@ -867,73 +904,58 @@
 /* ── Sigles ── */
 
 .lesson .gl {
-  position: relative;
   cursor: help;
   text-decoration: underline dotted;
   text-decoration-color: rgba(233, 185, 73, 0.8);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
   white-space: nowrap;
+  -webkit-touch-callout: none;
 }
+.lesson .gl.on {
+  color: var(--text);
+  text-decoration-color: var(--gold);
+}
+/* le texte de la bulle attend ici ; lib/tips.js le montre dans .tip */
 .lesson .gl-pop {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 10px);
-  z-index: 30;
+  display: none;
+}
+.tip {
+  position: fixed;
+  z-index: 60;
   width: max-content;
-  max-width: min(320px, calc(100vw - 32px));
+  max-width: min(330px, calc(100vw - 24px));
   padding: 13px 15px;
   border-radius: var(--r-float);
   background: #1b1b22;
   box-shadow:
     inset 0 0 0 1px var(--line-2),
     0 18px 50px -12px #000;
-  font-size: 14.5px;
-  font-weight: 400;
+  font-size: 15px;
   line-height: 1.5;
-  letter-spacing: 0;
-  text-align: left;
-  white-space: normal;
   color: #cfcfd6;
-  display: none;
-  transform: translate(calc(-50% + var(--dx, 0px)), 0);
   transition: opacity 0.14s var(--ease);
 }
-.lesson .gl.below .gl-pop {
-  bottom: auto;
-  top: calc(100% + 10px);
+@starting-style {
+  .tip:not([hidden]) {
+    opacity: 0;
+  }
 }
-/* le passage de la souris entre le sigle et sa bulle */
-.lesson .gl-pop::before {
-  content: "";
-  position: absolute;
-  inset: -12px 0;
-  z-index: -1;
-}
-.lesson .gl-pop b {
+.tip b {
   display: block;
   margin-bottom: 2px;
   font-weight: 500;
   color: var(--text);
 }
-.lesson .gl-more {
-  display: inline-block;
-  margin-top: 8px;
+.tip a {
+  display: block;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 6px 0;
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.35);
   text-underline-offset: 3px;
-}
-.lesson .gl:is(:hover, :focus-visible, .on) .gl-pop {
-  display: block;
-}
-@starting-style {
-  .lesson .gl:is(:hover, :focus-visible, .on) .gl-pop {
-    opacity: 0;
-  }
-}
-.lesson .gl:hover {
-  z-index: 31;
 }
 
 /* ── Glossaire ── */
@@ -1036,8 +1058,10 @@
 .lesson .pbtn::before {
   content: none;
 }
-.lesson .pbtn:hover {
-  background: var(--tile-hi);
+@media (hover: hover) {
+  .lesson .pbtn:hover {
+    background: var(--tile-hi);
+  }
 }
 .lesson .pbtn:active {
   background: var(--tile-press);
@@ -1126,7 +1150,7 @@
   margin-top: 10px;
 }
 
-/* ── Écrans plus étroits ── */
+/* ── Tablette et téléphone ── */
 
 @media (max-width: 1020px) {
   .lb {
@@ -1144,54 +1168,170 @@
   .lesson .chapter {
     scroll-margin-top: 134px;
   }
+  .lesson .term {
+    scroll-margin-top: 188px;
+  }
   .gf {
     top: 124px;
   }
 }
+/* Tablette debout : la lecture garde une largeur de page de livre, les figures et les
+   tableaux prennent toute la place. */
+@media (min-width: 761px) and (max-width: 1020px) {
+  .lesson,
+  .lb .lh-lead {
+    font-size: 18px;
+  }
+  .lb .lh-lead {
+    font-size: 19px;
+  }
+}
 @media (max-width: 760px) {
   .lesson {
-    font-size: 16.5px;
-  }
-  .lesson :is(.figure, .hero-chart, .chart-wrap) {
-    margin-inline: -20px;
-    padding: 18px 16px;
-    border-radius: 0;
-    box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
-  }
-  /* Une figure a des textes de 10 px pour 900 de large : au téléphone, elle garde une
-     taille lisible et défile sous le doigt, au lieu de rapetisser. */
-  .lesson :is(.figure, .hero-chart) > svg[viewBox] {
-    width: 840px;
-    max-width: none;
-  }
-  .lesson :is(.figure, .hero-chart) {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .lesson :is(.figure, .hero-chart) > :is(figcaption, .replay) {
-    position: sticky;
-    left: 0;
-    max-width: calc(100vw - 32px);
+    font-size: 17px;
   }
   .lesson .rules {
     grid-template-columns: minmax(0, 1fr);
   }
-  .lesson .table table {
-    min-width: 560px;
+  /* deux colonnes tiennent ; au-delà, le tableau défile plutôt que d'écraser ses mots */
+  .lesson table:has(tr > :nth-child(3)) {
+    min-width: 520px;
+  }
+  .lesson table:has(tr > :nth-child(4)) {
+    min-width: 640px;
+  }
+  .lesson table:has(tr > :nth-child(5)) {
+    min-width: 740px;
+  }
+}
+@media (max-width: 620px) {
+  /* bord à bord : chaque pixel compte pour une figure */
+  .lesson :is(.figure, .hero-chart, .chart-wrap) {
+    margin-inline: calc(var(--gut) * -1) !important;
+    padding: 16px 0 18px;
+    border-radius: 0;
+    box-shadow:
+      inset 0 1px 0 var(--line),
+      inset 0 -1px 0 var(--line);
+  }
+  .lesson :is(.figure, .hero-chart, .chart-wrap) > .fx {
+    padding-inline: 10px;
+  }
+  .lesson :is(.figure, .hero-chart, .chart-wrap) > :is(figcaption, .chart-head) {
+    padding-inline: var(--gut);
+  }
+  .lesson .replay {
+    margin-left: var(--gut);
+  }
+  .lesson :is(.card, .panel, .fcard, .rule, .pcard) {
+    padding: 18px;
+  }
+  .lesson .panel:has(.fig) > .fx {
+    margin-inline: -18px;
+    padding-inline: 8px;
+  }
+  /* un tableau qui défile va jusqu'au bord de l'écran */
+  .lesson .table:not(.fits) {
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut);
   }
   .lesson :is(.callout, .call, .defline, .caveat, .why, .detail) {
     padding: 18px;
   }
   .lesson .phases {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
-  .tocm summary,
-  .tocm ol {
-    padding-inline: 20px;
+  .lesson .pbtn {
+    padding: 12px 10px;
+  }
+  .lesson .pbtn .nm {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .lesson .pbtn .ph {
+    display: none;
+  }
+  .lesson .measures .m {
+    display: grid;
+    gap: 0;
+  }
+  .lesson .calc {
+    padding: 4px 16px;
+    font-size: 13.5px;
+  }
+  .lesson .calc .row {
+    gap: 12px;
+  }
+  .lesson .calc .row .val {
+    text-align: right;
+    white-space: nowrap;
   }
   .fin-row .btn {
     width: 100%;
+  }
+  .fin-nav {
+    display: grid;
+  }
+}
+/* Au doigt : 44 px pour tout ce qui se touche. */
+@media (pointer: coarse) {
+  .lesson .replay,
+  .lesson .toggle button {
+    min-height: 44px;
+    padding-inline: 16px;
+  }
+  .tocm li a,
+  .fin-nav a {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+  }
+  .fin-nav a {
+    display: flex;
+  }
+  .lh nav a {
+    display: inline-block;
+    min-width: 44px;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+  .lb > aside li a {
+    padding: 9px 0;
+  }
+  .fin-row .plain {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+}
+/* Téléphone couché : l'écran est bas. La barre part avec la page, seul le sommaire reste. */
+@media (max-height: 500px) and (max-width: 1020px) {
+  .read,
+  .tocm {
+    top: 0;
+  }
+  .tocm summary {
+    min-height: 44px;
+  }
+  .tocm ol {
+    max-height: calc(100dvh - 60px);
+    columns: 2;
+    column-gap: 32px;
+  }
+  .tocm li {
+    break-inside: avoid;
+  }
+  .lh {
+    padding-top: 88px;
+  }
+  .lesson .chapter {
+    scroll-margin-top: 68px;
+  }
+  .lesson .term {
+    scroll-margin-top: 72px;
+  }
+  .gf {
+    position: static;
   }
 }
 @media (prefers-reduced-motion: reduce) {

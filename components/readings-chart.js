@@ -1,6 +1,6 @@
 // Le graphique de l'accueil : une séance NQ d'exemple, lue de quatre façons.
-// Rendu serveur, en deux tailles (large, étroit) : jamais un texte rétréci au
-// téléphone. Les quatre calques sont dans la page ; `data-on` sur le cadre
+// Rendu serveur, en trois tailles (ordinateur, tablette, téléphone) : jamais un texte
+// rétréci. Les quatre calques sont dans la page ; `data-on` sur le cadre
 // (components/readings.js) dit lequel se voit.
 import { CANDLES, CELLS, LEVELS, STRIKES, SWEEP } from "@/lib/readings-data";
 
@@ -9,11 +9,15 @@ const LO = 24928;
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
-export function ReadingsChart({ wide, labels: t, fmt }) {
-  const W = wide ? 1120 : 360;
-  const H = wide ? 440 : 420;
+const SIZES = { wide: [1120, 440], mid: [700, 420], narrow: [360, 420] };
+
+/** `size` : wide (ordinateur), mid (tablette), narrow (téléphone). */
+export function ReadingsChart({ size = "wide", labels: t, fmt }) {
+  const [W, H] = SIZES[size];
+  const wide = size !== "narrow";
+  const full = size === "wide";
   const top = 14;
-  const axis = wide ? 64 : 46;
+  const axis = full ? 64 : wide ? 54 : 46;
   const pane = wide ? 74 : 66;
   const priceH = H - top - pane - 26;
   const plotW = W - axis;
@@ -27,9 +31,9 @@ export function ReadingsChart({ wide, labels: t, fmt }) {
   const dh = (d) => r1((Math.abs(d) / maxD) * (pane / 2 - 4));
 
   // Le footprint : un panneau posé dans le vide sous la hausse.
-  const cw = wide ? 74 : 52;
+  const cw = full ? 74 : wide ? 62 : 52;
   const ch = wide ? 19 : 17;
-  const fx = wide ? x(28) : x(21);
+  const fx = full ? x(28) : wide ? x(24) : x(21);
   const fy = wide ? y(25018) : y(25020);
   const fw = cw * 2 + (wide ? 66 : 50);
   const priceCol = fw - cw * 2;
@@ -52,7 +56,7 @@ export function ReadingsChart({ wide, labels: t, fmt }) {
   );
 
   return (
-    <svg className={wide ? "rc wide" : "rc narrow"} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+    <svg className={`rc ${size}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
       {grid.map((p) => (
         <g key={p}>
           <line x1="0" x2={plotW} y1={y(p)} y2={y(p)} className="rc-grid" />
@@ -66,7 +70,7 @@ export function ReadingsChart({ wide, labels: t, fmt }) {
       {/* gamma par strike, derrière les bougies */}
       <g className="rc-layer gamma">
         {STRIKES.map(([p, g]) => {
-          const w = r1((Math.abs(g) / 100) * (wide ? 190 : 84));
+          const w = r1((Math.abs(g) / 100) * (full ? 190 : wide ? 130 : 84));
           return <rect key={p} x={r1(plotW - w)} y={y(p) - (wide ? 5 : 4)} width={w} height={wide ? 10 : 8} rx="1.5" className={g > 0 ? "rc-pos" : "rc-neg"} />;
         })}
       </g>

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fitText } from "@/lib/fit-text";
+import { fitFigure } from "@/lib/fit-text";
+import { glossaryTips } from "@/lib/tips";
 
 /**
- * Ce qui vit dans une leçon : les figures qui se jouent à l'écran, « Rejouer »,
+ * Ce qui vit dans une leçon : les figures (jouées à l'écran, réglées à sa largeur),
  * les bulles des sigles, le chapitre courant, la progression. Le contenu, lui,
  * est du HTML servi tel quel : sans JavaScript, la leçon se lit en entier.
  */
@@ -41,63 +42,75 @@ export function LessonRuntime({ slug, chapters }) {
       scene.classList.add("play");
     });
 
-    // Les textes d'une figure se règlent avant qu'elle n'arrive à l'écran.
-    const fit = new IntersectionObserver(
-      (es) => {
-        for (const e of es) {
-          if (!e.isIntersecting) continue;
-          fit.unobserve(e.target);
-          e.target.dataset.fit = fitText(e.target);
-        }
-      },
-      { rootMargin: "900px 0px" }
-    );
-    // Les polices d'abord : la largeur d'un texte en dépend.
-    document.fonts.ready.then(() => root.querySelectorAll("svg[viewBox]").forEach((s) => !s.closest("button") && fit.observe(s)));
-    off.push(() => fit.disconnect());
-
-    // Ce qui défile de côté (un tableau, une figure au téléphone) se défile aussi au clavier.
-    const reach = () =>
-      root.querySelectorAll(".table, .figure, .hero-chart, .formula").forEach((el) => {
-        if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
-        else el.removeAttribute("tabindex");
-      });
-    reach();
-    on(window, "resize", reach, { passive: true });
-
-    // ── Bulles des sigles : recadrées au bord, ouvertes au toucher ──
-    const place = (g) => {
-      const pop = g?.querySelector(".gl-pop");
-      if (!pop) return;
-      pop.style.setProperty("--dx", "0px");
-      const r = pop.getBoundingClientRect();
-      const w = document.documentElement.clientWidth;
-      const dx = r.left < 12 ? 12 - r.left : r.right > w - 12 ? w - 12 - r.right : 0;
-      pop.style.setProperty("--dx", `${dx}px`);
-      g.classList.toggle("below", g.getBoundingClientRect().top - pop.offsetHeight < 80);
+    // ── Figures et tableaux : réglés à la largeur de l'écran, puis à chaque rotation ──
+    // Ce qui déborde défile de côté : un fondu le dit, et le clavier y accède.
+    const side = root.querySelectorAll(".fx, .table, .formula");
+    const edges = (el) => {
+      const max = el.scrollWidth - el.clientWidth;
+      const more = max > 2;
+      el.classList.toggle("fits", !more);
+      el.toggleAttribute("data-left", more && el.scrollLeft > 4);
+      el.toggleAttribute("data-right", more && el.scrollLeft < max - 4);
+      if (more) el.tabIndex = 0;
+      else el.removeAttribute("tabindex");
     };
-    const shut = (but) => root.querySelectorAll(".gl.on").forEach((g) => g !== but && g.classList.remove("on"));
-    on(root, "pointerover", (e) => place(e.target.closest?.(".gl")));
-    on(root, "focusin", (e) => place(e.target.closest?.(".gl")));
-    on(document, "click", (e) => {
-      if (e.target.closest?.(".gl-more")) return;
-      const g = e.target.closest?.(".gl");
-      shut(g);
-      if (g && e.pointerType === "touch") {
-        g.classList.toggle("on");
-        place(g);
+    side.forEach((el) => on(el, "scroll", () => edges(el), { passive: true }));
+
+    // Une figure se règle quand son cadre prend une largeur : au chargement, écran tourné,
+    // ou quand l'onglet qui la cachait s'ouvre.
+    const wide = new WeakMap();
+    const queue = new Set();
+    let moved = false; // la page a défilé
+    let led = false; // … et c'est le lecteur qui la mène
+    let busy = false;
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) on(window, type, () => (led = true), { passive: true });
+    const settle = () => {
+      const until = performance.now() + 10;
+      for (const el of queue) {
+        queue.delete(el);
+        const pad = getComputedStyle(el);
+        const room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+        const svg = el.querySelector("svg");
+        if (svg) fitFigure(svg, room);
+        edges(el);
+        if (performance.now() > until) break;
       }
+      if (queue.size) return void requestAnimationFrame(settle);
+      busy = false;
+      // Une ancre dans l'adresse : les figures d'au-dessus ont changé de hauteur, on y revient.
+      if (led || location.hash.length < 2) return;
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    const ro = new ResizeObserver((es) => {
+      for (const { target: el } of es) {
+        const w = el.clientWidth;
+        if (!w || Math.abs(w - (wide.get(el) || 0)) < 8) continue;
+        wide.set(el, w);
+        if (el.matches(".fx")) queue.add(el);
+        else edges(el);
+      }
+      if (!queue.size || busy) return;
+      busy = true;
+      requestAnimationFrame(settle);
     });
-    on(document, "keydown", (e) => {
-      if (e.key === "Escape") {
-        shut();
-        document.activeElement?.closest?.(".gl")?.blur();
-      }
-      if ((e.key === "Enter" || e.key === " ") && document.activeElement?.classList.contains("gl")) {
-        e.preventDefault();
-        document.activeElement.classList.toggle("on");
-      }
-    });
+    // Les polices d'abord : la largeur d'un texte en dépend.
+    document.fonts.ready.then(() => root.isConnected && side.forEach((el) => ro.observe(el)));
+    off.push(() => ro.disconnect());
+
+    off.push(glossaryTips(root));
+
+    // ── Le sommaire déroulant se referme : chapitre choisi, toucher ailleurs, Échap ──
+    const menu = document.querySelector(".tocm");
+    if (menu) {
+      const close = () => (menu.open = false);
+      on(menu, "click", (e) => e.target.closest?.("a") && close());
+      on(document, "pointerdown", (e) => menu.open && !menu.contains(e.target) && close());
+      on(document, "keydown", (e) => {
+        if (e.key !== "Escape" || !menu.open) return;
+        close();
+        menu.querySelector("summary").focus();
+      });
+    }
 
     // ── Chapitre courant et barre de lecture ──
     const heads = chapters.map((c) => document.getElementById(c.id)).filter(Boolean);
@@ -105,10 +118,10 @@ export function LessonRuntime({ slug, chapters }) {
     const bar = document.querySelector(".read");
     let cur = -1;
     let queued = 0;
-    let moved = false;
     const look = () => {
       queued = 0;
-      const line = window.innerHeight * 0.3;
+      // Sous les barres fixes : sur un écran bas (téléphone couché), 30 % n'y suffit pas.
+      const line = Math.max(window.innerHeight * 0.3, parseFloat(getComputedStyle(heads[0] || root).scrollMarginTop) + 12);
       let i = -1;
       heads.forEach((h, k) => {
         if (h.getBoundingClientRect().top <= line) i = k;

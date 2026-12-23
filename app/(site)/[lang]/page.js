@@ -95,8 +95,9 @@ export default async function Home({ params: { lang } }) {
         </div>
         <div className="wrap">
           <Readings items={readings} label={t.readingsLabel} cta={t.readingsCta} sample={t.sample}>
-            <ReadingsChart wide labels={t.chart} fmt={fmt} />
-            <ReadingsChart labels={t.chart} fmt={fmt} />
+            <ReadingsChart size="wide" labels={t.chart} fmt={fmt} />
+            <ReadingsChart size="mid" labels={t.chart} fmt={fmt} />
+            <ReadingsChart size="narrow" labels={t.chart} fmt={fmt} />
           </Readings>
         </div>
       </section>
