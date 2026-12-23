@@ -1,102 +1,70 @@
-# The Hub · Library
+# The Hub
 
-Bibliothèque perso pour héberger et organiser tes fichiers `.html` (masterclass, dashboards, explainers…). Page publique avec menu par catégories + panel admin protégé par mot de passe.
+Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Vingt leçons
+illustrées et un glossaire, en français, anglais, espagnol et allemand.
 
-**Stack :** Next.js 14 (App Router) · Vercel Blob (stockage fichiers + manifest) · zéro base de données.
+Next.js 14 (App Router), JavaScript, Vercel Blob (les leçons et leur ordre), Redis Upstash (un compteur).
+Aucune base de données. **Ce dépôt est public : jamais un secret ici.**
 
----
+## Comment ça marche
 
-## Identifiants admin
+1. **L'admin envoie un module** : un fichier `.html` autonome, les quatre langues dedans. Le fichier, son ordre et sa
+   catégorie vivent dans Vercel Blob.
+2. **`lib/lesson.js` le lit** : il garde la langue demandée, retire l'habillage du module (barre, sélecteur, pied),
+   explique les sigles, lie les leçons qui se citent, borne la feuille de style du module à `.lesson`.
+3. **La page l'écrit** (`app/(site)/[lang]/[slug]/page.js`), dans l'habillage du site (`app/lesson.css`). Elle se
+   fabrique à sa première visite puis se sert toute faite ; une sauvegarde dans l'admin la refait.
 
-- **URL admin :** `/admin`
-- **Mot de passe :** défini par toi, uniquement dans les variables d'environnement Vercel
-  (`ADMIN_PASSWORD_HASH` / `SESSION_SECRET`) — **jamais dans ce dépôt, qui est public.**
+Un module construit autrement (ni `h1` ni `h2`) s'affiche en iframe, comme avant. Rien n'est jamais réécrit dans le
+fichier envoyé.
 
-⚠️ Le mot de passe n'est jamais stocké en clair : seul son hash SHA-256 est dans les
-variables d'environnement. Voir « Changer le mot de passe » plus bas pour en générer un.
+| Fichier | Rôle |
+|---|---|
+| `lib/curriculum.js` | adresse, titre et résumé de chaque leçon et de chaque parcours, quatre langues |
+| `lib/lesson.js` | un module → une leçon ; les retouches de dessin (`RETOUCHES`) |
+| `lib/glossary.js` | les sigles et leur définition |
+| `lib/i18n-dict.js` | tous les textes du site |
+| `lib/fit-text.js` | règle une figure à l'écran : textes agrandis, marges vides rendues au dessin, défilement si besoin |
+| `lib/tips.js` | la bulle d'un sigle (souris, clavier, doigt) |
+| `lib/progress.js` | la progression, gardée sur l'appareil (`localStorage.gexHub`), jamais envoyée |
+| `app/site.css`, `app/lesson.css` | l'habillage ; `app/(admin)/admin/admin.css` pour l'admin |
 
----
+## Ajouter une leçon
 
-## Déploiement sur Vercel (5 min)
+1. L'envoyer dans `/admin` et la ranger dans sa catégorie. Elle est en ligne, avec son slug pour adresse.
+2. La déclarer dans `lib/curriculum.js` : une adresse, un titre et un résumé dans les quatre langues. C'est ce résumé que
+   montrent l'accueil, Google et l'image de partage.
+3. `npm test`.
 
-1. **Push le projet sur GitHub** (repo privé recommandé).
-2. Sur [vercel.com](https://vercel.com) → **Add New Project** → importe le repo. Framework détecté : Next.js, rien à changer.
-3. **Storage → Create Database → Blob** → attache le store au projet. La variable `BLOB_READ_WRITE_TOKEN` est injectée automatiquement.
-4. **Storage → Marketplace → Redis (Upstash)** → attache un store Redis au projet. Alimente le
-   compteur d'apprenants (`middleware.js`) — sans lui, le site fonctionne quand même, la ligne
-   de preuve sociale reste simplement absente. Vérifie les noms des variables injectées
-   (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`, lues par `Redis.fromEnv()`).
-5. **Settings → Environment Variables**, génère et ajoute (voir « Changer le mot de passe » et
-   « Régénérer le SESSION_SECRET » ci-dessous pour les commandes) :
-   - `ADMIN_PASSWORD_HASH`
-   - `SESSION_SECRET`
-6. **Deploy**. C'est en ligne.
+Corriger une leçon : dans `/admin`, « Remplacer les modules existants », avec **le même nom de fichier**.
+
+## Règles
+
+- **Même habillage que gexdash.app et le site central** : une encre, un seul bouton plein (clair) par écran, filets
+  fins, rayons 12 / 10 / 8 / 6, ni icône de décor ni dégradé sur du texte. La couleur ne dit qu'une donnée.
+- Les légendes nomment les couleurs des figures (« la ligne dorée », « la zone teal ») : leur teinte peut bouger, pas leur nom.
+- Une adresse par langue (`/fr/…`), la même après la langue. Les anciennes (`/view/<slug>`, `/?cat=<id>`) redirigent.
+- Une page publique ne lit ni cookie ni en-tête et n'écrit jamais `no-store` : elle ne serait plus statique.
+- Une lecture ratée du stockage lève une erreur, elle ne rend jamais une bibliothèque vide (l'admin l'enregistrerait).
+- Aucune promesse de gain, aucun « le seul », jamais qu'un niveau « tient ».
 
 ## En local
 
 ```bash
 npm install
-cp .env.example .env.local   # puis colle ton BLOB_READ_WRITE_TOKEN dedans
+cp .env.example .env.local   # puis BLOB_READ_WRITE_TOKEN (Vercel, Storage)
 npm run dev
+npm test
 ```
 
-Le token Blob se récupère dans Vercel → Storage → ton store → onglet `.env.local`.
+Variables Vercel : `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, et pour le compteur
+`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (sans elles, la ligne n'apparaît pas).
 
----
-
-## Changer le mot de passe
+## Mot de passe de l'admin
 
 ```bash
-echo -n "TonNouveauMotDePasse" | sha256sum
+echo -n "TonNouveauMotDePasse" | sha256sum   # → ADMIN_PASSWORD_HASH
+openssl rand -hex 32                          # → SESSION_SECRET
 ```
 
-Colle le hash obtenu dans `ADMIN_PASSWORD_HASH` (Vercel → Env Variables) et redéploie.
-
-Pour régénérer un `SESSION_SECRET` :
-
-```bash
-openssl rand -hex 32
-```
-
----
-
-## Fonctionnalités
-
-**Public (`/`)**
-- Sidebar avec catégories + compteurs, filtre par catégorie
-- Grille de cartes (titre, date, taille)
-- Viewer plein écran (`/view/[slug]`) en iframe sandboxée
-
-**Admin (`/admin`)**
-- Login par mot de passe, session signée HMAC (cookie httpOnly, 12h)
-- Upload multiple par drag & drop (`.html` / `.htm`, max 8 Mo/fichier), catégorie cible au choix
-- Catégories : créer, renommer, supprimer, réordonner (↑↓)
-- Documents : renommer, changer de catégorie, réordonner (↑↓), supprimer, ouvrir
-
-## Sécurité — ce que ça couvre (et pas)
-
-✅ Hash du mot de passe côté serveur (comparaison à temps constant), cookie de session signé HMAC httpOnly/sameSite strict, rate-limit sur le login (5 essais / 10 min par IP, best-effort en serverless), routes admin toutes protégées.
-
-⚠️ Limites connues :
-- Les fichiers sur Vercel Blob sont en accès "public" (URLs non devinables mais pas d'auth dessus). Le manifest est aussi lisible si quelqu'un connaît l'URL exacte du store. Pour du contenu vraiment sensible, il faudrait passer sur un stockage privé (S3 + URLs signées).
-- Mono-utilisateur par design. Pas de 2FA.
-
-Pour ton usage (héberger des explainers HTML), c'est largement suffisant.
-
-## Structure
-
-```
-app/
-  page.js                 → page publique
-  view/[slug]/page.js     → viewer iframe
-  admin/page.js           → panel admin (client)
-  api/
-    auth/login, logout    → session
-    admin/upload          → upload multipart
-    admin/manifest        → GET/PUT organisation (catégories, ordre, titres)
-    admin/docs/[slug]     → DELETE document
-    raw/[slug]            → sert le HTML brut
-lib/
-  session.js              → HMAC cookie + check password
-  store.js                → Vercel Blob (manifest + fichiers)
-```
+Seul le hash est gardé, dans Vercel. Session signée (cookie `httpOnly`, 12 h), cinq essais par dix minutes.

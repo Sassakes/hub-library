@@ -32,5 +32,8 @@ export async function POST(request) {
   const cookie = createSessionCookie();
   const res = NextResponse.json({ ok: true });
   res.cookies.set(cookie.name, cookie.value, cookie.options);
+  // Témoin sans aucun pouvoir, lisible par la page : la barre du site (statique, donc
+  // la même pour tous) montre alors le lien « Admin ». Seul le jeton signé ouvre.
+  res.cookies.set("hub_admin", "1", { path: "/", sameSite: "strict", secure: cookie.options.secure, maxAge: cookie.options.maxAge });
   return res;
 }

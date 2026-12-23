@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { getManifestCached } from "@/lib/store";
-import { LANGS, DEFAULT_LANG, LANG_COOKIE } from "@/lib/i18n-constants";
+import { LANGS, LANG_COOKIE } from "@/lib/i18n-constants";
 
 export const revalidate = 0;
 
@@ -13,7 +13,7 @@ export const revalidate = 0;
 
    Les tokens sont écrits en dur : ce document est autonome, il ne charge
    pas globals.css. Valeurs alignées sur --bg / --muted / --line du thème. */
-// Messages d'erreur dans la langue du visiteur (cookie partagé), français
+// Messages d'erreur dans la langue du visiteur (cookie partagé), anglais
 // par défaut. Le document servi en cas de succès gère sa langue lui-même.
 const ERRORS = {
   unavailable: {
@@ -39,9 +39,9 @@ const ERRORS = {
 function errorLang() {
   try {
     const v = cookies().get(LANG_COOKIE)?.value;
-    return LANGS.includes(v) ? v : DEFAULT_LANG;
+    return LANGS.includes(v) ? v : "en";
   } catch {
-    return DEFAULT_LANG;
+    return "en";
   }
 }
 

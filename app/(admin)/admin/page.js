@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import Link from "next/link";
+
+const Brand = () => (
+  <a className="brand" href="/">
+    <img src="/gd-mark.png" alt="" width={30} height={21} />
+    <span>
+      GexDash <i>The Hub, admin</i>
+    </span>
+  </a>
+);
 
 function newId() {
   return "cat_" + Math.random().toString(36).slice(2, 9);
@@ -123,9 +131,6 @@ export default function AdminPage() {
   }
   function setLink(key, value) {
     setLinksDraft((d) => ({ ...d, [key]: value }));
-  }
-  function setDiscord(key, value) {
-    setLinksDraft((d) => ({ ...d, discord: { ...(d.discord || {}), [key]: value } }));
   }
   function setScript(i, key, value) {
     setLinksDraft((d) => {
@@ -299,22 +304,21 @@ export default function AdminPage() {
 
   // --- Rendu ---
   if (authed === null) {
-    return <div className="admin-wrap hint">// chargement…</div>;
+    return <div className="admin-wrap hint">Chargement…</div>;
   }
 
   if (!authed) {
     return (
       <div className="login-box">
-        <div className="prompt">
-          <span className="user">maxime@hub</span>:<span className="path">~/admin</span>$
-          <span className="cursor" />
-        </div>
-        <div className="panel" style={{ marginTop: 16 }}>
-          <h2>Authentification</h2>
+        <Brand />
+        <div className="panel">
+          <h2>Connexion</h2>
           <form onSubmit={handleLogin}>
             <input
               type="password"
-              placeholder="mot de passe"
+              placeholder="Mot de passe"
+              aria-label="Mot de passe"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoFocus
@@ -326,7 +330,7 @@ export default function AdminPage() {
           </form>
         </div>
         <p className="hint" style={{ marginTop: 12 }}>
-          <Link href="/">← retour à la library</Link>
+          <a href="/">Retour au site</a>
         </p>
       </div>
     );
@@ -349,16 +353,11 @@ export default function AdminPage() {
   return (
     <div className="admin-wrap">
       <div className="admin-header">
-        <div>
-          <div className="prompt">
-            <span className="user">maxime@hub</span>:<span className="path">~/admin</span>$
-            <span className="cursor" />
-          </div>
-        </div>
+        <Brand />
         <div style={{ display: "flex", gap: 8 }}>
-          <Link href="/" className="btn">
+          <a href="/" className="btn">
             Voir le site
-          </Link>
+          </a>
           <button className="btn danger" onClick={handleLogout}>
             Déconnexion
           </button>
@@ -367,7 +366,7 @@ export default function AdminPage() {
 
       {/* Upload */}
       <div className="panel">
-        <h2>Uploader des .html</h2>
+        <h2>Ajouter des leçons</h2>
         <div style={{ display: "flex", gap: 10, marginBottom: 12, alignItems: "center" }}>
           <span className="hint">Catégorie cible :</span>
           <select value={uploadCat} onChange={(e) => setUploadCat(e.target.value)}>
@@ -401,10 +400,10 @@ export default function AdminPage() {
           }}
         >
           {uploading
-            ? "// upload en cours…"
+            ? "Envoi en cours…"
             : replaceMode
-              ? "// glisse les .html à REMPLACER ici, ou clique pour parcourir"
-              : "// glisse tes .html ici, ou clique pour parcourir"}
+              ? "Glisse ici les .html à remplacer, ou clique pour parcourir"
+              : "Glisse tes .html ici, ou clique pour parcourir"}
         </div>
         <input
           ref={fileRef}
@@ -421,7 +420,7 @@ export default function AdminPage() {
 
       {/* Liens & réseaux */}
       <div className="panel">
-        <h2>Liens &amp; réseaux</h2>
+        <h2>Indicateurs et liens</h2>
         <div className="links-form">
           <label>
             Profil TradingView
@@ -432,39 +431,6 @@ export default function AdminPage() {
               onChange={(e) => setLink("tradingview", e.target.value)}
             />
           </label>
-          <label>
-            Compte X
-            <input
-              type="url"
-              placeholder="https://x.com/…"
-              value={L.x || ""}
-              onChange={(e) => setLink("x", e.target.value)}
-            />
-          </label>
-
-          <div className="toggle-row">
-            <input
-              type="checkbox"
-              id="discord-toggle"
-              checked={Boolean(L.discord?.enabled)}
-              onChange={(e) => setDiscord("enabled", e.target.checked)}
-            />
-            <label htmlFor="discord-toggle" style={{ cursor: "pointer" }}>
-              Discord ouvert (off = teaser &quot;en préparation&quot;)
-            </label>
-          </div>
-          {L.discord?.enabled && (
-            <label>
-              Lien d&apos;invitation Discord
-              <input
-                type="url"
-                placeholder="https://discord.gg/…"
-                value={L.discord?.invite || ""}
-                onChange={(e) => setDiscord("invite", e.target.value)}
-              />
-            </label>
-          )}
-
           <div className="hint" style={{ marginTop: 6 }}>
             Indicateurs mis en avant (nom + lien script) :
           </div>
@@ -522,13 +488,13 @@ export default function AdminPage() {
                 renommer
               </button>
               <button className="btn small danger" onClick={() => deleteCategory(c.id)}>
-                suppr
+                supprimer
               </button>
             </div>
             {docsIn(c.id).map((d) => (
               <DocRow key={d.slug} doc={d} {...docRowProps} />
             ))}
-            {docsIn(c.id).length === 0 && <div className="doc-row hint">// vide</div>}
+            {docsIn(c.id).length === 0 && <div className="doc-row hint">Aucun document</div>}
           </div>
         ))}
 
@@ -541,7 +507,7 @@ export default function AdminPage() {
           {uncategorized.map((d) => (
             <DocRow key={d.slug} doc={d} {...docRowProps} />
           ))}
-          {uncategorized.length === 0 && <div className="doc-row hint">// vide</div>}
+          {uncategorized.length === 0 && <div className="doc-row hint">Aucun document</div>}
         </div>
       </div>
 
@@ -583,7 +549,7 @@ function DocRow({ doc, cats, onMove, onSetCat, onRename, onDelete, onToggleInd, 
           onClick={() => onToggleInd(doc.slug)}
           title={ind.enabled ? "Indicateur lié : activé" : "Lier un indicateur"}
         >
-          {ind.enabled ? "● ind." : "○ ind."}
+          {ind.enabled ? "indicateur lié" : "indicateur"}
         </button>
         <a href={`/view/${doc.slug}`} target="_blank" rel="noreferrer" className="btn small">
           ouvrir
@@ -592,7 +558,7 @@ function DocRow({ doc, cats, onMove, onSetCat, onRename, onDelete, onToggleInd, 
           renommer
         </button>
         <button className="btn small danger" onClick={() => onDelete(doc.slug)}>
-          suppr
+          supprimer
         </button>
       </div>
       {ind.enabled && (
