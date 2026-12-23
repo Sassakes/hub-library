@@ -1,0 +1,1211 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Une leçon : la page autour (.lh, .lb, .fin…), puis le module (.lesson).
+   La feuille de chaque module vit dans la couche `module`, sous celle-ci :
+   ici on ne redit que l'habillage. La couleur des figures garde le sens que les
+   légendes lui donnent (« la ligne dorée », « la zone teal », « la barre rouge »).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── La page ────────────────────────────────────────────────────────────── */
+
+.read {
+  position: fixed;
+  inset: 64px 0 auto;
+  z-index: 49;
+  height: 2px;
+  background: var(--light);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 0;
+}
+.lh {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(108px, 13vh, 140px);
+  padding-bottom: clamp(32px, 4vw, 52px);
+}
+/* la lumière de l'horizon, en coin, très basse : celle des articles de gexdash.app */
+.lh::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% auto;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 460px;
+  z-index: -1;
+  background:
+    radial-gradient(60% 120% at 88% -20%, rgba(110, 116, 236, 0.2), transparent 60%),
+    radial-gradient(40% 90% at 64% -30%, rgba(96, 120, 190, 0.14), transparent 62%);
+  -webkit-mask-image: linear-gradient(#000 30%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent);
+  pointer-events: none;
+}
+.lh nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-3);
+}
+.lh nav li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: rgba(255, 255, 255, 0.24);
+}
+.lh nav a {
+  transition: color 0.18s;
+}
+.lh nav a:hover {
+  color: var(--text);
+}
+.lh h1 {
+  max-width: 880px;
+  font-size: clamp(34px, 4.7vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.042em;
+}
+.lh-thesis {
+  max-width: 720px;
+  margin-top: 18px;
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--text-2);
+  text-wrap: balance;
+}
+/* Un trait entre deux mentions, jamais en tête de ligne : chacune porte le sien à
+   gauche, et ceux du bord sont rognés. */
+.lh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  margin: 22px 0 0 -17px;
+  clip-path: inset(0 0 0 17px);
+  font-size: 14px;
+  color: var(--text-3);
+}
+.lh-meta span {
+  position: relative;
+  padding: 0 16px 0 17px;
+}
+.lh-meta span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 1px;
+  height: 12px;
+  background: var(--line-2);
+}
+.lb {
+  display: grid;
+  grid-template-columns: minmax(0, 868px) minmax(0, 204px);
+  justify-content: space-between;
+  gap: 48px;
+}
+.lb > article {
+  min-width: 0;
+}
+.lb .lh-lead {
+  max-width: 720px;
+  margin-bottom: 36px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #d3d3da;
+  text-wrap: pretty;
+}
+.lb .lh-lead em {
+  font-style: normal;
+}
+.lb .lh-lead a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 4px;
+}
+.lb > aside nav {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.lb > aside p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text-3);
+}
+.lb > aside ol,
+.tocm ol {
+  counter-reset: c;
+}
+.lb > aside li,
+.tocm li {
+  counter-increment: c;
+}
+.lb > aside li a,
+.tocm li a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-3);
+  transition: color 0.18s var(--ease);
+}
+.lb > aside li a::before,
+.tocm li a::before {
+  content: counter(c);
+  font-variant-numeric: tabular-nums;
+}
+[data-toc] a[data-past] {
+  color: var(--text-2);
+}
+[data-toc] a[aria-current] {
+  color: var(--text);
+}
+[data-toc] li a:hover {
+  color: var(--text);
+}
+.lb > aside .link {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.tocm {
+  display: none;
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  margin-bottom: 28px;
+  background: rgba(7, 7, 10, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-block: 1px solid var(--line);
+}
+.tocm summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 14.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.tocm summary::-webkit-details-marker {
+  display: none;
+}
+.tocm summary b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.tocm summary svg {
+  margin-left: auto;
+  transition: transform 0.18s;
+}
+.tocm[open] summary svg {
+  transform: rotate(180deg);
+}
+.tocm ol {
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: 2px 24px 14px;
+}
+.tocm li a {
+  padding: 10px 0;
+  font-size: 15px;
+}
+.raw {
+  width: 100%;
+  height: calc(100dvh - 120px);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+/* ── La fin ─────────────────────────────────────────────────────────────── */
+
+.fin {
+  margin-top: clamp(56px, 7vw, 96px);
+  padding: clamp(44px, 5vw, 68px) 0;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(70% 160% at 86% 130%, rgba(92, 98, 214, 0.18), transparent 70%);
+}
+.fin-k {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--text-3);
+}
+.fin-p {
+  max-width: 620px;
+  margin-top: 12px;
+  font-size: 16.5px;
+  color: var(--text-2);
+}
+.fin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  min-height: 46px;
+  margin-top: 26px;
+}
+.fin-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  outline: none;
+}
+.fin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 30px;
+  font-size: 14.5px;
+  color: var(--text-2);
+}
+.fin-nav a {
+  padding: 6px 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.24);
+  text-underline-offset: 4px;
+}
+.fin-nav a:hover {
+  color: var(--text);
+}
+.gf {
+  position: sticky;
+  top: 76px;
+  z-index: 5;
+  margin-bottom: 44px;
+}
+.gf input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--r-float);
+  background: #15151b;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 16px;
+}
+.gf input::placeholder {
+  color: var(--text-3);
+}
+.gf p {
+  padding: 28px 0;
+  color: var(--text-2);
+}
+
+/* ═══ Le module ═══════════════════════════════════════════════════════════ */
+
+.lesson {
+  /* un module peut nommer ses jetons comme les nôtres : on les repose tous */
+  --text: #f4f4f5;
+  --bg: #0b0b0f;
+  --void: #0b0b0f;
+  --bg-2: var(--tile);
+  --bg-3: rgba(255, 255, 255, 0.06);
+  --panel: var(--tile);
+  --panel-2: rgba(255, 255, 255, 0.04);
+  --panel2: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.14);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --txt: var(--text);
+  --ink: var(--text);
+  --txt-2: #b9b9c2;
+  --muted: #b0b0ba;
+  --txt-3: #8f8f9a;
+  --dim: #8f8f9a;
+  --dimmer: #83838e;
+  --gold: #e9b949;
+  --gold-dim: rgba(233, 185, 73, 0.12);
+  --gb: var(--gold);
+  --teal: #2fb8a8;
+  --teal-dim: rgba(47, 184, 168, 0.12);
+  --prio: var(--teal);
+  --bull: var(--teal);
+  --red: #f0625f;
+  --red-dim: rgba(240, 98, 95, 0.12);
+  --bear: var(--red);
+  --blue: #6d9df5;
+  --violet: #a78bfa;
+  --ce: #a78bfa;
+  --mono: var(--font-mono), ui-monospace, monospace;
+  --disp: var(--font-sans), system-ui, sans-serif;
+  --serif: var(--disp);
+  --body: var(--disp);
+  --sans: var(--disp);
+  counter-reset: chap;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.7;
+}
+/* Le module nomme ses polices par les mêmes jetons : la chasse fixe est la nôtre. */
+.lesson :is(h1, h2, h3, h4, h5, p, li, td, th, div, span, button, b, figcaption) {
+  font-family: inherit;
+}
+.lesson :is(svg text, code, .formula, .defline, .calc) {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Chapitres. Les leçons se citent par numéro (« chapitre 04 ») : il s'affiche. */
+.lesson .chapter {
+  counter-increment: chap;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  content-visibility: visible;
+  scroll-margin-top: 92px;
+}
+.lesson .intro:not(:empty) {
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+.lesson .chapter + .chapter {
+  margin-top: clamp(52px, 6vw, 76px);
+}
+.lesson :is(.ch, .sec-head) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lesson h2 {
+  display: block;
+  margin: 0;
+  font-size: clamp(25px, 2.7vw, 32px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.lesson h2::before {
+  content: counter(chap);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+.lesson :is(h2, h3) em {
+  color: inherit;
+  border: 0;
+}
+.lesson h3 {
+  margin: 36px 0 10px;
+  font-size: 19.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+  color: var(--text);
+}
+.lesson h4 {
+  margin: 28px 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text);
+}
+.lesson p {
+  max-width: 720px;
+  margin: 16px 0 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--txt-2);
+  text-wrap: pretty;
+}
+.lesson :is(.ch-sub, .sub, .thesis) {
+  max-width: 720px;
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #d3d3da;
+}
+.lesson :is(p, li, td, dd, .def) :is(strong, b),
+.lesson strong {
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson em {
+  font-style: normal;
+  color: var(--text);
+  border: 0;
+}
+.lesson a:not(.gl-more) {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.18s;
+}
+.lesson a:hover {
+  text-decoration-color: currentColor;
+}
+.lesson code {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.86em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+/* Ce qu'un script du module écrit lui-même porte encore les quatre langues. */
+.lesson[data-lang="fr"] :is(.l-en, .l-es, .l-de),
+.lesson[data-lang="en"] :is(.l-fr, .l-es, .l-de),
+.lesson[data-lang="es"] :is(.l-fr, .l-en, .l-de),
+.lesson[data-lang="de"] :is(.l-fr, .l-en, .l-es) {
+  display: none;
+}
+/* apparition au défilement : le texte est là d'emblée */
+.lesson .reveal,
+.lesson .play .reveal {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* ── Figures ── */
+
+.lesson :is(.figure, .hero-chart, .chart-wrap, .ladder) {
+  margin: 28px 0 0;
+  padding: 14px 14px 18px;
+  border: 0;
+  border-radius: var(--r);
+  background: linear-gradient(180deg, #0f0f15, #0b0b10);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.lesson .intro > :first-child {
+  margin-top: 0;
+}
+.lesson .ladder {
+  padding: 6px 0;
+}
+.lesson svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lesson :is(figcaption, .figcap, .cap) {
+  max-width: 720px;
+  margin: 16px 0 0;
+  padding: 0 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--text-3);
+}
+.lesson figcaption b {
+  font-weight: 500;
+  color: var(--text-2);
+}
+.lesson .fig {
+  border: 0;
+  border-radius: var(--r-btn);
+  background: #0b0b10;
+}
+.lesson .replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  margin: 14px 0 0 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+.lesson .replay {
+  white-space: nowrap;
+}
+.lesson .replay svg {
+  flex: none;
+  width: 14px;
+}
+.lesson .replay:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.09);
+}
+.lesson .replay:active {
+  transform: scale(0.985);
+}
+.lesson :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+/* Les teintes écrites en dur dans les figures, ramenées à celles du site. */
+.lesson svg [fill="#F0B90B" i] {
+  fill: var(--gold);
+}
+.lesson svg [stroke="#F0B90B" i] {
+  stroke: var(--gold);
+}
+.lesson svg [fill="#26A69A" i] {
+  fill: var(--teal);
+}
+.lesson svg [stroke="#26A69A" i] {
+  stroke: var(--teal);
+}
+.lesson svg [fill="#EF5350" i] {
+  fill: var(--red);
+}
+.lesson svg [stroke="#EF5350" i] {
+  stroke: var(--red);
+}
+.lesson svg [fill="#5B8DEF" i] {
+  fill: var(--blue);
+}
+.lesson svg [stroke="#5B8DEF" i] {
+  stroke: var(--blue);
+}
+.lesson svg :is([fill="#5E5E6A" i], [fill="#62626E" i], [fill="#7A7A82" i]) {
+  fill: var(--txt-3);
+}
+
+/* ── Encadrés, cartes ── */
+
+.lesson :is(.callout, .call, .defline, .caveat, .why, .detail, .calc) {
+  margin: 26px 0 0;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tile-hi);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.lesson :is(.callout, .call, .caveat, .why, .detail) p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: #dcdce2;
+}
+.lesson :is(.callout, .call, .caveat, .why, .detail) p + p {
+  margin-top: 10px;
+}
+.lesson :is(.callout, .call) .k,
+.lesson .why .why-t,
+.lesson .fcard .ic {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+.lesson .callout.t .k,
+.lesson .call.teal .k {
+  color: var(--teal);
+}
+.lesson .callout.r .k,
+.lesson .call.red .k {
+  color: var(--red);
+}
+.lesson :is(.grid2, .grid3, .rules) {
+  gap: 12px;
+  margin-top: 26px;
+}
+.lesson .grid3 {
+  display: grid;
+}
+/* deux figures côte à côte seraient illisibles : l'une sous l'autre */
+.lesson .grid2:has(svg.fig) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lesson .rules {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lesson :is(.card, .panel, .fcard, .rule, .pcard) {
+  padding: 20px 22px 22px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tile);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.lesson :is(.card, .panel, .fcard, .pcard) > :first-child {
+  margin-top: 0;
+}
+.lesson .card h5,
+.lesson .pcard .ph {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+.lesson .card li {
+  padding: 9px 0 9px 20px;
+  border-color: var(--line);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--txt-2);
+}
+.lesson .card li::before {
+  top: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.lesson :is(.card, .panel, .fcard, .rule, .pcard) p {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  line-height: 1.58;
+}
+.lesson .panel h3 {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0;
+  font-size: 17px;
+}
+.lesson .panel .fig {
+  margin-top: 14px;
+}
+.lesson .tag,
+.lesson .panel h3 .tag,
+.lesson .twist .tg {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.lesson .tag.bull,
+.lesson .twist .long .tg {
+  background: var(--teal-dim);
+}
+.lesson .tag.bear,
+.lesson .twist .short .tg {
+  background: var(--red-dim);
+}
+.lesson .rule .n {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+/* ── Listes numérotées, lignes ── */
+
+.lesson :is(ol.steps, ol.levels, .miss, .map, .twist, .defs, .measures) {
+  gap: 0;
+  margin-top: 22px;
+}
+.lesson :is(ol.steps li, ol.levels li, .miss .row, .map .row, .twist .row, .defs .d, .stp) {
+  padding-block: 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--txt-2);
+}
+.lesson :is(.miss .row, .map .row, .twist .row, .defs .d) {
+  padding-inline: 0;
+}
+.lesson :is(ol.steps, ol.levels) li {
+  padding-left: 40px;
+}
+.lesson :is(ol.steps, ol.levels) li::before {
+  left: 0;
+  top: 16px;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.lesson ol.steps li h4,
+.lesson .fcard h4 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.lesson ol.steps li p,
+.lesson .miss .row div,
+.lesson .twist .row p,
+.lesson .defs .dd,
+.lesson .map .row .desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--txt-2);
+}
+.lesson .defs .dt,
+.lesson .map .row .opt {
+  margin-bottom: 2px;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson .steps {
+  margin: 22px 0 0;
+}
+.lesson .stp {
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0;
+}
+.lesson .stp .n {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--text-3);
+}
+.lesson .stp .tt {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+.lesson .stp .dd {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--txt-2);
+}
+.lesson .measures .m {
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.lesson .measures .m .k {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.lesson .calc {
+  padding: 4px 22px;
+  font-size: 15px;
+}
+.lesson .calc .row {
+  padding: 12px 0;
+}
+.lesson .defline,
+.lesson .formula {
+  margin: 24px 0 0;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--tile-hi);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #dcdce2;
+}
+
+/* ── Tableaux ── */
+
+.lesson .table {
+  margin-top: 26px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.lesson table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.lesson :is(th, td),
+.lesson .tbl :is(th, td) {
+  padding: 14px 20px 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--txt-2);
+}
+.lesson :is(th, td):last-child {
+  padding-right: 0;
+}
+.lesson th,
+.lesson .tbl thead th {
+  padding-top: 0;
+  border-top: 0;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  vertical-align: bottom;
+  color: var(--text-3);
+}
+.lesson td:first-child,
+.lesson .tbl td:first-child {
+  width: auto;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson tr:hover td {
+  background: none;
+}
+.lesson :is(.ok, .ko, .mid) {
+  font-weight: 500;
+}
+
+/* ── Sigles ── */
+
+.lesson .gl {
+  position: relative;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(233, 185, 73, 0.8);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.lesson .gl-pop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 13px 15px;
+  border-radius: var(--r-float);
+  background: #1b1b22;
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    0 18px 50px -12px #000;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: normal;
+  color: #cfcfd6;
+  display: none;
+  transform: translate(calc(-50% + var(--dx, 0px)), 0);
+  transition: opacity 0.14s var(--ease);
+}
+.lesson .gl.below .gl-pop {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+/* le passage de la souris entre le sigle et sa bulle */
+.lesson .gl-pop::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+  z-index: -1;
+}
+.lesson .gl-pop b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson .gl-more {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+.lesson .gl:is(:hover, :focus-visible, .on) .gl-pop {
+  display: block;
+}
+@starting-style {
+  .lesson .gl:is(:hover, :focus-visible, .on) .gl-pop {
+    opacity: 0;
+  }
+}
+.lesson .gl:hover {
+  z-index: 31;
+}
+
+/* ── Glossaire ── */
+
+.lesson .term {
+  margin: 0;
+  padding: 22px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  scroll-margin-top: 140px;
+}
+.lesson .sec-head {
+  margin-bottom: 20px;
+}
+.lesson .term:target {
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.14), transparent 80%);
+  box-shadow: -16px 0 0 rgba(167, 139, 250, 0.14);
+}
+.lesson .term-head {
+  gap: 4px 12px;
+  margin: 0;
+}
+.lesson .abbr {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.lesson .fullname {
+  font-size: 15.5px;
+  font-style: normal;
+  color: var(--text-3);
+}
+.lesson .def {
+  max-width: 720px;
+  margin: 6px 0 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--txt-2);
+}
+.lesson .note {
+  max-width: 720px;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--text-3);
+}
+.lesson .note :is(em, i) {
+  font-style: normal;
+  color: var(--text-2);
+}
+.lesson .note::before,
+.lesson .note.practical::before {
+  content: none;
+}
+
+/* ── PO3 / AMD : les trois phases ── */
+
+.lesson .chart-head {
+  margin-bottom: 12px;
+}
+.lesson .chart-head .sym,
+.lesson .chart-head .tf {
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+/* Le script du module pose ses aplats à 5 %, puis l'animation les menait à 100 % :
+   trois blocs pleins cachaient la courbe. */
+.lesson rect.band {
+  fill-opacity: 0.09;
+}
+.lesson .axis-lbl,
+.lesson .annot-sub {
+  fill: var(--text-3);
+}
+.lesson .price-path {
+  stroke: #6a6a76;
+}
+.lesson .phases {
+  gap: 8px;
+  margin: 12px 0;
+}
+.lesson .pbtn {
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--r-float);
+  background: var(--tile);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background-color 0.18s,
+    box-shadow 0.18s;
+}
+.lesson .pbtn::before {
+  content: none;
+}
+.lesson .pbtn:hover {
+  background: var(--tile-hi);
+}
+.lesson .pbtn:active {
+  background: var(--tile-press);
+}
+.lesson .pbtn.on {
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.lesson .pbtn .step {
+  display: none;
+}
+.lesson .pbtn .nm {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.lesson .pbtn[data-p="acc"] .nm {
+  color: var(--text);
+}
+.lesson .pbtn .ph {
+  font-size: 14px;
+  color: var(--text-3);
+}
+.lesson .detail {
+  min-height: 176px;
+  margin: 0;
+}
+.lesson .detail .tag {
+  margin: 0 6px 0 0;
+  color: var(--text-2);
+}
+.lesson .detail .dt {
+  margin: 12px 0 6px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.lesson .detail .dt b {
+  font-weight: 500;
+}
+
+/* ── Notes de terrain : l'échelle des régimes ── */
+
+.lesson .legend {
+  gap: 8px 22px;
+  font-size: 14.5px;
+}
+.lesson .rung,
+.lesson .rung .tag {
+  background: #0d0d13;
+}
+.lesson .rung .tag,
+.lesson .rung.flip .tag {
+  font-size: 14px;
+}
+.lesson .rung.flip .tag .sub {
+  font-size: 13px;
+}
+.lesson .zone .zk {
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lesson .zone .zsub {
+  font-size: 14px;
+}
+.lesson .toggle {
+  justify-content: flex-start;
+  margin: 16px 0 0;
+}
+.lesson .toggle button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--tile-hi);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 14.5px;
+  letter-spacing: 0;
+}
+.lesson .toggle button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.lesson .cap {
+  margin-top: 10px;
+}
+
+/* ── Écrans plus étroits ── */
+
+@media (max-width: 1020px) {
+  .lb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lb > aside {
+    display: none;
+  }
+  .tocm {
+    display: block;
+  }
+  .lh {
+    padding-bottom: 28px;
+  }
+  .lesson .chapter {
+    scroll-margin-top: 134px;
+  }
+  .gf {
+    top: 124px;
+  }
+}
+@media (max-width: 760px) {
+  .lesson {
+    font-size: 16.5px;
+  }
+  .lesson :is(.figure, .hero-chart, .chart-wrap) {
+    margin-inline: -20px;
+    padding: 18px 16px;
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+  }
+  /* Une figure a des textes de 10 px pour 900 de large : au téléphone, elle garde une
+     taille lisible et défile sous le doigt, au lieu de rapetisser. */
+  .lesson :is(.figure, .hero-chart) > svg[viewBox] {
+    width: 840px;
+    max-width: none;
+  }
+  .lesson :is(.figure, .hero-chart) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .lesson :is(.figure, .hero-chart) > :is(figcaption, .replay) {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 32px);
+  }
+  .lesson .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson .table table {
+    min-width: 560px;
+  }
+  .lesson :is(.callout, .call, .defline, .caveat, .why, .detail) {
+    padding: 18px;
+  }
+  .lesson .phases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tocm summary,
+  .tocm ol {
+    padding-inline: 20px;
+  }
+  .fin-row .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson *,
+  .lesson *::before {
+    animation: none !important;
+  }
+  .lesson :is(.fcell, .candle, .fade, .eat) {
+    opacity: 1;
+  }
+  .lesson :is(.anim-path, .price-path) {
+    stroke-dashoffset: 0;
+  }
+  .lesson :is(.gbar, .hbar, .ice) {
+    transform: none;
+  }
+}
