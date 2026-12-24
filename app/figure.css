@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Les figures dessinées par lib/figures : la charte des films, en SVG.
+   Chaque figure est livrée deux fois, large et étroite ; l'écran choisit.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.fg {
+  --u: #4cc4a6;
+  --d: #ec6581;
+  --g: #f2b84b;
+  --b: #7c9bff;
+  --v: #a98aff;
+  --pos: #4fe08c;
+  --neg: #ff5872;
+  --buy: #e4e3ee;
+  --sell: #8a55e6;
+  --poc: #f2a63a;
+  padding: clamp(14px, 2vw, 22px) clamp(10px, 2vw, 22px) 4px;
+}
+.fg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fg .fg-t,
+.at-t {
+  display: none;
+}
+.fg-defs {
+  position: absolute;
+}
+.lesson .fg text {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+}
+.fg .halo {
+  paint-order: stroke;
+  stroke: #0c0c12;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.fg path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fg .dots {
+  stroke-opacity: 0.85;
+}
+.fg .nofill {
+  fill: none;
+}
+
+/* bougies */
+.fg .k path {
+  stroke-width: 1.5;
+}
+.fg .k.u {
+  fill: var(--u);
+  stroke: none;
+}
+.fg .k.u path {
+  stroke: var(--u);
+}
+.fg .k.d {
+  fill: var(--d);
+  stroke: none;
+}
+.fg .k.d path {
+  stroke: var(--d);
+}
+.fg .faint {
+  opacity: 0.32;
+}
+
+/* couleurs : f- remplit, s- trace */
+.fg .f-u { fill: var(--u); }
+.fg .f-d { fill: var(--d); }
+.fg .f-g { fill: var(--g); }
+.fg .f-b { fill: var(--b); }
+.fg .f-v { fill: var(--v); }
+.fg .f-pos { fill: var(--pos); }
+.fg .f-neg { fill: var(--neg); }
+.fg .f-buy { fill: var(--buy); }
+.fg .f-sell { fill: var(--sell); }
+.fg .f-poc { fill: var(--poc); }
+.fg .f-w { fill: #f3f2f8; }
+.fg .f-ink { fill: #15121f; }
+.fg .f-m { fill: #aeabbf; }
+.fg .f-q { fill: #7d7a90; }
+.fg .f-p { fill: rgba(255, 255, 255, 0.045); }
+.fg .f-none { fill: none; }
+.fg .s-u { stroke: var(--u); }
+.fg .s-d { stroke: var(--d); }
+.fg .s-g { stroke: var(--g); }
+.fg .s-b { stroke: var(--b); }
+.fg .s-v { stroke: var(--v); }
+.fg .s-pos { stroke: var(--pos); }
+.fg .s-neg { stroke: var(--neg); }
+.fg .s-buy { stroke: var(--buy); }
+.fg .s-sell { stroke: var(--sell); }
+.fg .s-poc { stroke: var(--poc); stroke-width: 2; }
+.fg .s-w { stroke: #f3f2f8; }
+.fg .s-m { stroke: #aeabbf; }
+.fg .s-q { stroke: #6a677c; }
+.fg .s-l { stroke: rgba(255, 255, 255, 0.11); }
+
+/* étiquettes */
+.fg .tag rect { fill: color-mix(in srgb, var(--c) 24%, #0c0b14); stroke: var(--c); stroke-width: 1.2; }
+.fg .tag text { fill: color-mix(in srgb, var(--c) 40%, #fff); font-weight: 600; }
+.fg .tag.solid rect { fill: var(--c); }
+.fg .tag.solid text { fill: #0e0c16; }
+.fg .t-u { --c: var(--u); }
+.fg .t-d { --c: var(--d); }
+.fg .t-g { --c: var(--g); }
+.fg .t-b { --c: var(--b); }
+.fg .t-v { --c: var(--v); }
+.fg .t-pos { --c: var(--pos); }
+.fg .t-neg { --c: var(--neg); }
+.fg .t-poc { --c: var(--poc); }
+.fg .t-w { --c: #d9d7e4; }
+.fg .t-m { --c: #8e8ba2; }
+.fg .num circle { fill: #f3f2f8; }
+.fg .num text { fill: #0e0c16; font-weight: 700; }
+
+/* footprint */
+.fg .fp-sell rect { fill: var(--sell); }
+.fg .fp-buy rect { fill: #a9a8bb; }
+.fg .fp text { fill: #cbc8da; font-weight: 500; }
+.fg .fp-sell.on rect { fill: #9a63f5; stroke: #d9c8ff; stroke-width: 1.4; }
+.fg .fp-buy.on rect { fill: #eceaf5; stroke: #fff; stroke-width: 1.4; }
+.fg .fp.on text { fill: #fff; font-weight: 700; }
+.fg .fp-buy.on text { fill: #100e1a; }
+
+/* lueurs : un disque flou, sans filtre */
+.fg .glow { opacity: 0.85; }
+.fg .g-u { fill: url(#fg-u); }
+.fg .g-d { fill: url(#fg-d); }
+.fg .g-g { fill: url(#fg-g); }
+.fg .g-b { fill: url(#fg-b); }
+.fg .g-v { fill: url(#fg-v); }
+.fg .g-pos { fill: url(#fg-pos); }
+.fg .g-neg { fill: url(#fg-neg); }
+.fg .g-w { fill: url(#fg-w); }
+
+/* légende numérotée */
+.fg-k {
+  counter-reset: k;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 26px;
+  margin: 10px 0 0;
+  padding: 0 clamp(18px, 3vw, 30px);
+  list-style: none;
+}
+@media (min-width: 621px) {
+  /* quatre repères : deux par deux, jamais un orphelin */
+  .fg-k:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.lesson .fg-k > li {
+  counter-increment: k;
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 30px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.lesson .fg-k > li::before {
+  content: counter(k);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f3f2f8;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: #0e0c16;
+}
+
+@media (max-width: 620px) {
+  .at-w {
+    display: none;
+  }
+  .at-t {
+    display: inline;
+  }
+  .fg .fg-w {
+    display: none;
+  }
+  .fg .fg-t {
+    display: block;
+  }
+  .fg {
+    padding: 14px 6px 2px;
+  }
+  .fg-k {
+    padding: 0 var(--gut);
+  }
+}
+
+/* L'entrée : les bougies s'écrivent de gauche à droite, puis ce qu'il faut y voir. */
+@media (prefers-reduced-motion: no-preference) {
+  .arm:not(.play) .fg :is(.k, .a) {
+    opacity: 0;
+  }
+  .play .fg .k {
+    animation: fg-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 16ms);
+  }
+  .play .fg .k.faint {
+    --to: 0.32;
+  }
+  .play .fg .a {
+    animation: fg-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--at);
+  }
+  @keyframes fg-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: var(--to, 1);
+      transform: none;
+    }
+  }
+}

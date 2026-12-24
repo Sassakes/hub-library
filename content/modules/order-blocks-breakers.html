@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Order Blocks &amp; Breakers" data-title-en="Order Blocks &amp; Breakers" data-title-es="Order Blocks &amp; Breakers" data-title-de="Order Blocks &amp; Breakers"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Blocks &amp; Breakers</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.red{border-color:rgba(239,83,80,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.red h5{color:var(--red)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.red li::before{background:var(--red)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--txt-2);vertical-align:top}
+td:first-child{color:var(--txt);font-weight:500}
+tr:hover td{background:var(--bg-2)}
+.tscroll{overflow-x:auto}
+.tscroll table{min-width:640px}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.glhint{font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;margin:22px 0 0;max-width:none}
+.glhint u{text-decoration:none;border-bottom:1px dotted rgba(240,185,11,.85);color:var(--txt-2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">ICT · Order Blocks · tous instruments</span><span class="l-en">ICT · Order Blocks · all instruments</span><span class="l-es">ICT · Order Blocks · todos los instrumentos</span><span class="l-de">ICT · Order Blocks · alle Instrumente</span></div>
+    <h1 class="l-fr">Un order block, c'est la dernière bougie avant le départ.</h1>
+    <h1 class="l-en">An order block is the last candle before the move.</h1>
+    <h1 class="l-es">Un order block es la última vela antes de la salida.</h1>
+    <h1 class="l-de">Ein Order Block ist die letzte Kerze vor der Bewegung.</h1>
+    <p class="lead l-fr"><em>Footprint Execution ICT</em> emploie l'order block douze fois sans jamais le définir. Le Glossaire le pose en une ligne. Ce module donne les critères qui séparent un vrai OB d'une bougie rouge quelconque, le mécanisme du breaker (miroir exact de l'inversion déjà posée dans <em>FVG &amp; iFVG</em>) et complète le tableau OB / Rejection Block que <em>Rejection Blocks</em> avait laissé à deux colonnes.</p>
+    <p class="lead l-en"><em>Footprint Execution ICT</em> uses the order block twelve times without ever defining it. The Glossary gives it one line. This module gives the criteria that separate a real OB from just a red candle, the breaker mechanism (the exact mirror of the inversion already laid down in <em>FVG &amp; iFVG</em>) and completes the OB / Rejection Block table <em>Rejection Blocks</em> left at two columns.</p>
+    <p class="lead l-es"><em>Footprint Execution ICT</em> usa el order block doce veces sin definirlo nunca. El Glosario lo resuelve en una línea. Este módulo da los criterios que separan un OB real de una vela roja cualquiera, el mecanismo del breaker (espejo exacto de la inversión ya planteada en <em>FVG &amp; iFVG</em>) y completa la tabla OB / Rejection Block que <em>Rejection Blocks</em> dejó en dos columnas.</p>
+    <p class="lead l-de"><em>Footprint Execution ICT</em> verwendet den Order Block zwölfmal, ohne ihn je zu definieren. Das Glossar fasst ihn in einer Zeile zusammen. Dieses Modul liefert die Kriterien, die einen echten OB von einer beliebigen roten Kerze trennen, den Mechanismus des Breakers – das exakte Spiegelbild der Inversion, die schon in <em>FVG &amp; iFVG</em> gelegt wurde – und vervollständigt die Tabelle OB / Rejection Block, die <em>Rejection Blocks</em> bei zwei Spalten belassen hatte.</p>
+    <div class="hero-tags">
+      <span class="tag">ORDER BLOCK</span>
+      <span class="tag">CE / MT</span>
+      <span class="tag">MITIGATION</span>
+      <span class="tag">BREAKER</span>
+      <span class="tag">OB vs RB vs FVG</span>
+    </div>
+      <p class="glhint l-fr">Les sigles en <u>pointillé doré</u> livrent leur définition au survol, ou au tap sur mobile.</p>
+      <p class="glhint l-en">Acronyms with a <u>dotted gold underline</u> reveal their meaning on hover, or tap on mobile.</p>
+      <p class="glhint l-es">Las siglas con <u>subrayado dorado punteado</u> muestran su definición al pasar el cursor, o al tocar en móvil.</p>
+      <p class="glhint l-de">Kürzel mit <u>goldener Punktlinie</u> zeigen ihre Definition beim Darüberfahren – oder per Tipp auf dem Handy.</p>
+  </div>
+</header>
+<section id="ob">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Ce qu'un order block est vraiment</span><span class="l-en">What an order block really is</span><span class="l-es">Qué es realmente un order block</span><span class="l-de">Was ein Order Block wirklich ist</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Une définition d'une seule ligne, que la plupart des traders appliquent pourtant sans ses conditions.</p>
+      <p class="ch-sub l-en">A one-line definition, but most traders apply it without its conditions.</p>
+      <p class="ch-sub l-es">Una definición de una sola línea, que la mayoría de los traders aplica sin sus condiciones.</p>
+      <p class="ch-sub l-de">Eine Definition in einer einzigen Zeile, die die meisten Trader ohne ihre Bedingungen anwenden.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un <strong>order block</strong> est la <strong>dernière bougie opposée avant un mouvement impulsif</strong> : la dernière bougie rouge avant un rally haussier, la dernière verte avant une chute. Le principe : avant qu'un déplacement de taille commence, une main institutionnelle a fini d'accumuler ou de distribuer, et la dernière bougie où elle était encore active, dans le sens contraire du move, marque approximativement où se trouve son stock d'ordres restants.</p>
+      <p class="l-en">An <strong>order block</strong> is the <strong>last opposite candle before an impulsive move</strong>: the last red candle before a bullish rally, the last green one before a drop. The idea: before a size move begins, an institutional hand has finished accumulating or distributing, and the last candle where it was still active, against the direction of the move, roughly marks where its remaining order stock sits.</p>
+      <p class="l-es">Un <strong>order block</strong> es la <strong>última vela opuesta antes de un movimiento impulsivo</strong>: la última vela roja antes de un rally alcista, la última verde antes de una caída. El principio: antes de que empiece un desplazamiento de tamaño, una mano institucional ha terminado de acumular o distribuir, y la última vela en la que aún estaba activa, en sentido contrario al move, marca aproximadamente dónde queda su stock de órdenes restantes.</p>
+      <p class="l-de">Ein <strong>Order Block</strong> ist die <strong>letzte Gegenkerze vor einer impulsiven Bewegung</strong>: die letzte rote Kerze vor einem bullischen Rally, die letzte grüne vor einem Absturz. Das Prinzip: Bevor eine große Bewegung beginnt, hat eine institutionelle Hand ihr Akkumulieren oder Distribuieren beendet – und die letzte Kerze, in der sie noch aktiv war, entgegen der Richtung des Moves, markiert ungefähr, wo ihr Bestand an Restorders liegt.</p>
+      <p class="l-fr">C'est une <strong>zone présumée</strong>, pas une certitude. Le Glossaire le formule ainsi : « présumée contenir de l'ordre institutionnel ». Une bougie opposée avant un mouvement quelconque n'est pas automatiquement un OB. Le chapitre suivant donne les conditions qui transforment cette présomption en zone exploitable.</p>
+      <p class="l-en">It's a <strong>presumed</strong> zone, not a certainty. The Glossary puts it exactly that way: "presumed to contain institutional order flow." An opposite candle before any random move isn't automatically an OB. The next chapter gives the conditions that turn that presumption into a tradable zone.</p>
+      <p class="l-es">Es una <strong>zona presunta</strong>, no una certeza. El Glosario lo formula así: «presuntamente contiene órdenes institucionales». Una vela opuesta antes de un movimiento cualquiera no es automáticamente un OB. El capítulo siguiente da las condiciones que convierten esa presunción en una zona operable.</p>
+      <p class="l-de">Es ist eine <strong>vermutete Zone</strong>, keine Gewissheit – das Glossar formuliert es so: „vermutlich institutionelle Orders enthaltend“. Eine Gegenkerze vor einer beliebigen Bewegung ist nicht automatisch ein OB. Das nächste Kapitel nennt die Bedingungen, die diese Vermutung in eine handelbare Zone verwandeln.</p>
+    </div>
+  </div>
+</section>
+<section id="criteres">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">Les critères de validité</span><span class="l-en">The validity criteria</span><span class="l-es">Los criterios de validez</span><span class="l-de">Die Gültigkeitskriterien</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Trois conditions séparent un OB exploitable d'une bougie rouge parmi d'autres.</p>
+      <p class="ch-sub l-en">Three conditions separate a tradable OB from just another red candle.</p>
+      <p class="ch-sub l-es">Tres condiciones separan un OB operable de una vela roja más.</p>
+      <p class="ch-sub l-de">Drei Bedingungen trennen einen handelbaren OB von einer beliebigen roten Kerze.</p>
+    </div>
+    <div>
+      <ol><li><hub-t class="l-fr">Un <strong>sweep préalable</strong> d'abord : la même exigence que pour un CHOCH digne de confiance (<em>Market Structure</em>, règle d'or n°&nbsp;4 ; <em>Liquidity Pools</em>, chapitre 6). Un OB qui naît après avoir consommé de la liquidité identifiable a une origine claire ; un OB qui apparaît au milieu d'un range sans rien avoir prélevé ne porte pas la même conviction.</hub-t><hub-t class="l-en">A <strong>prior sweep</strong> first: the same requirement as for a trustworthy CHOCH (<em>Market Structure</em>, golden rule #4; <em>Liquidity Pools</em>, chapter 6). An OB that forms after taking identifiable liquidity has a clear origin; one that appears mid-range without having taken anything doesn't carry the same conviction.</hub-t><hub-t class="l-es">Primero, un <strong>sweep previo</strong>: la misma exigencia que para un CHOCH fiable (<em>Market Structure</em>, regla de oro n.º&nbsp;4; <em>Liquidity Pools</em>, capítulo 6). Un OB que nace tras consumir liquidez identificable tiene un origen claro; un OB que aparece en mitad de un rango sin haber tomado nada no tiene la misma convicción.</hub-t><hub-t class="l-de">Zuerst ein <strong>vorheriger Sweep</strong>: dieselbe Anforderung wie für einen vertrauenswürdigen CHOCH (<em>Market Structure</em>, goldene Regel Nr. 4; <em>Liquidity Pools</em>, Kapitel 6). Ein OB, der nach dem Abgreifen identifizierbarer Liquidität entsteht, hat einen klaren Ursprung; ein OB, der mitten in einer Range erscheint, ohne etwas genommen zu haben, trägt nicht dieselbe Überzeugung.</hub-t></li><li><hub-t class="l-fr">Ensuite le <strong>displacement</strong> : la bougie qui suit l'OB doit avoir du corps et de la vitesse, pas une dérive molle. C'est le même test de qualité que celui posé pour le BOS dans <em>Market Structure</em> chapitre 2.</hub-t><hub-t class="l-en">Then <strong>displacement</strong>: the candle that follows the OB needs body and speed, not a soft drift. The same quality test already set for BOS in <em>Market Structure</em> chapter 2.</hub-t><hub-t class="l-es">Después, el <strong>displacement</strong>: la vela que sigue al OB debe tener cuerpo y velocidad, no una deriva blanda. Es el mismo test de calidad planteado para el BOS en <em>Market Structure</em>, capítulo 2.</hub-t><hub-t class="l-de">Dann das <strong>Displacement</strong>: Die Kerze nach dem OB muss Körper und Tempo haben, kein laues Abdriften – es ist derselbe Qualitätstest, der für den BOS in <em>Market Structure</em> Kapitel 2 gesetzt wurde.</hub-t></li><li><hub-t class="l-fr">Enfin un <strong>FVG adjacent</strong> : un déplacement assez rapide laisse presque toujours un déséquilibre derrière lui, juste après l'OB. Sa présence confirme que le mouvement avait la vitesse requise ; son absence n'invalide pas l'OB, mais affaiblit la thèse.</hub-t><hub-t class="l-en">Finally an <strong>adjacent FVG</strong>: a fast enough move almost always leaves an imbalance behind it, right after the OB. Its presence confirms the move had the required speed; its absence doesn't invalidate the OB, but weakens the thesis.</hub-t><hub-t class="l-es">Por último, un <strong>FVG adyacente</strong>: un desplazamiento lo bastante rápido casi siempre deja un desequilibrio detrás, justo después del OB. Su presencia confirma que el movimiento tuvo la velocidad requerida; su ausencia no invalida el OB, pero debilita la tesis.</hub-t><hub-t class="l-de">Schließlich ein <strong>angrenzendes FVG</strong>: Eine ausreichend schnelle Bewegung hinterlässt fast immer ein Ungleichgewicht, direkt nach dem OB. Seine Präsenz bestätigt, dass die Bewegung das nötige Tempo hatte; sein Fehlen entwertet den OB nicht, schwächt aber die These.</hub-t></li></ol>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ob-valid"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, la dernière bougie rouge avant un displacement franc : un OB, avec sa CE marquée. À droite, une bougie rouge parmi du bruit sans suite : <b>rien ne la distingue, ce n'est qu'une bougie.</b></span>
+        <span class="l-en">On the left, the last red candle before clean displacement: an OB, with its CE marked. On the right, a red candle among noise with nothing following: <b>nothing sets it apart, it's just a candle.</b></span>
+        <span class="l-es">A la izquierda, la última vela roja antes de un displacement claro: un OB, con su CE marcada. A la derecha, una vela roja entre ruido sin continuación: <b>nada la distingue, es solo una vela.</b></span>
+        <span class="l-de">Links die letzte rote Kerze vor einem klaren Displacement: ein OB, mit markiertem CE. Rechts eine rote Kerze im Rauschen ohne Fortsetzung: <b>Nichts hebt sie ab, sie ist nur eine Kerze.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <figure class="figure anim-scene">
+      <div data-fig="ob-order"></div>
+      <figcaption>
+        <span class="l-fr">Les trois critères, dans l'ordre où ils apparaissent sur le graphique. <b>Le sweep fournit le carburant, l'OB marque la dernière main opposée, le displacement confirme la conviction.</b></span>
+        <span class="l-en">The three criteria, in the order they appear on the chart. <b>The sweep supplies the fuel, the OB marks the last opposing hand, displacement confirms conviction.</b></span>
+        <span class="l-es">Los tres criterios, en el orden en que aparecen en el gráfico. <b>El sweep aporta el combustible, el OB marca la última mano opuesta, el displacement confirma la convicción.</b></span>
+        <span class="l-de">Die drei Kriterien in der Reihenfolge, in der sie im Chart erscheinen. <b>Der Sweep liefert den Treibstoff, der OB markiert die letzte Gegenhand, das Displacement bestätigt die Überzeugung.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="mitigation">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2>Mitigation</h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le prix revient dans la zone. Deux issues seulement, et une seule question tranche.</p>
+      <p class="ch-sub l-en">Price returns to the zone. Only two outcomes, and one question decides between them.</p>
+      <p class="ch-sub l-es">El precio vuelve a la zona. Solo hay dos desenlaces, y una única pregunta decide.</p>
+      <p class="ch-sub l-de">Der Preis kehrt in die Zone zurück. Es gibt nur zwei Ausgänge, und eine einzige Frage entscheidet.</p>
+    </div>
+    <div>
+      <p class="l-fr">Quand le prix revient tester un OB, il consulte un niveau précis : la <strong>CE</strong> (<em>Consequent Encroachment</em>), le point médian du corps, 50 % entre l'open et le close de la bougie OB. <em>Rejection Blocks</em> l'appelle CE dans son propre tableau ; le Glossaire l'appelle MT (<em>Mean Threshold</em>). Même niveau, deux noms : ce module utilise CE.</p>
+      <p class="l-en">When price comes back to test an OB, it checks one precise level: the <strong>CE</strong> (<em>Consequent Encroachment</em>), the body's midpoint, 50% between the OB candle's open and close. <em>Rejection Blocks</em> calls it CE in its own table; the Glossary calls it MT (<em>Mean Threshold</em>). Same level, two names: this module uses CE.</p>
+      <p class="l-es">Cuando el precio vuelve a testear un OB, consulta un nivel preciso: la <strong>CE</strong> (<em>Consequent Encroachment</em>), el punto medio del cuerpo, el 50 % entre el open y el close de la vela OB. <em>Rejection Blocks</em> la llama CE en su propia tabla; el Glosario la llama MT (<em>Mean Threshold</em>). Mismo nivel, dos nombres: este módulo usa CE.</p>
+      <p class="l-de">Kommt der Preis zurück, um einen OB zu testen, prüft er ein ganz bestimmtes Level: das <strong>CE</strong> (<em>Consequent Encroachment</em>), den Mittelpunkt des Körpers – 50 % zwischen Open und Close der OB-Kerze. <em>Rejection Blocks</em> nennt es in seiner eigenen Tabelle CE; das Glossar nennt es MT (<em>Mean Threshold</em>). Gleiches Level, zwei Namen – dieses Modul verwendet CE.</p>
+      <p class="l-fr">Deux issues, une seule question : <strong>le corps clôture-t-il à travers la CE, ou pas ?</strong> S'il reste du bon côté, l'OB est <strong>défendu</strong> : la main institutionnelle qui l'a laissé derrière elle est toujours active, le prix repart dans le sens d'origine. S'il clôture au-delà, l'OB est <strong>liquidé</strong> : la défense a échoué, la zone n'a plus rien à protéger dans son sens d'origine. C'est le début du chapitre suivant.</p>
+      <p class="l-en">Two outcomes, one question: <strong>does the body close through the CE, or not?</strong> If it stays on the right side, the OB is <strong>defended</strong>: the institutional hand that left it behind is still active, price resumes its original direction. If it closes beyond, the OB is <strong>liquidated</strong>: the defense failed, the zone has nothing left to protect in its original direction. That's where the next chapter picks up.</p>
+      <p class="l-es">Dos desenlaces, una sola pregunta: <strong>¿el cuerpo cierra a través de la CE o no?</strong> Si se queda en el lado correcto, el OB está <strong>defendido</strong>: la mano institucional que lo dejó atrás sigue activa y el precio retoma el sentido original. Si cierra más allá, el OB queda <strong>liquidado</strong>: la defensa ha fallado y la zona ya no tiene nada que proteger en su sentido original. Ahí empieza el capítulo siguiente.</p>
+      <p class="l-de">Zwei Ausgänge, eine einzige Frage: <strong>Schließt der Körper durch das CE hindurch oder nicht?</strong> Bleibt er auf der richtigen Seite, ist der OB <strong>verteidigt</strong> – die institutionelle Hand, die ihn hinterlassen hat, ist weiter aktiv, der Preis läuft in die ursprüngliche Richtung weiter. Schließt er jenseits davon, ist der OB <strong>liquidiert</strong> – die Verteidigung ist gescheitert, die Zone hat in ihrer ursprünglichen Richtung nichts mehr zu schützen. Hier setzt das nächste Kapitel an.</p>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Ne pas confondre avec le Mitigation Block</span><span class="l-en">Don't confuse with the Mitigation Block</span><span class="l-es">No confundir con el Mitigation Block</span><span class="l-de">Nicht mit dem Mitigation Block verwechseln</span></span>
+      <p class="l-fr">« Mitiger » ici est un verbe générique : le prix revient consommer la zone. Le Glossaire nomme aussi un <strong>Mitigation Block (MB)</strong> : un PD array <em>distinct</em>, une zone qui permet à une position perdante de sortir à breakeven avant que le prix reparte dans le sens d'origine, <em>sans</em> changement de camp. Un OB défendu et un MB peuvent se ressembler en surface ; seul le breaker (chapitre suivant) change de polarité.</p>
+      <p class="l-en">"Mitigating" here is a generic verb: price comes back and consumes the zone. The Glossary also names a <strong>Mitigation Block (MB)</strong>: a <em>distinct</em> PD array, a zone that lets a losing position exit at breakeven before price resumes its original direction, <em>without</em> switching sides. A defended OB and an MB can look alike on the surface; only the breaker (next chapter) flips polarity.</p>
+      <p class="l-es">«Mitigar» es aquí un verbo genérico: el precio vuelve a consumir la zona. El Glosario nombra además un <strong>Mitigation Block (MB)</strong>: un PD array <em>distinto</em>, una zona que permite a una posición perdedora salir en breakeven antes de que el precio retome el sentido original, <em>sin</em> cambio de bando. Un OB defendido y un MB pueden parecerse en la superficie; solo el breaker (capítulo siguiente) cambia de polaridad.</p>
+      <p class="l-de">„Mitigieren“ ist hier ein allgemeines Verb: Der Preis kehrt zurück und verbraucht die Zone. Das Glossar nennt außerdem einen <strong>Mitigation Block (MB)</strong> – ein <em>eigenständiges</em> PD Array, eine Zone, die einer Verlustposition erlaubt, auf Breakeven auszusteigen, bevor der Preis in die ursprüngliche Richtung weiterläuft, <em>ohne</em> Seitenwechsel. Ein verteidigter OB und ein MB können oberflächlich ähnlich aussehen; nur der Breaker (nächstes Kapitel) wechselt die Polarität.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ob-defend"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, la CE tient : l'OB reste actif, le mouvement d'origine continue. À droite, la CE cède : <b>le corps clôture au-delà, la défense a échoué.</b></span>
+        <span class="l-en">On the left, the CE holds: the OB stays active, the original move continues. On the right, the CE gives way: <b>the body closes beyond it, the defense failed.</b></span>
+        <span class="l-es">A la izquierda, la CE aguanta: el OB sigue activo y el movimiento original continúa. A la derecha, la CE cede: <b>el cuerpo cierra más allá, la defensa ha fallado.</b></span>
+        <span class="l-de">Links hält das CE: Der OB bleibt aktiv, die ursprüngliche Bewegung setzt sich fort. Rechts gibt das CE nach: <b>Der Körper schließt jenseits davon, die Verteidigung ist gescheitert.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">GexDash ne trace pas les order blocks : les choisir reste ton travail. Il aide à les vérifier. Dessine la zone (crayon du Chart ou du Footprint, Rectangle), puis regarde le Footprint quand le prix y revient : un mur « ABS » ou un iceberg du côté qui doit défendre dit que quelqu'un est là. Une zone traversée sans aucun des deux n'a pas de défenseur.</hub-t><hub-t class="l-en">GexDash does not draw order blocks: choosing them is still your job. It helps you check them. Draw the zone (pencil on the Chart or the Footprint, Rectangle), then watch the Footprint when price comes back: an “ABS” wall or an iceberg on the side that should defend says someone is there. A zone crossed with neither has no defender.</hub-t><hub-t class="l-es">GexDash no traza los order blocks: elegirlos sigue siendo tu trabajo. Te ayuda a comprobarlos. Dibuja la zona (lápiz del Gráfico o del Footprint, Rectángulo) y mira el Footprint cuando el precio vuelva: un muro «ABS» o un iceberg del lado que debe defender indica que hay alguien. Una zona atravesada sin ninguno de los dos no tiene defensor.</hub-t><hub-t class="l-de">GexDash zeichnet keine Order Blocks ein: Sie auszuwählen bleibt deine Aufgabe. Es hilft dir, sie zu prüfen. Zeichne die Zone (Stift im Chart oder Footprint, Rechteck) und schau auf den Footprint, wenn der Preis zurückkommt: Eine „ABS“-Wand oder ein Iceberg auf der Seite, die verteidigen soll, zeigt, dass jemand da ist. Eine Zone, die ohne beides durchlaufen wird, hat keinen Verteidiger.</hub-t></p></aside></div>
+</section>
+<section id="breaker">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Le breaker</span><span class="l-en">The breaker</span><span class="l-es">El breaker</span><span class="l-de">Der Breaker</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le miroir exact de l'iFVG, même mécanique, un corps de bougie au lieu d'un gap.</p>
+      <p class="ch-sub l-en">The exact mirror of the iFVG, same mechanic, a candle body instead of a gap.</p>
+      <p class="ch-sub l-es">El espejo exacto del iFVG, misma mecánica, un cuerpo de vela en lugar de un gap.</p>
+      <p class="ch-sub l-de">Das exakte Spiegelbild des iFVG – gleiche Mechanik, ein Kerzenkörper statt eines Gaps.</p>
+    </div>
+    <div>
+      <p class="l-fr"><em>FVG &amp; iFVG</em> chapitre 5 pose déjà la mécanique complète de l'inversion, au niveau des positions, pas par magie de ligne. Le <strong>breaker</strong> (BR) est exactement ce même mécanisme appliqué à un OB : un OB qui échoue (le prix clôture à travers sa CE) devient support ou résistance <em>dans l'autre sens</em>. Ceux qui avaient tradé l'OB dans son sens d'origine sont piégés ; leurs stops, une fois déclenchés, alimentent le mouvement inverse. Au retest suivant (par l'autre face), la zone défend son nouveau camp.</p>
+      <p class="l-en"><em>FVG &amp; iFVG</em> chapter 5 already lays out the full inversion mechanic, at the position level, not a magic line. The <strong>breaker</strong> (BR) is that exact same mechanism applied to an OB: an OB that fails (price closes through its CE) becomes support or resistance <em>in the other direction</em>. Whoever traded the OB in its original direction is trapped; their stops, once triggered, fuel the reverse move. On the next retest (from the other side), the zone defends its new side.</p>
+      <p class="l-es"><em>FVG &amp; iFVG</em> capítulo 5 ya plantea la mecánica completa de la inversión, a nivel de posiciones, no por magia de una línea. El <strong>breaker</strong> (BR) es exactamente ese mismo mecanismo aplicado a un OB: un OB que falla (el precio cierra a través de su CE) se convierte en soporte o resistencia <em>en el otro sentido</em>. Quienes operaron el OB en su sentido original quedan atrapados; sus stops, una vez activados, alimentan el movimiento inverso. En el siguiente retest (por la otra cara), la zona defiende su nuevo bando.</p>
+      <p class="l-de"><em>FVG &amp; iFVG</em> Kapitel 5 legt bereits die vollständige Mechanik der Inversion dar – auf Positionsebene, nicht durch Linienmagie. Der <strong>Breaker</strong> (BR) ist genau derselbe Mechanismus, angewendet auf einen OB: Ein OB, der scheitert (der Preis schließt durch sein CE), wird zu Unterstützung oder Widerstand <em>in der Gegenrichtung</em>. Wer den OB in seiner ursprünglichen Richtung gehandelt hat, sitzt in der Falle; deren Stops treiben, einmal ausgelöst, die Gegenbewegung an. Beim nächsten Retest – von der anderen Seite – verteidigt die Zone ihre neue Seite.</p>
+      <p class="l-fr">Le Glossaire le formule en une phrase : « les traders piégés dans le premier OB doivent en sortir → ça crée du flow ». C'est la même arithmétique de positions que l'iFVG, pas de la magie de ligne.</p>
+      <p class="l-en">The Glossary puts it in one line: "traders trapped in the first OB have to get out → that creates flow." It's the same position arithmetic as the iFVG, not line magic.</p>
+      <p class="l-es">El Glosario lo formula en una frase: «los traders atrapados en el primer OB tienen que salir → eso crea flow». Es la misma aritmética de posiciones que el iFVG, no magia de líneas.</p>
+      <p class="l-de">Das Glossar bringt es in einem Satz auf den Punkt: „Trader, die im ersten OB gefangen sind, müssen raus → das erzeugt Flow.“ Es ist dieselbe Positionsarithmetik wie beim iFVG, keine Linienmagie.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ob-breaker"></div>
+      <figcaption>
+        <span class="l-fr">Trois actes, comme l'iFVG. La zone tient une fois, cède la fois suivante, puis <b>défend le camp opposé au retest suivant : un breaker n'est jamais un OB qui a juste changé d'avis, c'est un OB qui a changé de propriétaire.</b></span>
+        <span class="l-en">Three acts, like the iFVG. The zone holds once, gives way the next time, then <b>defends the opposite side on the next retest: a breaker is never an OB that just changed its mind, it's an OB that changed owners.</b></span>
+        <span class="l-es">Tres actos, como el iFVG. La zona aguanta una vez, cede la siguiente, y luego <b>defiende el bando opuesto en el siguiente retest: un breaker nunca es un OB que simplemente cambió de opinión, es un OB que cambió de dueño.</b></span>
+        <span class="l-de">Drei Akte, wie beim iFVG. Die Zone hält einmal, gibt beim nächsten Mal nach und <b>verteidigt dann beim nächsten Retest die Gegenseite – ein Breaker ist nie ein OB, der nur seine Meinung geändert hat, sondern ein OB, der den Besitzer gewechselt hat.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="comparatif">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">OB vs Rejection Block vs FVG</span><span class="l-en">OB vs Rejection Block vs FVG</span><span class="l-es">OB vs Rejection Block vs FVG</span><span class="l-de">OB vs Rejection Block vs FVG</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr"><em>Rejection Blocks</em> pose déjà le duel OB / RB à deux colonnes. Voici la troisième.</p>
+      <p class="ch-sub l-en"><em>Rejection Blocks</em> already sets up the OB / RB duel at two columns. Here's the third.</p>
+      <p class="ch-sub l-es"><em>Rejection Blocks</em> ya plantea el duelo OB / RB a dos columnas. Aquí va la tercera.</p>
+      <p class="ch-sub l-de"><em>Rejection Blocks</em> stellt das Duell OB / RB bereits mit zwei Spalten auf. Hier ist die dritte.</p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th></th><th>Order Block</th><th>Rejection Block</th><th>FVG</th></tr></thead>
+        <tbody>
+<tr><td><span class="l-fr">Zone définie par</span><span class="l-en">Zone defined by</span><span class="l-es">Zona definida por</span><span class="l-de">Zone definiert durch</span></td><td><hub-t class="l-fr">le corps (open→close) de la dernière bougie opposée</hub-t><hub-t class="l-en">the body (open→close) of the last opposite candle</hub-t><hub-t class="l-es">el cuerpo (open→close) de la última vela opuesta</hub-t><hub-t class="l-de">den Körper (open→close) der letzten Gegenkerze</hub-t></td><td><hub-t class="l-fr">la mèche du sweep candle, au-delà du niveau balayé</hub-t><hub-t class="l-en">the sweep candle's wick, beyond the swept level</hub-t><hub-t class="l-es">la mecha de la sweep candle, más allá del nivel barrido</hub-t><hub-t class="l-de">den Docht der Sweep Candle, jenseits des gesweepten Levels</hub-t></td><td><hub-t class="l-fr">l'écart entre la mèche de la bougie 1 et celle de la bougie 3</hub-t><hub-t class="l-en">the gap between candle 1's wick and candle 3's wick</hub-t><hub-t class="l-es">el espacio entre la mecha de la vela 1 y la de la vela 3</hub-t><hub-t class="l-de">die Lücke zwischen dem Docht von Kerze 1 und dem von Kerze 3</hub-t></td></tr>
+<tr><td><span class="l-fr">Ce que ça représente</span><span class="l-en">What it represents</span><span class="l-es">Qué representa</span><span class="l-de">Was sie darstellt</span></td><td><hub-t class="l-fr">accumulation / distribution avant la delivery</hub-t><hub-t class="l-en">accumulation / distribution before delivery</hub-t><hub-t class="l-es">acumulación / distribución antes de la delivery</hub-t><hub-t class="l-de">Akkumulation / Distribution vor der Delivery</hub-t></td><td><hub-t class="l-fr">l'extrême de la manipulation, là où le sweep a été rejeté</hub-t><hub-t class="l-en">the manipulation extreme, where the sweep got rejected</hub-t><hub-t class="l-es">el extremo de la manipulación, donde se rechazó el sweep</hub-t><hub-t class="l-de">das Extrem der Manipulation, wo der Sweep abgewiesen wurde</hub-t></td><td><hub-t class="l-fr">un vide d'exécution : le prix a traversé sans négocier</hub-t><hub-t class="l-en">an execution void: price crossed without trading</hub-t><hub-t class="l-es">un vacío de ejecución: el precio cruzó sin negociar</hub-t><hub-t class="l-de">eine Ausführungslücke – der Preis lief durch, ohne zu handeln</hub-t></td></tr>
+<tr><td><span class="l-fr">Position dans la séquence</span><span class="l-en">Position in the sequence</span><span class="l-es">Posición en la secuencia</span><span class="l-de">Position in der Sequenz</span></td><td><hub-t class="l-fr">juste avant le displacement, souvent sur la bougie du sweep</hub-t><hub-t class="l-en">just before the displacement, often on the sweep candle</hub-t><hub-t class="l-es">justo antes del displacement, a menudo en la vela del sweep</hub-t><hub-t class="l-de">direkt vor dem Displacement, oft auf der Sweep-Kerze</hub-t></td><td><hub-t class="l-fr">au niveau balayé et au-delà</hub-t><hub-t class="l-en">at the swept level and beyond</hub-t><hub-t class="l-es">en el nivel barrido y más allá</hub-t><hub-t class="l-de">am gesweepten Level und darüber hinaus</hub-t></td><td><hub-t class="l-fr">pendant le displacement lui-même</hub-t><hub-t class="l-en">during the displacement itself</hub-t><hub-t class="l-es">durante el propio displacement</hub-t><hub-t class="l-de">während des Displacements selbst</hub-t></td></tr>
+<tr><td><span class="l-fr">Niveau d'entrée</span><span class="l-en">Entry level</span><span class="l-es">Nivel de entrada</span><span class="l-de">Einstiegslevel</span></td><td><hub-t class="l-fr">50 % du corps (CE)</hub-t><hub-t class="l-en">50% of the body (CE)</hub-t><hub-t class="l-es">50 % del cuerpo (CE)</hub-t><hub-t class="l-de">50 % des Körpers (CE)</hub-t></td><td><hub-t class="l-fr">(mèche + close) / 2</hub-t><hub-t class="l-en">(wick + close) / 2</hub-t><hub-t class="l-es">(mecha + cierre) / 2</hub-t><hub-t class="l-de">(Docht + Schlusskurs) / 2</hub-t></td><td><hub-t class="l-fr">souvent la CE du gap</hub-t><hub-t class="l-en">often the gap's CE</hub-t><hub-t class="l-es">a menudo la CE del gap</hub-t><hub-t class="l-de">oft das CE des Gaps</hub-t></td></tr>
+<tr><td><span class="l-fr">Invalidation</span><span class="l-en">Invalidation</span><span class="l-es">Invalidación</span><span class="l-de">Invalidierung</span></td><td><hub-t class="l-fr">close à travers la CE → devient un breaker</hub-t><hub-t class="l-en">close through the CE → becomes a breaker</hub-t><hub-t class="l-es">cierre a través de la CE → se convierte en breaker</hub-t><hub-t class="l-de">Schlusskurs durch das CE → wird zum Breaker</hub-t></td><td><hub-t class="l-fr">close du corps au-delà de l'extrême de la mèche</hub-t><hub-t class="l-en">body close beyond the wick's extreme</hub-t><hub-t class="l-es">cierre del cuerpo más allá del extremo de la mecha</hub-t><hub-t class="l-de">Körper-Schlusskurs jenseits des Docht-Extrems</hub-t></td><td><hub-t class="l-fr">close complet à travers la borne opposée → devient un iFVG</hub-t><hub-t class="l-en">full close through the opposite edge → becomes an iFVG</hub-t><hub-t class="l-es">cierre completo a través del borde opuesto → se convierte en iFVG</hub-t><hub-t class="l-de">vollständiger Schlusskurs durch die gegenüberliegende Grenze → wird zum iFVG</hub-t></td></tr>
+</tbody>
+      </table>
+    </div><div data-film="rejet"></div>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Le fil commun</span><span class="l-en">The common thread</span><span class="l-es">El hilo común</span><span class="l-de">Der rote Faden</span></span>
+      <p class="l-fr">Les trois PD arrays échouent de la même façon : un close qui traverse leur niveau de référence. Et les trois, une fois échoués, ne disparaissent pas : l'OB devient breaker, le FVG devient iFVG. Seul le RB n'a pas de miroir nommé : sa mèche épuisée ne devient rien de nouveau, elle est simplement invalidée.</p>
+      <p class="l-en">All three PD arrays fail the same way: a close that crosses their reference level. And all three, once failed, don't disappear: the OB becomes a breaker, the FVG becomes an iFVG. Only the RB has no named mirror: its spent wick doesn't become anything new, it's simply invalidated.</p>
+      <p class="l-es">Los tres PD arrays fallan de la misma manera: un cierre que atraviesa su nivel de referencia. Y los tres, una vez fallados, no desaparecen: el OB se convierte en breaker, el FVG en iFVG. Solo el RB no tiene un espejo con nombre: su mecha agotada no se convierte en nada nuevo, simplemente queda invalidada.</p>
+      <p class="l-de">Die drei PD Arrays scheitern auf dieselbe Weise: ein Schlusskurs, der ihr Referenzlevel durchquert. Und alle drei verschwinden nach dem Scheitern nicht – der OB wird zum Breaker, das FVG zum iFVG. Nur der RB hat kein benanntes Spiegelbild: Sein erschöpfter Docht wird zu nichts Neuem, er ist einfach invalidiert.</p>
+    </div>
+  </div>
+</section>
+<section id="hierarchie">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">La hiérarchie temporelle</span><span class="l-en">The time hierarchy</span><span class="l-es">La jerarquía temporal</span><span class="l-de">Die zeitliche Hierarchie</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le même principe que dans <em>Market Structure</em>, appliqué aux zones plutôt qu'aux swings.</p>
+      <p class="ch-sub l-en">The same principle as in <em>Market Structure</em>, applied to zones instead of swings.</p>
+      <p class="ch-sub l-es">El mismo principio que en <em>Market Structure</em>, aplicado a zonas en lugar de a swings.</p>
+      <p class="ch-sub l-de">Dasselbe Prinzip wie in <em>Market Structure</em>, angewendet auf Zonen statt auf Swings.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un OB H1 pèse plus qu'un OB M5 formé à l'intérieur de sa zone : le premier héberge l'ordre d'un participant qui pense en heures, le second celui d'un participant qui pense en minutes. Quand un OB de timeframe inférieur se forme <em>à l'intérieur</em> d'un OB de timeframe supérieur encore actif, ce n'est pas une contradiction. C'est une confluence : les deux mains regardent la même zone à des échelles différentes.</p><p class="l-en">An H1 OB outweighs an M5 OB that formed inside its zone: the first hosts the order flow of a participant thinking in hours, the second one thinking in minutes. When a lower-timeframe OB forms <em>inside</em> a still-active higher-timeframe OB, that's not a contradiction. It's confluence: both hands are looking at the same zone at different scales.</p><p class="l-es">Un OB H1 pesa más que un OB M5 formado dentro de su zona: el primero alberga la orden de un participante que piensa en horas, el segundo la de uno que piensa en minutos. Cuando un OB de timeframe inferior se forma <em>dentro</em> de un OB de timeframe superior todavía activo, no es una contradicción. Es una confluencia: las dos manos miran la misma zona a escalas distintas.</p><p class="l-de">Ein H1-OB wiegt mehr als ein M5-OB, der sich innerhalb seiner Zone gebildet hat: Der erste beherbergt die Order eines Teilnehmers, der in Stunden denkt, der zweite die eines Teilnehmers, der in Minuten denkt. Bildet sich ein OB eines niedrigeren Timeframes <em>innerhalb</em> eines noch aktiven OB eines höheren Timeframes, ist das kein Widerspruch – es ist Konfluenz: Beide Hände schauen auf dieselbe Zone, in unterschiedlichen Maßstäben.</p><p class="l-fr">Le conflit n'apparaît que si le LTF casse et clôture au travers du HTF : dans ce cas, comme pour un CHOCH bas timeframe contre un biais H1 intact, c'est le HTF qui fait autorité tant que sa propre CE n'a pas cédé.</p><p class="l-en">Conflict only appears if the LTF breaks and closes through the HTF: in that case, just like a low-timeframe CHOCH against an intact H1 bias, the HTF rules until it has itself given up its CE.</p><p class="l-es">El conflicto solo aparece si el LTF rompe y cierra a través del HTF: en ese caso, como con un CHOCH de timeframe bajo contra un sesgo H1 intacto, el HTF manda mientras su propia CE no haya cedido.</p><p class="l-de">Ein Konflikt entsteht nur, wenn der LTF durch den HTF bricht und schließt: In diesem Fall gibt – wie bei einem CHOCH auf niedrigem Timeframe gegen einen intakten H1-Bias – der HTF den Ton an, solange sein eigenes CE nicht nachgegeben hat.</p>
+    </div>
+  </div>
+</section>
+<section id="playbook">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">Playbook : deux scénarios</span><span class="l-en">Playbook: two scenarios</span><span class="l-es">Playbook: dos escenarios</span><span class="l-de">Playbook – zwei Szenarien</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le squelette, pas la session complète : <em>Footprint Execution ICT</em> descend au niveau de la cellule.</p>
+      <p class="ch-sub l-en">The skeleton, not the full session: <em>Footprint Execution ICT</em> drills down to the cell level.</p>
+      <p class="ch-sub l-es">El esqueleto, no la sesión completa: <em>Footprint Execution ICT</em> baja hasta el nivel de la celda.</p>
+      <p class="ch-sub l-de">Das Skelett, nicht die ganze Session – <em>Footprint Execution ICT</em> geht bis auf Zellebene hinunter.</p>
+    </div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">1 · OB de continuation</span><span class="l-en">1 · Continuation OB</span><span class="l-es">1 · OB de continuación</span><span class="l-de">1 · Fortsetzungs-OB</span></h5>
+        <ul>
+          <li class="l-fr">Sweep de SSL, dernière bougie rouge avant un displacement franc qui laisse un FVG : les trois critères réunis.</li>
+          <li class="l-fr">Premier retest : la CE tient, corps reclôture au-dessus.</li>
+          <li class="l-fr">Entrée à la CE, stop sous l'extrême de l'OB.</li>
+          <li class="l-fr"><strong>Lecture</strong> : OB défendu, le mouvement d'origine reprend, même sens que le displacement qui l'a créé.</li>
+          <li class="l-en">SSL sweep, last red candle before clean displacement that leaves an FVG, all three criteria present.</li>
+          <li class="l-en">First retest: the CE holds, body closes back above.</li>
+          <li class="l-en">Entry at the CE, stop below the OB's extreme.</li>
+          <li class="l-en"><strong>Read</strong>: OB defended, the original move resumes, same direction as the displacement that created it.</li>
+          <li class="l-es">Sweep de SSL, última vela roja antes de un displacement claro que deja un FVG: los tres criterios reunidos.</li>
+          <li class="l-es">Primer retest: la CE aguanta, el cuerpo vuelve a cerrar por encima.</li>
+          <li class="l-es">Entrada en la CE, stop bajo el extremo del OB.</li>
+          <li class="l-es"><strong>Lectura</strong>: OB defendido, el movimiento original se reanuda, mismo sentido que el displacement que lo creó.</li>
+          <li class="l-de">SSL-Sweep, letzte rote Kerze vor einem klaren Displacement, das ein FVG hinterlässt – alle drei Kriterien erfüllt.</li>
+          <li class="l-de">Erster Retest: Das CE hält, der Körper schließt wieder darüber.</li>
+          <li class="l-de">Einstieg am CE, Stop unter dem Extrem des OB.</li>
+          <li class="l-de"><strong>Lesart</strong>: OB verteidigt, die ursprüngliche Bewegung setzt sich fort – gleiche Richtung wie das Displacement, das ihn erzeugt hat.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">2 · Breaker de retournement</span><span class="l-en">2 · Reversal breaker</span><span class="l-es">2 · Breaker de reversión</span><span class="l-de">2 · Umkehr-Breaker</span></h5>
+        <ul>
+          <li class="l-fr">Un OB haussier existant est retesté et le corps clôture sous sa CE : liquidé.</li>
+          <li class="l-fr">Le prix continue, puis revient retester la même zone par en-dessous.</li>
+          <li class="l-fr">Rejet net au contact : entrée short, stop au-dessus de la zone.</li>
+          <li class="l-fr"><strong>Lecture</strong> : les longs piégés dans l'OB d'origine alimentent le rejet. Le breaker n'a pas besoin d'un nouveau catalyseur, seulement de leurs stops.</li>
+          <li class="l-en">An existing bullish OB gets retested and the body closes below its CE. Liquidated.</li>
+          <li class="l-en">Price continues, then comes back to retest the same zone from below.</li>
+          <li class="l-en">Clean rejection on contact: short entry, stop above the zone.</li>
+          <li class="l-en"><strong>Read</strong>: the longs trapped in the original OB fuel the rejection. The breaker needs no new catalyst, only their stops.</li>
+          <li class="l-es">Un OB alcista existente es retesteado y el cuerpo cierra bajo su CE: liquidado.</li>
+          <li class="l-es">El precio continúa y luego vuelve a retestear la misma zona desde abajo.</li>
+          <li class="l-es">Rechazo limpio en el contacto: entrada short, stop sobre la zona.</li>
+          <li class="l-es"><strong>Lectura</strong>: los longs atrapados en el OB original alimentan el rechazo. El breaker no necesita un nuevo catalizador, solo sus stops.</li>
+          <li class="l-de">Ein bestehender bullischer OB wird retestet und der Körper schließt unter seinem CE – liquidiert.</li>
+          <li class="l-de">Der Preis läuft weiter und kehrt dann zurück, um dieselbe Zone von unten zu retesten.</li>
+          <li class="l-de">Saubere Rejection beim Kontakt: Short-Einstieg, Stop über der Zone.</li>
+          <li class="l-de"><strong>Lesart</strong>: Die im ursprünglichen OB gefangenen Longs treiben die Rejection an – der Breaker braucht keinen neuen Katalysator, nur deren Stops.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Cinq principes. Aucun ne trade : tous protègent contre le fait de nommer OB une bougie qui n'en est pas une.</p>
+      <p class="ch-sub l-en">Five principles. None of them trades: all of them guard against calling a candle an OB when it isn't one.</p>
+      <p class="ch-sub l-es">Cinco principios. Ninguno opera: todos protegen contra el error de llamar OB a una vela que no lo es.</p>
+      <p class="ch-sub l-de">Fünf Prinzipien. Keines handelt – alle schützen davor, eine Kerze OB zu nennen, die keiner ist.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">Une bougie opposée sans sweep ni displacement n'est pas un OB</hub-t><hub-t class="l-en">An opposite candle with no sweep and no displacement isn't an OB</hub-t><hub-t class="l-es">Una vela opuesta sin sweep ni displacement no es un OB</hub-t><hub-t class="l-de">Eine Gegenkerze ohne Sweep und ohne Displacement ist kein OB</hub-t></h4><p><hub-t class="l-fr">C'est une présomption qui a besoin de ses trois critères : sinon, ce n'est qu'une bougie parmi d'autres.</hub-t><hub-t class="l-en">It's a presumption that needs its three criteria: otherwise it's just another candle.</hub-t><hub-t class="l-es">Es una presunción que necesita sus tres criterios: si no, es solo una vela más.</hub-t><hub-t class="l-de">Sie ist eine Vermutung, die ihre drei Kriterien braucht – sonst ist sie nur eine Kerze unter vielen.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">CE et MT sont le même niveau</hub-t><hub-t class="l-en">CE and MT are the same level</hub-t><hub-t class="l-es">CE y MT son el mismo nivel</hub-t><hub-t class="l-de">CE und MT sind dasselbe Level</hub-t></h4><p><hub-t class="l-fr">Ce cours utilise CE ; le Glossaire utilise MT. Ne te laisse jamais dérouter par l'étiquette d'une autre source.</hub-t><hub-t class="l-en">This course uses CE; the Glossary uses MT. Never let another source's label throw you.</hub-t><hub-t class="l-es">Este curso usa CE; el Glosario usa MT. No dejes que la etiqueta de otra fuente te desoriente.</hub-t><hub-t class="l-de">Dieser Kurs verwendet CE; das Glossar verwendet MT. Lass dich nie von der Bezeichnung einer anderen Quelle verwirren.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Mitigation générique et Mitigation Block (MB) sont deux choses différentes</hub-t><hub-t class="l-en">Generic mitigation and the Mitigation Block (MB) are two different things</hub-t><hub-t class="l-es">La mitigación genérica y el Mitigation Block (MB) son dos cosas distintas</hub-t><hub-t class="l-de">Generische Mitigation und der Mitigation Block (MB) sind zwei verschiedene Dinge</hub-t></h4><p><hub-t class="l-fr">Le premier est un emploi générique du verbe, le second un PD array nommé, sans changement de polarité. Ne les confonds ni l'un ni l'autre avec le breaker, qui, lui, change de camp.</hub-t><hub-t class="l-en">One describes a verb, the other a named PD array with no polarity change. Don't confuse either with the breaker, which does switch sides.</hub-t><hub-t class="l-es">La primera es un uso genérico del verbo, el segundo un PD array con nombre, sin cambio de polaridad. No confundas ninguno de los dos con el breaker, que sí cambia de bando.</hub-t><hub-t class="l-de">Die erste ist eine allgemeine Verwendung des Verbs, der zweite ein benanntes PD Array ohne Polaritätswechsel. Verwechsle keines von beiden mit dem Breaker, der sehr wohl die Seite wechselt.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un breaker n'existe qu'après une liquidation confirmée</hub-t><hub-t class="l-en">A breaker only exists after a confirmed liquidation</hub-t><hub-t class="l-es">Un breaker solo existe tras una liquidación confirmada</hub-t><hub-t class="l-de">Ein Breaker existiert erst nach einer bestätigten Liquidation</hub-t></h4><p><hub-t class="l-fr">Sans le close à travers la CE, il n'y a rien à retester par l'autre face, juste un OB encore actif.</hub-t><hub-t class="l-en">Without the close through the CE, there's nothing to retest from the other side, just a still-active OB.</hub-t><hub-t class="l-es">Sin el cierre a través de la CE, no hay nada que retestear por la otra cara, solo un OB todavía activo.</hub-t><hub-t class="l-de">Ohne den Schlusskurs durch das CE gibt es nichts, was man von der anderen Seite retesten könnte – nur einen noch aktiven OB.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un OB de timeframe supérieur fait autorité sur un OB inférieur imbriqué</hub-t><hub-t class="l-en">A higher-timeframe OB outranks a nested lower one</hub-t><hub-t class="l-es">Un OB de timeframe superior manda sobre un OB inferior anidado</hub-t><hub-t class="l-de">Ein OB eines höheren Timeframes hat Vorrang vor einem verschachtelten niedrigeren</hub-t></h4><p><hub-t class="l-fr">Le conflit n'apparaît que si le LTF clôture à travers la CE du HTF : jusque-là, c'est de la confluence, pas une contradiction.</hub-t><hub-t class="l-en">Conflict only appears if the LTF closes through the HTF's CE: until then, it's confluence, not a contradiction.</hub-t><hub-t class="l-es">El conflicto solo aparece si el LTF cierra a través de la CE del HTF: hasta entonces, es confluencia, no contradicción.</hub-t><hub-t class="l-de">Ein Konflikt entsteht nur, wenn der LTF durch das CE des HTF schließt – bis dahin ist es Konfluenz, kein Widerspruch.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Ce module enseigne un <strong>vocabulaire de zones, pas un système de trading</strong>. Savoir nommer un OB ou un breaker ne dit ni quand entrer ni combien risquer : c'est le rôle des modules qui appliquent cette lecture (<em>Footprint Execution ICT</em>, <em>Rejection Blocks</em>, <em>FVG &amp; iFVG</em>). Un vocabulaire correct produit quand même des séries perdantes.</p>
+      <p class="l-en">This module teaches a <strong>zone vocabulary, not a trading system</strong>. Being able to name an OB or a breaker tells you neither when to enter nor how much to risk: that's the job of the modules that apply this read (<em>Footprint Execution ICT</em>, <em>Rejection Blocks</em>, <em>FVG &amp; iFVG</em>). Correct vocabulary still produces losing streaks.</p>
+      <p class="l-es">Este módulo enseña un <strong>vocabulario de zonas, no un sistema de trading</strong>. Saber nombrar un OB o un breaker no te dice ni cuándo entrar ni cuánto arriesgar: esa es la tarea de los módulos que aplican esta lectura (<em>Footprint Execution ICT</em>, <em>Rejection Blocks</em>, <em>FVG &amp; iFVG</em>). Un vocabulario correcto sigue produciendo rachas perdedoras.</p>
+      <p class="l-de">Dieses Modul lehrt ein <strong>Zonen-Vokabular, kein Trading-System</strong>. Einen OB oder Breaker benennen zu können, sagt dir weder, wann du einsteigen, noch, wie viel du riskieren sollst – das ist die Aufgabe der Module, die diese Lesart anwenden (<em>Footprint Execution ICT</em>, <em>Rejection Blocks</em>, <em>FVG &amp; iFVG</em>). Ein korrektes Vokabular erzeugt trotzdem Verlustserien.</p>
+    </div>
+  </div>
+</section>
+</body></html>

@@ -1,17 +1,19 @@
 # The Hub
 
-Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Vingt leçons
-illustrées et un glossaire, en français, anglais, espagnol et allemand.
+Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Vingt-quatre leçons, chacune avec
+son film, et un glossaire, en français, anglais, espagnol et allemand.
 
-Next.js 14 (App Router), JavaScript, Vercel Blob (les leçons et leur ordre), Redis Upstash (un compteur).
+Next.js 14 (App Router), JavaScript, Vercel Blob (l'ordre des leçons et les modules envoyés), Redis Upstash (un compteur).
 Aucune base de données. **Ce dépôt est public : jamais un secret ici.**
 
 ## Comment ça marche
 
-1. **L'admin envoie un module** : un fichier `.html` autonome, les quatre langues dedans. Le fichier, son ordre et sa
-   catégorie vivent dans Vercel Blob.
+1. **Une leçon est un module** : un fichier `.html`, les quatre langues dedans. Elle vient de `content/modules` (ce
+   dépôt) ou de l'admin, qui garde aussi l'ordre et les catégories dans Vercel Blob. Des deux, la plus récente gagne
+   (`lib/content.js`).
 2. **`lib/lesson.js` le lit** : il garde la langue demandée, retire l'habillage du module (barre, sélecteur, pied),
-   explique les sigles, lie les leçons qui se citent, borne la feuille de style du module à `.lesson`.
+   dessine et numérote les figures, explique les sigles, lie les leçons qui se citent, borne la feuille de style du
+   module à `.lesson`.
 3. **La page l'écrit** (`app/(site)/[lang]/[slug]/page.js`), dans l'habillage du site (`app/lesson.css`). Elle se
    fabrique à sa première visite puis se sert toute faite ; une sauvegarde dans l'admin la refait.
 
@@ -21,22 +23,42 @@ fichier envoyé.
 | Fichier | Rôle |
 |---|---|
 | `lib/curriculum.js` | adresse, titre et résumé de chaque leçon et de chaque parcours, quatre langues |
-| `lib/lesson.js` | un module → une leçon ; les retouches de dessin (`RETOUCHES`) |
-| `lib/glossary.js` | les sigles et leur définition |
+| `content/modules/` | les leçons tenues dans le dépôt ; `lib/content.js` dit lesquelles, et leur date |
+| `lib/lesson.js` | un module → une leçon |
+| `lib/figures/` | les figures, en SVG : une fonction par figure, dessinée large puis étroite, quatre langues |
+| `lib/films.js`, `films/` | les films : leurs étapes et leurs phrases, puis les sources qui les dessinent |
+| `lib/film-player.js` | le lecteur, en tête de leçon et dans les chapitres |
+| `components/track-film.js` | l'aperçu de chaque parcours, sur l'accueil, et de la leçon suivante |
+| `lib/og.js` | l'image de partage : une image du film à droite, le titre à gauche |
+| `lib/glossary.js` | les sigles, leur définition, et la fiche du glossaire qui les développe |
 | `lib/i18n-dict.js` | tous les textes du site |
 | `lib/fit-text.js` | règle une figure à l'écran : textes agrandis, marges vides rendues au dessin, défilement si besoin |
 | `lib/tips.js` | la bulle d'un sigle (souris, clavier, doigt) |
 | `lib/progress.js` | la progression, gardée sur l'appareil (`localStorage.gexHub`), jamais envoyée |
-| `app/site.css`, `app/lesson.css` | l'habillage ; `app/(admin)/admin/admin.css` pour l'admin |
+| `lib/typo.js`, `lib/sides.js` | les espaces insécables et les guillemets de chaque langue ; gauche et droite, ou haut et bas |
+| `app/site.css`, `app/lesson.css`, `app/figure.css`, `app/film.css` | l'habillage ; `app/(admin)/admin/admin.css` pour l'admin |
+
+## Corriger une leçon
+
+- **Dans le dépôt** : modifier `content/modules/<slug>.html`, avancer `CONTENT_DATE` dans `lib/content.js`, `npm test`.
+- **Dans l'admin**, sans déployer : « Remplacer les modules existants », avec **le même nom de fichier**. Envoyé après
+  `CONTENT_DATE`, le module de l'admin repasse devant celui du dépôt, avec ses propres figures.
 
 ## Ajouter une leçon
 
-1. L'envoyer dans `/admin` et la ranger dans sa catégorie. Elle est en ligne, avec son slug pour adresse.
+1. L'écrire dans `content/modules`, la déclarer dans `WRITTEN` (`lib/content.js`) avec son parcours ; ou l'envoyer dans
+   `/admin` et la ranger dans sa catégorie.
 2. La déclarer dans `lib/curriculum.js` : une adresse, un titre et un résumé dans les quatre langues. C'est ce résumé que
    montrent l'accueil, Google et l'image de partage.
-3. `npm test`.
+3. Un film et des figures si elle en a : `films/README.md`, `lib/figures/`.
+4. `npm test`.
 
-Corriger une leçon : dans `/admin`, « Remplacer les modules existants », avec **le même nom de fichier**.
+Une figure s'écrit `<div data-fig="nom"></div>` dans le module. Son numéro (« Fig. 3 ») est compté par le site : ne pas
+l'écrire dans la légende. « À gauche » et « à droite » deviennent « en haut » et « en bas » sur un téléphone, là où ses
+deux cadres s'empilent.
+
+Un film s'écrit `<div data-film="nom"></div>`, là où un chapitre n'a rien à montrer. Si c'est celui d'une autre leçon, le
+site ajoute le lien vers elle.
 
 ## Règles
 
@@ -46,7 +68,9 @@ Corriger une leçon : dans `/admin`, « Remplacer les modules existants », avec
 - Une adresse par langue (`/fr/…`), la même après la langue. Les anciennes (`/view/<slug>`, `/?cat=<id>`) redirigent.
 - Une page publique ne lit ni cookie ni en-tête et n'écrit jamais `no-store` : elle ne serait plus statique.
 - Une lecture ratée du stockage lève une erreur, elle ne rend jamais une bibliothèque vide (l'admin l'enregistrerait).
-- Aucune promesse de gain, aucun « le seul », jamais qu'un niveau « tient ».
+- Aucune promesse de gain ni de taux de réussite, aucun « le seul », jamais qu'un niveau « tient ». Un pourcentage se
+  calcule ou se source ; sinon il ne s'écrit pas.
+- Un film et une figure disent vrai : ce que montre la légende se vérifie sur le dessin.
 
 ## En local
 

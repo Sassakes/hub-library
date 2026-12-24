@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import Shell, { Arrow, pick } from "@/components/shell";
+import Film from "@/components/film";
+import TrackFilm from "@/components/track-film";
 import { Finish, GlossaryFilter, LessonRuntime } from "@/components/lesson-runtime";
+import { FIGURE_DEFS } from "@/lib/figures/index.js";
+import { filmHtml, filmOf } from "@/lib/films";
 import { getLesson, getLibrary } from "@/lib/library";
 import { dict, fmtDate, fmtMinutes } from "@/lib/i18n-dict";
 import { jsonLd, lessonLd, pageMeta } from "@/lib/meta";
@@ -30,6 +34,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
   const { tracks } = await getLibrary(lang);
   const { track, next, prev } = lesson;
   const isGlossary = lesson.terms?.length > 0;
+  const film = lesson.native ? filmOf(lesson.slug, lang) : null;
 
   const crumbs = [
     { name: t.crumbHome, href: `/${lang}` },
@@ -57,7 +62,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
 
   return (
     <Shell lang={lang} path={lesson.path} here={isGlossary ? "glossary" : undefined} tracks={tracks}>
-      {!lesson.hidden && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lessonLd({ lang, lesson, crumbs })) }} />}
+      {!lesson.hidden && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lessonLd({ lang, lesson, crumbs, film })) }} />}
       <div className="read" aria-hidden="true" />
 
       <header className="wrap lh">
@@ -79,6 +84,8 @@ export default async function LessonPage({ params: { lang, slug } }) {
         </p>
       </header>
 
+      {film && <Film film={{ ...pick(film, ["name", "dur", "steps"]), t: pick(t, ["play", "pause"]) }} html={filmHtml(film, { play: t.play, lang, first: true })} title={film.title} />}
+
       {lesson.native ? (
         <>
           <details className="tocm" data-toc="">
@@ -94,7 +101,8 @@ export default async function LessonPage({ params: { lang, slug } }) {
           <div className="wrap lb">
             <article>
               <style dangerouslySetInnerHTML={{ __html: lesson.css }} />
-              {lesson.leadHtml && <p className="lh-lead" dangerouslySetInnerHTML={{ __html: lesson.leadHtml }} />}
+              <svg width="0" height="0" className="fg-defs" aria-hidden="true" dangerouslySetInnerHTML={{ __html: FIGURE_DEFS }} />
+              {lesson.leadHtml && <div className="lh-lead" dangerouslySetInnerHTML={{ __html: lesson.leadHtml }} />}
               {isGlossary && <GlossaryFilter t={pick(t, ["filter", "noMatch"])} />}
               <div className={`lesson l-${lesson.path}`} lang={lang} data-lang={lang} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `${lesson.intro ? `<div class="intro">${lesson.intro}</div>` : ""}${lesson.body}` }} />
               {lesson.scripts.map((s, i) => (
@@ -127,21 +135,24 @@ export default async function LessonPage({ params: { lang, slug } }) {
       <section className="fin">
         <div className="wrap">
           {lesson.n ? (
-            <>
-              {next ? (
-                <>
-                  <p className="fin-k">
-                    {t.nextUp}
-                    {next.track !== track.key && `, ${next.trackName}`}
-                  </p>
-                  <h2>{next.title}</h2>
-                  <p className="fin-p">{next.summary}</p>
-                </>
-              ) : (
-                <h2>{t.lastText}</h2>
-              )}
-              <Finish slug={lesson.slug} next={next?.href || null} t={pick(t, ["finish", "finishLast", "finished", "undo", "nextUp"])} />
-            </>
+            <div className="fin-in">
+              <div>
+                {next ? (
+                  <>
+                    <p className="fin-k">
+                      {t.nextUp}
+                      {next.track !== track.key && `, ${next.trackName}`}
+                    </p>
+                    <h2>{next.title}</h2>
+                    <p className="fin-p">{next.summary}</p>
+                  </>
+                ) : (
+                  <h2>{t.lastText}</h2>
+                )}
+                <Finish slug={lesson.slug} next={next?.href || null} t={pick(t, ["finish", "finishLast", "finished", "undo", "nextUp"])} />
+              </div>
+              {next?.film && <TrackFilm name={next.film} href={next.href} t={pick(t, ["play", "pause"])} />}
+            </div>
           ) : null}
           <nav className="fin-nav" aria-label={t.allLessons}>
             {prev && <a href={prev.href}>{t.prevLesson}</a>}

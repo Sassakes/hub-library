@@ -115,6 +115,12 @@
   color: #d3d3da;
   text-wrap: pretty;
 }
+.lb .lh-lead p {
+  margin: 0;
+}
+.lb .lh-lead p + p {
+  margin-top: 14px;
+}
 .lb .lh-lead em {
   font-style: normal;
 }
@@ -330,19 +336,19 @@
   --txt-3: #8f8f9a;
   --dim: #8f8f9a;
   --dimmer: #83838e;
-  --gold: #e9b949;
-  --gold-dim: rgba(233, 185, 73, 0.12);
+  --gold: #f2b84b;
+  --gold-dim: rgba(242, 184, 75, 0.12);
   --gb: var(--gold);
-  --teal: #2fb8a8;
-  --teal-dim: rgba(47, 184, 168, 0.12);
+  --teal: #4cc4a6;
+  --teal-dim: rgba(76, 196, 166, 0.12);
   --prio: var(--teal);
   --bull: var(--teal);
-  --red: #f0625f;
-  --red-dim: rgba(240, 98, 95, 0.12);
+  --red: #ec6581;
+  --red-dim: rgba(236, 101, 129, 0.12);
   --bear: var(--red);
-  --blue: #6d9df5;
-  --violet: #a78bfa;
-  --ce: #a78bfa;
+  --blue: #7c9bff;
+  --violet: #a98aff;
+  --ce: #a98aff;
   --mono: var(--font-mono), ui-monospace, monospace;
   --disp: var(--font-sans), system-ui, sans-serif;
   --serif: var(--disp);
@@ -548,6 +554,22 @@
   font-weight: 500;
   color: var(--text-2);
 }
+.lesson .fig-n {
+  margin-right: 5px;
+  font-weight: 500;
+  color: var(--text);
+}
+/* Une figure du dépôt (app/figure.css) porte ses propres marges. */
+.lesson .figure:has(> .fg) {
+  padding: 4px 0 20px;
+}
+.lesson .figure > .fg ~ figcaption {
+  margin-top: 18px;
+  padding-inline: clamp(18px, 3vw, 30px);
+}
+.lesson .figure > .fg ~ .replay {
+  margin-left: clamp(18px, 3vw, 30px);
+}
 .lesson .fig {
   border: 0;
   border-radius: var(--r-btn);
@@ -637,6 +659,41 @@
 .lesson :is(.callout, .call, .caveat, .why, .detail) p + p {
   margin-top: 10px;
 }
+.lesson .callout ul {
+  display: grid;
+  gap: 9px;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: #dcdce2;
+}
+.lesson .callout p + :is(ul, ol),
+.lesson .callout :is(ul, ol) + p {
+  margin-top: 10px;
+}
+.lesson .callout ul li {
+  position: relative;
+  padding-left: 20px;
+}
+.lesson .callout ol {
+  margin: 0;
+  padding: 0 0 0 1.25em;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: #dcdce2;
+}
+.lesson .callout ol li {
+  padding-left: 4px;
+}
+.lesson .callout ol li + li {
+  margin-top: 6px;
+}
+.lesson .callout ol li::marker {
+  color: var(--text-3);
+}
 .lesson :is(.callout, .call) .k,
 .lesson .why .why-t,
 .lesson .fcard .ic {
@@ -656,6 +713,36 @@
 .lesson .call.red .k {
   color: var(--red);
 }
+/* « Dans GexDash » : où voir en direct ce que le chapitre explique */
+.lesson .gd {
+  margin: 26px 0 0;
+  padding: 18px 22px 20px;
+  border-radius: var(--r);
+  background:
+    radial-gradient(90% 160% at 100% 0, rgba(118, 122, 240, 0.2), rgba(118, 122, 240, 0) 62%),
+    var(--tile-hi);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.lesson .gd p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: #dcdce2;
+}
+.lesson .gd p + p {
+  margin-top: 10px;
+}
+.lesson .gd .gd-k {
+  margin: 0 0 6px;
+  padding-left: 32px;
+  background: url("/gd-mark.png") 0 50% / 22px auto no-repeat;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson .gd .gd-k + p {
+  margin-top: 0;
+}
 .lesson :is(.grid2, .grid3, .rules) {
   gap: 12px;
   margin-top: 26px;
@@ -664,7 +751,7 @@
   display: grid;
 }
 /* deux figures côte à côte seraient illisibles : l'une sous l'autre */
-.lesson .grid2:has(svg.fig) {
+.lesson .grid2:has(svg.fig, .fg) {
   grid-template-columns: minmax(0, 1fr);
 }
 .lesson .rules {
@@ -700,6 +787,9 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
+}
+.lesson .card:not(.teal, .red, .gold, .blue, .violet) li::before {
+  background: #5d5d69;
 }
 .lesson :is(.card, .panel, .fcard, .rule, .pcard) p {
   margin: 8px 0 0;
@@ -742,7 +832,73 @@
   color: var(--text-3);
 }
 
+/* ── Listes ── */
+
+/* Certains modules rangent leurs paragraphes dans un bloc de plus : la liste y est la même. */
+.lesson .chapter > :is(ul, ol):not([class]),
+.lesson .chapter > div:not([class]) > :is(ul, ol):not([class]) {
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--txt-2);
+}
+.lesson .chapter > :is(ul, ol):not([class]) > li,
+.lesson .chapter > div:not([class]) > :is(ul, ol):not([class]) > li {
+  position: relative;
+  padding-left: 22px;
+}
+.lesson .chapter > ul:not([class]) > li::before,
+.lesson .chapter > div:not([class]) > ul:not([class]) > li::before,
+.lesson .callout ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5d5d69;
+}
+.lesson .chapter > ol:not([class]),
+.lesson .chapter > div:not([class]) > ol:not([class]) {
+  counter-reset: pt;
+}
+.lesson .chapter > ol:not([class]) > li,
+.lesson .chapter > div:not([class]) > ol:not([class]) > li {
+  counter-increment: pt;
+  padding-left: 30px;
+}
+.lesson .chapter > ol:not([class]) > li::before,
+.lesson .chapter > div:not([class]) > ol:not([class]) > li::before {
+  content: counter(pt);
+  position: absolute;
+  left: 2px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
 /* ── Listes numérotées, lignes ── */
+
+.lesson ol.steps {
+  counter-reset: step;
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+.lesson ol.steps > li {
+  counter-increment: step;
+  position: relative;
+}
+.lesson ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+}
 
 .lesson :is(ol.steps, ol.levels, .miss, .map, .twist, .defs, .measures) {
   gap: 0;
@@ -906,7 +1062,7 @@
 .lesson .gl {
   cursor: help;
   text-decoration: underline dotted;
-  text-decoration-color: rgba(233, 185, 73, 0.8);
+  text-decoration-color: rgba(242, 184, 75, 0.8);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
   white-space: nowrap;
@@ -1116,6 +1272,9 @@
 }
 .lesson .rung .tag,
 .lesson .rung.flip .tag {
+  /* le milieu du mot sur le trait */
+  top: -0.7em;
+  line-height: 1.4;
   font-size: 14px;
 }
 .lesson .rung.flip .tag .sub {
@@ -1214,13 +1373,17 @@
       inset 0 1px 0 var(--line),
       inset 0 -1px 0 var(--line);
   }
+  .lesson .figure:has(> .fg) {
+    padding: 0 0 20px;
+  }
   .lesson :is(.figure, .hero-chart, .chart-wrap) > .fx {
     padding-inline: 10px;
   }
   .lesson :is(.figure, .hero-chart, .chart-wrap) > :is(figcaption, .chart-head) {
     padding-inline: var(--gut);
   }
-  .lesson .replay {
+  .lesson .replay,
+  .lesson .figure > .fg ~ .replay {
     margin-left: var(--gut);
   }
   .lesson :is(.card, .panel, .fcard, .rule, .pcard) {
@@ -1235,7 +1398,7 @@
     margin-inline: calc(var(--gut) * -1);
     padding-inline: var(--gut);
   }
-  .lesson :is(.callout, .call, .defline, .caveat, .why, .detail) {
+  .lesson :is(.callout, .call, .defline, .caveat, .why, .detail, .gd) {
     padding: 18px;
   }
   .lesson .phases {

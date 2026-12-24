@@ -14,10 +14,11 @@ export async function GET(_req, { params: { lang, slug } }) {
       kicker: [lesson.track?.name, lesson.n ? t.lessonOf(lesson.n, lesson.track.lessons.length) : t.reference].filter(Boolean).join(", "),
       title: lesson.title,
       text: lesson.summary,
+      film: lesson.film,
     };
   } else {
     const { lessons, tracks } = await getLibrary(lang);
-    card = { kicker: tracks.map((x) => x.name).filter(Boolean).join(", "), title: t.h1.join(" "), text: t.lede(lessons.length) };
+    card = { kicker: tracks.map((x) => x.name).filter(Boolean).join(", "), title: t.h1.join("\n"), text: t.lede(lessons.length), film: "murs" };
   }
   const res = await ogImage(card);
   res.headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");

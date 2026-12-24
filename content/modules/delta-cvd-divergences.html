@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Delta &amp; CVD : divergences et pièges" data-title-en="Delta &amp; CVD: divergences and traps" data-title-es="Delta &amp; CVD: divergencias y trampas" data-title-de="Delta &amp; CVD: Divergenzen und Fallen"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta &amp; CVD : divergences et pièges</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.red{border-color:rgba(239,83,80,.35)}
+.card.gold{border-color:rgba(240,185,11,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.red h5{color:var(--red)}.card.gold h5{color:var(--gold)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.red li::before{background:var(--red)}
+.card.gold li::before{background:var(--gold)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.glhint{font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;margin:22px 0 0;max-width:none}
+.glhint u{text-decoration:none;border-bottom:1px dotted rgba(240,185,11,.85);color:var(--txt-2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">Order Flow · Delta &amp; CVD · tous instruments</span><span class="l-en">Order Flow · Delta &amp; CVD · all instruments</span><span class="l-es">Order Flow · Delta &amp; CVD · todos los instrumentos</span><span class="l-de">Order Flow · Delta &amp; CVD · alle Instrumente</span></div>
+    <h1 class="l-fr">Le prix affirme.<br><span class="t">Le CVD témoigne.</span></h1>
+    <h1 class="l-en">Price asserts.<br><span class="t">CVD testifies.</span></h1>
+    <h1 class="l-es">El precio afirma.<br><span class="t">El CVD testifica.</span></h1>
+    <h1 class="l-de">Der Preis behauptet.<br><span class="t">Das CVD bezeugt.</span></h1>
+    <p class="lead l-fr">Le prix monte, l'agression ne suit plus : c'est une divergence. Il en existe quatre familles, et deux d'entre elles se confondent souvent. Cette leçon les range, montre ce qui les fausse, et dit à quels prix elles comptent.</p>
+    <p class="lead l-en">Price rises, aggression no longer follows: that is a divergence. There are four families, and two of them are often confused. This lesson sorts them, shows what distorts them, and says at which prices they matter.</p>
+    <p class="lead l-es">El precio sube y la agresión ya no acompaña: eso es una divergencia. Hay cuatro familias, y dos de ellas se confunden a menudo. Esta lección las ordena, muestra qué las falsea y dice a qué precios importan.</p>
+    <p class="lead l-de">Der Preis steigt, die Aggression zieht nicht mehr mit: Das ist eine Divergenz. Es gibt vier Familien, und zwei davon werden oft verwechselt. Diese Lektion ordnet sie, zeigt, was sie verfälscht, und sagt, bei welchen Preisen sie zählen.</p>
+    <div class="hero-tags">
+      <span class="tag"><hub-t class="l-fr">DIVERGENCE RÉGULIÈRE / CACHÉE</hub-t><hub-t class="l-en">REGULAR / HIDDEN DIVERGENCE</hub-t><hub-t class="l-es">DIVERGENCIA REGULAR / OCULTA</hub-t><hub-t class="l-de">REGULÄRE / VERSTECKTE DIVERGENZ</hub-t></span>
+      <span class="tag">ABSORPTION</span>
+      <span class="tag">EXHAUSTION</span>
+      <span class="tag">RESET D'ANCRAGE</span>
+      <span class="tag">CVD × NIVEAUX</span>
+    </div>
+      <p class="glhint l-fr">Les sigles en <u>pointillé doré</u> livrent leur définition au survol, ou au tap sur mobile.</p>
+      <p class="glhint l-en">Acronyms with a <u>dotted gold underline</u> reveal their meaning on hover, or tap on mobile.</p>
+      <p class="glhint l-es">Las siglas con <u>subrayado punteado dorado</u> muestran su definición al pasar el cursor, o al tocarlas en el móvil.</p>
+      <p class="glhint l-de">Kürzel mit <u>goldener Punktlinie</u> zeigen ihre Definition beim Darüberfahren – oder per Tipp auf dem Handy.</p>
+  </div>
+</header>
+<section id="rappel">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Rappel express</span><span class="l-en">Express recap</span><span class="l-es">Repaso exprés</span><span class="l-de">Express-Rückblick</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Deux définitions à avoir en tête avant de parler de divergence.</p>
+      <p class="ch-sub l-en">Two definitions to have in mind before talking about divergence.</p>
+      <p class="ch-sub l-es">Dos definiciones que conviene tener presentes antes de hablar de divergencia.</p>
+      <p class="ch-sub l-de">Zwei Definitionen, die du im Kopf haben solltest, bevor es um Divergenzen geht.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le <strong>delta</strong> d'une bougie est le volume exécuté à l'ask moins le volume exécuté au bid. Le <strong>CVD</strong> (delta cumulé) l'additionne depuis le début de la session : sa forme, pas sa valeur absolue, raconte qui a dominé l'agression. <em>Footprint Anatomie</em> chapitre 4 pose cette définition.</p>
+      <p class="l-en">A candle's <strong>delta</strong> is volume executed at the ask minus volume executed at the bid. <strong>CVD</strong> (cumulative delta) sums it from the start of the session: its shape, not its absolute value, tells you who dominated the aggression. <em>Footprint Anatomie</em> chapter 4 lays down that definition.</p>
+      <p class="l-es">El <strong>delta</strong> de una vela es el volumen ejecutado al ask menos el volumen ejecutado al bid. El <strong>CVD</strong> (delta acumulado) lo suma desde el inicio de la sesión: su forma, no su valor absoluto, cuenta quién dominó la agresión. <em>Footprint Anatomie</em> capítulo 4 establece esta definición.</p>
+      <p class="l-de">Das <strong>Delta</strong> einer Kerze ist das am Ask ausgeführte Volumen minus das am Bid ausgeführte Volumen. Das <strong>CVD</strong> (kumuliertes Delta) summiert es ab Beginn der Session: Seine Form, nicht sein Absolutwert, verrät, wer die Aggression dominiert hat – <em>Footprint Anatomie</em> Kapitel 4 legt diese Definition fest.</p>
+      <p class="l-fr"><em>Orderflow Fondamentaux</em> chapitre 4 croise ensuite le prix et le delta. Quatre lectures en sortent : initiative, méfiance, absorption, piège.</p>
+      <p class="l-en"><em>Orderflow Fondamentaux</em> chapter 4 then crosses price and delta. Four reads come out of it: initiative, distrust, absorption, trap.</p>
+      <p class="l-es"><em>Orderflow Fondamentaux</em> capítulo 4 cruza después el precio y el delta. De ahí salen cuatro lecturas: iniciativa, desconfianza, absorption, trampa.</p>
+      <p class="l-de"><em>Orderflow Fondamentaux</em> Kapitel 4 kreuzt anschließend Preis und Delta. Daraus ergeben sich vier Lesarten: Initiative, Misstrauen, Absorption, Falle.</p>
+      <p class="l-fr">Cette leçon part de là : les quatre familles de divergence, ce que change le point de départ du CVD, les deux pièges qui faussent la lecture, et le lien avec les niveaux.</p>
+      <p class="l-en">This lesson starts from there: the four families of divergence, what the CVD's starting point changes, the two traps that distort the read, and the link with levels.</p>
+      <p class="l-es">Esta lección parte de ahí: las cuatro familias de divergencia, qué cambia el punto de partida del CVD, las dos trampas que falsean la lectura y el vínculo con los niveles.</p>
+      <p class="l-de">Hier setzt diese Lektion an: die vier Divergenz-Familien, was der Startpunkt des CVD verändert, die zwei Fallen, die das Lesen verfälschen, und der Zusammenhang mit den Leveln.</p>
+    </div>
+  </div>
+</section>
+<section id="classique">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">La divergence classique</span><span class="l-en">The classic divergence</span><span class="l-es">La divergencia clásica</span><span class="l-de">Die klassische Divergenz</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">La plus connue. Voici pourquoi elle fonctionne.</p>
+      <p class="ch-sub l-en">The best-known one. Here's why it works.</p>
+      <p class="ch-sub l-es">La más conocida. Aquí va por qué funciona.</p>
+      <p class="ch-sub l-de">Die bekannteste. Hier der Grund, warum sie funktioniert.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le prix fait un nouveau plus haut. Le CVD, au même instant, fait un sommet <em>moins haut</em> que le précédent. La lecture : la dernière poussée a été portée par moins d'agression acheteuse nette que la fois d'avant. Le prix continue sur son inertie, ou parce que le carnet est mince, pendant que des vendeurs freinent le CVD. Tu croiseras le même motif dans <em>Orderflow Fondamentaux</em>, sur une séance entière, et dans <em>Breakout Mastery</em>, sur une cassure de PDH. Reste à savoir dans quelle famille le ranger.</p>
+      <p class="l-en">Price makes a new high. CVD, at the same moment, makes a peak <em>lower</em> than the previous one. The read: the last push was carried by less net buying aggression than the time before. Price keeps going on inertia, or because the book is thin, while sellers hold CVD back. You will meet the same pattern in <em>Orderflow Fondamentaux</em>, over a whole session, and in <em>Breakout Mastery</em>, on a PDH break. What remains is to know which family it belongs to.</p>
+      <p class="l-es">El precio marca un nuevo máximo. El CVD, en el mismo instante, marca un pico <em>más bajo</em> que el anterior. La lectura: el último impulso llevaba menos agresión compradora neta que la vez anterior. El precio sigue por inercia, o porque el libro es fino, mientras los vendedores frenan el CVD. Encontrarás el mismo patrón en <em>Orderflow Fondamentaux</em>, sobre una sesión entera, y en <em>Breakout Mastery</em>, en una ruptura de PDH. Queda saber en qué familia colocarlo.</p>
+      <p class="l-de">Der Preis macht ein neues Hoch. Das CVD macht im selben Moment eine Spitze, die <em>tiefer</em> liegt als die vorige. Die Lesart: Der letzte Schub wurde von weniger netto kaufender Aggression getragen als beim Mal davor. Der Preis läuft aus Trägheit weiter oder weil das Book dünn ist, während Verkäufer das CVD bremsen. Dasselbe Muster begegnet dir in <em>Orderflow Fondamentaux</em> über eine ganze Session und in <em>Breakout Mastery</em> bei einem PDH-Bruch. Bleibt die Frage, in welche Familie es gehört.</p>
+    </div>
+  </div>
+</section>
+<section id="familles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">Les quatre familles</span><span class="l-en">The four families</span><span class="l-es">Las cuatro familias</span><span class="l-de">Die vier Familien</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Deux se lisent sur la courbe du CVD, deux se lisent au tape et au footprint.</p>
+      <p class="ch-sub l-en">Two are read on the CVD curve, two on the tape and the footprint.</p>
+      <p class="ch-sub l-es">Dos se leen en la curva del CVD, dos en el tape y el footprint.</p>
+      <p class="ch-sub l-de">Zwei liest du an der CVD-Kurve, zwei an Tape und Footprint.</p>
+    </div>
+    <div class="grid2">
+      <div class="card red">
+        <h5><span class="l-fr">Régulière : épuisement</span><span class="l-en">Regular: exhaustion</span><span class="l-es">Regular: exhaustion</span><span class="l-de">Regulär – Exhaustion</span></h5>
+        <ul>
+        <li class="l-fr">Au sommet : le prix fait un plus haut, le CVD non. Au creux : le prix fait un plus bas, le CVD non.</li><li class="l-fr">Le camp qui pousse frappe moins fort que la fois d'avant.</li><li class="l-fr"><em>Breakout Mastery</em> l'appelle « divergence d'épuisement ».</li><li class="l-en">At a top: price makes a higher high, CVD does not. At a low: price makes a lower low, CVD does not.</li><li class="l-en">The side that is pushing hits less hard than the time before.</li><li class="l-en"><em>Breakout Mastery</em> calls it “exhaustion divergence”.</li><li class="l-es">En un techo: el precio marca un máximo más alto, el CVD no. En un suelo: el precio marca un mínimo más bajo, el CVD no.</li><li class="l-es">El bando que empuja golpea con menos fuerza que la vez anterior.</li><li class="l-es"><em>Breakout Mastery</em> la llama «divergencia de agotamiento».</li><li class="l-de">Am Hoch: Der Preis macht ein höheres Hoch, das CVD nicht. Am Tief: Der Preis macht ein tieferes Tief, das CVD nicht.</li><li class="l-de">Die Seite, die schiebt, schlägt weniger hart zu als beim Mal davor.</li><li class="l-de"><em>Breakout Mastery</em> nennt sie „Erschöpfungsdivergenz“.</li></ul>
+      </div>
+      <div class="card teal">
+        <h5><span class="l-fr">Cachée : continuation</span><span class="l-en">Hidden: continuation</span><span class="l-es">Oculta: continuación</span><span class="l-de">Versteckt – Fortsetzung</span></h5>
+        <ul>
+        <li class="l-fr">Dans une hausse : le prix fait un creux plus haut, le CVD un creux plus bas.</li><li class="l-fr">Les vendeurs ont frappé plus fort qu'au creux précédent et le prix a moins baissé : leurs ventes ont été absorbées. La hausse peut reprendre.</li><li class="l-fr">Dans une baisse, c'est l'inverse : un sommet plus bas sur le prix, un sommet plus haut sur le CVD.</li><li class="l-en">In an uptrend: price makes a higher low, CVD a lower low.</li><li class="l-en">Sellers hit harder than at the previous low and price fell less: their selling was absorbed. The rise can resume.</li><li class="l-en">In a downtrend it is the reverse: a lower high in price, a higher high in CVD.</li><li class="l-es">En una subida: el precio marca un mínimo más alto, el CVD un mínimo más bajo.</li><li class="l-es">Los vendedores golpearon más fuerte que en el mínimo anterior y el precio cayó menos: sus ventas se absorbieron. La subida puede continuar.</li><li class="l-es">En una bajada es al revés: un máximo más bajo en el precio, un máximo más alto en el CVD.</li><li class="l-de">Im Aufwärtstrend: Der Preis macht ein höheres Tief, das CVD ein tieferes.</li><li class="l-de">Die Verkäufer haben härter zugeschlagen als am vorigen Tief, und der Preis ist weniger gefallen: Ihre Verkäufe wurden absorbiert. Der Anstieg kann weitergehen.</li><li class="l-de">Im Abwärtstrend ist es umgekehrt: ein tieferes Hoch beim Preis, ein höheres Hoch beim CVD.</li></ul>
+      </div>
+      <div class="card gold">
+        <h5>Absorption</h5>
+        <ul>
+        <li class="l-fr">Prix : figé. CVD : extrême dans un sens.</li><li class="l-fr">Des ordres au marché frappent un prix, un passif les encaisse (<em>Orderflow Fondamentaux</em>, chapitre 6).</li><li class="l-fr">La plus parlante des quatre : on voit qui encaisse, et à quel prix.</li><li class="l-en">Price: frozen. CVD: extreme in one direction.</li><li class="l-en">Market orders hit a price, a passive player takes them all (<em>Orderflow Fondamentaux</em>, chapter 6).</li><li class="l-en">The most telling of the four: you can see who is taking it, and at what price.</li><li class="l-es">Precio: inmóvil. CVD: extremo en un sentido.</li><li class="l-es">Las órdenes a mercado golpean un precio y un pasivo las encaja (<em>Orderflow Fondamentaux</em>, capítulo 6).</li><li class="l-es">La más elocuente de las cuatro: se ve quién encaja, y a qué precio.</li><li class="l-de">Preis: steht. CVD: extrem in eine Richtung.</li><li class="l-de">Market-Orders treffen einen Preis, ein passiver Akteur nimmt sie auf (<em>Orderflow Fondamentaux</em>, Kapitel 6).</li><li class="l-de">Die aussagekräftigste der vier: Du siehst, wer aufnimmt und zu welchem Preis.</li></ul>
+      </div>
+      <div class="card">
+        <h5>Exhaustion</h5>
+        <ul>
+        <li class="l-fr">Les volumes s'assèchent au tape, sans qu'aucune courbe ne diverge.</li><li class="l-fr">Même mot que la famille « régulière », sens différent : l'encart ci-dessous les sépare.</li><li class="l-fr">Se lit au footprint et au tape, pas sur la courbe du CVD.</li><li class="l-en">Volume dries up on the tape, with no curve diverging.</li><li class="l-en">Same word as the “regular” family, different meaning: the note below separates them.</li><li class="l-en">Read on the footprint and the tape, not on the CVD curve.</li><li class="l-es">El volumen se seca en el tape, sin que ninguna curva diverja.</li><li class="l-es">La misma palabra que la familia «regular», otro sentido: el recuadro de abajo las separa.</li><li class="l-es">Se lee en el footprint y el tape, no en la curva del CVD.</li><li class="l-de">Das Volumen versiegt am Tape, ohne dass eine Kurve divergiert.</li><li class="l-de">Dasselbe Wort wie bei der „regulären“ Familie, andere Bedeutung: Der Kasten unten trennt sie.</li><li class="l-de">Du liest sie an Footprint und Tape, nicht an der CVD-Kurve.</li></ul>
+      </div>
+    </div><figure class="figure anim-scene"><div data-fig="cvd-hidden"></div><figcaption><span class="l-fr">La divergence cachée. Le prix garde un creux plus haut pendant que le CVD en fait un plus bas : les vendeurs ont frappé plus fort qu'avant, et n'ont rien obtenu. <b>Elle va dans le sens de la tendance, pas contre elle.</b></span><span class="l-en">The hidden divergence. Price holds a higher low while CVD makes a lower one: sellers hit harder than before and got nothing for it. <b>It goes with the trend, not against it.</b></span><span class="l-es">La divergencia oculta. El precio conserva un mínimo más alto mientras el CVD marca uno más bajo: los vendedores golpearon más fuerte que antes y no consiguieron nada. <b>Va a favor de la tendencia, no en contra.</b></span><span class="l-de">Die versteckte Divergenz. Der Preis hält ein höheres Tief, während das CVD ein tieferes macht: Die Verkäufer haben härter zugeschlagen als zuvor und nichts erreicht. <b>Sie läuft mit dem Trend, nicht gegen ihn.</b></span></figcaption></figure>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Un mot, deux sens : ne les confonds pas</span><span class="l-en">One word, two senses: don't confuse them</span><span class="l-es">Una palabra, dos sentidos: no los confundas</span><span class="l-de">Ein Wort, zwei Bedeutungen – verwechsle sie nicht</span></span>
+      <p class="l-fr"><em>Breakout Mastery</em> appelle « épuisement » une divergence de courbe (prix/CVD, familles ci-dessus). <em>Orderflow Fondamentaux</em> appelle « exhaustion » un assèchement de volume au tape (prints minuscules à l'extrême, sans mur nécessaire). Les deux se produisent souvent ensemble (un move qui s'épuise en CVD finit fréquemment par s'assécher en tape aussi), mais ce sont deux signatures diagnostiquées différemment. Précise toujours laquelle tu regardes.</p>
+      <p class="l-en"><em>Breakout Mastery</em> calls a curve divergence (price/CVD, families above) "exhaustion". <em>Orderflow Fondamentaux</em> calls a tape volume dry-up (tiny prints at the extreme, no wall needed) "exhaustion" too. The two often occur together (a move that exhausts on CVD frequently ends up drying out on tape as well), but they're two signatures diagnosed differently. Always specify which one you're looking at.</p>
+      <p class="l-es"><em>Breakout Mastery</em> llama «agotamiento» a una divergencia de curva (precio/CVD, las familias de arriba). <em>Orderflow Fondamentaux</em> llama «exhaustion» a una sequía de volumen en el tape (prints minúsculos en el extremo, sin necesidad de un muro). Ambos suelen darse juntos (un movimiento que se agota en el CVD termina con frecuencia secándose también en el tape), pero son dos firmas que se diagnostican de forma distinta. Precisa siempre cuál de las dos estás mirando.</p>
+      <p class="l-de"><em>Breakout Mastery</em> nennt eine Kurvendivergenz (Preis/CVD, die Familien oben) „Erschöpfung“. <em>Orderflow Fondamentaux</em> nennt ein Austrocknen des Volumens im Tape (winzige Prints am Extrem, ohne dass eine Wand nötig wäre) „Exhaustion“. Beides tritt oft gemeinsam auf – ein Move, der sich im CVD erschöpft, trocknet häufig auch im Tape aus —, aber es sind zwei Signaturen, die unterschiedlich diagnostiziert werden. Lege immer fest, welche von beiden du gerade betrachtest.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="cvd-regular"></div>
+      <figcaption>
+        <span class="l-fr">La divergence régulière, en candles cette fois : deux plus hauts comparables sur le prix, deux plus hauts qui ne le sont pas sur le CVD. <b>Le même motif que Fondamentaux FIG.03 et Breakout Mastery FIG.05 : une seule idée, trois contextes.</b></span>
+        <span class="l-en">The regular divergence, in candles this time: two comparable price highs, two CVD highs that aren't. <b>The same pattern as Fondamentaux FIG.03 and Breakout Mastery FIG.05: one idea, three contexts.</b></span>
+        <span class="l-es">La divergencia regular, esta vez en velas: dos máximos comparables en el precio, dos máximos que no lo son en el CVD. <b>El mismo patrón que Fondamentaux FIG.03 y Breakout Mastery FIG.05: una sola idea, tres contextos.</b></span>
+        <span class="l-de">Die reguläre Divergenz, diesmal in Kerzen: zwei vergleichbare Hochs im Preis, zwei Hochs im CVD, die es nicht sind. <b>Dasselbe Muster wie in Fondamentaux FIG.03 und Breakout Mastery FIG.05 – eine Idee, drei Kontexte.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="resets">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Les resets de CVD</span><span class="l-en">CVD resets</span><span class="l-es">Los resets del CVD</span><span class="l-de">Die CVD-Resets</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">« Ne lis jamais sa valeur absolue », disait <em>Fondamentaux</em> en une phrase. Voici pourquoi, en détail.</p>
+      <p class="ch-sub l-en">"Never read its absolute value," said <em>Fondamentaux</em> in one line. Here's why, in detail.</p>
+      <p class="ch-sub l-es">«Nunca leas su valor absoluto», decía <em>Fondamentaux</em> en una sola frase. Aquí va el porqué, en detalle.</p>
+      <p class="ch-sub l-de">„Lies nie seinen Absolutwert“, hieß es in <em>Fondamentaux</em> in einem Satz. Hier der Grund, im Detail.</p>
+    </div>
+    <div>
+      <p><hub-t class="l-fr">Un CVD n'existe qu'à partir d'un point de départ : un <strong>ancrage</strong>.</hub-t><hub-t class="l-en">A CVD only exists from a starting point: an <strong>anchor</strong>.</hub-t><hub-t class="l-es">Un CVD solo existe a partir de un punto de partida: un <strong>anclaje</strong>.</hub-t><hub-t class="l-de">Ein CVD existiert nur ab einem Startpunkt – einem <strong>Anker</strong>.</hub-t></p><ul><li><hub-t class="l-fr">L'ancrage <strong>session</strong> (minuit, ou l'ouverture RTH selon la plateforme) est le plus courant : il remet le compteur à zéro chaque jour, ce qui rend les CVD de deux jours différents incomparables en valeur absolue, mais parfaitement comparables en <em>forme</em>.</hub-t><hub-t class="l-en">The <strong>session</strong> anchor (midnight, or the RTH open depending on the platform) is the most common: it zeroes the counter every day, which makes two different days' CVDs incomparable in absolute value, but perfectly comparable in <em>shape</em>.</hub-t><hub-t class="l-es">El anclaje de <strong>sesión</strong> (medianoche, o la apertura RTH según la plataforma) es el más habitual: pone el contador a cero cada día, lo que hace que los CVD de dos días distintos sean incomparables en valor absoluto, pero perfectamente comparables en <em>forma</em>.</hub-t><hub-t class="l-de">Der <strong>Session</strong>-Anker (Mitternacht oder die RTH-Eröffnung, je nach Plattform) ist der gebräuchlichste: Er setzt den Zähler jeden Tag auf null zurück, sodass die CVDs zweier Tage im Absolutwert nicht vergleichbar sind, in der <em>Form</em> aber perfekt.</hub-t></li><li><hub-t class="l-fr">Un ancrage <strong>personnalisé</strong> (depuis un sweep, depuis l'ouverture de Londres, depuis un CHOCH) répond à une question différente : « qui a dominé l'agression <em>depuis cet événement précis</em> ».</hub-t><hub-t class="l-en">A <strong>custom</strong> anchor (from a sweep, from the London open, from a CHOCH) answers a different question: "who dominated aggression <em>since this specific event</em>."</hub-t><hub-t class="l-es">Un anclaje <strong>personalizado</strong> (desde un sweep, desde la apertura de Londres, desde un CHOCH) responde a otra pregunta: «quién dominó la agresión <em>desde este evento concreto</em>».</hub-t><hub-t class="l-de">Ein <strong>benutzerdefinierter</strong> Anker – ab einem Sweep, ab der London-Eröffnung, ab einem CHOCH – beantwortet eine andere Frage: „Wer hat die Aggression <em>seit genau diesem Ereignis</em> dominiert?“</hub-t></li></ul><p><hub-t class="l-fr">Le même flux d'exécutions produit deux courbes visuellement différentes selon l'ancre choisie, sans qu'aucune des deux ne soit fausse : elles répondent juste à des questions différentes.</hub-t><hub-t class="l-en">The same stream of executions produces two visually different curves depending on the anchor chosen, with neither one being wrong: they just answer different questions.</hub-t><hub-t class="l-es">El mismo flujo de ejecuciones produce dos curvas visualmente distintas según el ancla elegida, y ninguna de las dos es errónea: simplemente responden a preguntas diferentes.</hub-t><hub-t class="l-de">Derselbe Strom an Ausführungen erzeugt je nach gewähltem Anker zwei optisch verschiedene Kurven, ohne dass eine davon falsch wäre – sie beantworten nur unterschiedliche Fragen.</hub-t></p>
+      <p class="l-fr">La conséquence pratique : avant de lire une divergence, vérifie à quelle question ton CVD répond en ce moment. Une divergence lue sur un CVD ancré à minuit pendant que tu trades une séquence sweep→CHOCH ouverte à 15h30 compare des choses qui n'ont jamais été dans la même course. Ancre ton CVD sur l'événement qui a ouvert ta thèse, pas sur l'horloge par défaut.</p>
+      <p class="l-en">The practical consequence: before reading a divergence, check which question your CVD is currently answering. A divergence read on a CVD anchored at midnight while you're trading a sweep→CHOCH sequence that opened at 15:30 compares things that were never in the same race. Anchor your CVD to the event that opened your thesis, not to the default clock.</p>
+      <p class="l-es">La consecuencia práctica: antes de leer una divergencia, comprueba qué pregunta está respondiendo tu CVD en este momento. Una divergencia leída en un CVD anclado a medianoche mientras operas una secuencia sweep→CHOCH abierta a las 15:30 compara cosas que nunca han estado en la misma carrera. Ancla tu CVD al evento que abrió tu tesis, no al reloj por defecto.</p>
+      <p class="l-de">Die praktische Folge: Prüfe, bevor du eine Divergenz liest, welche Frage dein CVD gerade beantwortet. Eine Divergenz, die du auf einem CVD liest, das auf Mitternacht verankert ist, während du eine Sweep→CHOCH-Sequenz tradest, die um 15:30 begann, vergleicht Dinge, die nie im selben Rennen waren. Verankere dein CVD auf dem Ereignis, das deine These eröffnet hat, nicht auf der Standarduhr.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="cvd-anchor"></div>
+      <figcaption>
+        <span class="l-fr">Mêmes exécutions, deux courbes. Ancré sur la session, le sweep se noie dans le bruit de la journée. <b>Ancré sur le sweep lui-même, l'agression qui a suivi devient évidente.</b> Aucune des deux courbes ne ment : elles répondent à deux questions différentes.</span>
+        <span class="l-en">Same executions, two curves. Anchored to the session, the sweep drowns in the day's noise. <b>Anchored to the sweep itself, the aggression that followed becomes obvious.</b> Neither curve lies: they answer two different questions.</span>
+        <span class="l-es">Mismas ejecuciones, dos curvas. Anclado a la sesión, el sweep se ahoga en el ruido del día. <b>Anclado al propio sweep, la agresión que vino después se vuelve evidente.</b> Ninguna de las dos curvas miente: responden a dos preguntas distintas.</span>
+        <span class="l-de">Dieselben Ausführungen, zwei Kurven. Auf die Session verankert, geht der Sweep im Rauschen des Tages unter. <b>Auf den Sweep selbst verankert, wird die darauf folgende Aggression offensichtlich.</b> Keine der beiden Kurven lügt – sie beantworten zwei verschiedene Fragen.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="pieges">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">Les pièges</span><span class="l-en">The traps</span><span class="l-es">Las trampas</span><span class="l-de">Die Fallen</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Deux façons dont une divergence correctement lue te fait quand même perdre.</p>
+      <p class="ch-sub l-en">Two ways a correctly read divergence still loses you money.</p>
+      <p class="ch-sub l-es">Dos formas en las que una divergencia bien leída te hace perder igualmente.</p>
+      <p class="ch-sub l-de">Zwei Wege, auf denen dich eine richtig gelesene Divergenz trotzdem Geld kostet.</p>
+    </div>
+    <div>
+      <p class="l-fr">La <strong>divergence en tendance forte</strong> d'abord : dans un trend day, le CVD peut diverger à chaque nouveau plus haut pendant des heures sans que rien ne cède. Le marché a assez de participants neufs pour porter le prix sans que l'agression nette accélère à chaque étape. Fader la première divergence d'un trend day établi, c'est fader la structure elle-même, pas simplement un signal faible. La divergence gagne en fiabilité quand elle apparaît <em>après</em> une série de plus hauts déjà fatiguée, pas au début d'un mouvement qui vient de casser une structure propre (<em>Market Structure</em>, règle d'or n°&nbsp;4).</p>
+      <p class="l-en"><strong>Divergence in a strong trend</strong> first: on a trend day, CVD can diverge at every new high for hours without anything giving way. The market has enough fresh participants to carry price without net aggression accelerating at each step. Fading the first divergence of an established trend day means fading structure itself, not just a weak signal. Divergence gains reliability when it shows up <em>after</em> a series of highs that's already tired, not at the start of a move that just broke clean structure (<em>Market Structure</em>, golden rule #4).</p>
+      <p class="l-es">Primero, la <strong>divergencia en tendencia fuerte</strong>: en un trend day, el CVD puede divergir en cada nuevo máximo durante horas sin que nada ceda. El mercado tiene suficientes participantes nuevos para sostener el precio sin que la agresión neta se acelere en cada paso. Operar en contra de la primera divergencia de un trend day establecido es ir contra la propia estructura, no solo contra una señal débil. La divergencia gana fiabilidad cuando aparece <em>después</em> de una serie de máximos ya cansada, no al inicio de un movimiento que acaba de romper una estructura limpia (<em>Market Structure</em>, regla de oro n.º&nbsp;4).</p>
+      <p class="l-de">Zuerst die <strong>Divergenz im starken Trend</strong>: An einem Trend Day kann das CVD bei jedem neuen Hoch stundenlang divergieren, ohne dass etwas nachgibt – der Markt hat genug frische Teilnehmer, um den Preis zu tragen, ohne dass die Netto-Aggression bei jedem Schritt zunimmt. Die erste Divergenz eines etablierten Trend Day zu faden heißt, die Struktur selbst zu faden, nicht nur ein schwaches Signal. Die Divergenz wird verlässlicher, wenn sie <em>nach</em> einer bereits ermüdeten Serie von Hochs auftritt, nicht am Anfang einer Bewegung, die gerade eine saubere Struktur gebrochen hat (<em>Market Structure</em>, goldene Regel Nr. 4).</p>
+      <p class="l-fr">Le <strong>delta pollué par les icebergs</strong> ensuite : <em>Orderflow Fondamentaux</em> chapitre 5 montre qu'un iceberg absorbe en passif tout en affichant une taille minuscule au DOM. Conséquence pour le delta : chaque exécution contre l'iceberg compte comme de l'agression active du camp qui tape dessus, gonflant le delta brut dans un sens, pendant qu'un seul acteur, engagé et immobile, en est la vraie cause.</p><p class="l-en"><strong>Delta polluted by icebergs</strong> next: <em>Orderflow Fondamentaux</em> chapter 5 shows an iceberg absorbing passively while displaying a tiny size on the DOM. The consequence for delta: every execution against the iceberg counts as active aggression from whichever side is hitting it, inflating raw delta in one direction, while a single, committed, motionless actor is the real cause.</p><p class="l-es">Después, el <strong>delta contaminado por icebergs</strong>: <em>Orderflow Fondamentaux</em> capítulo 5 muestra que un iceberg absorbe de forma pasiva mientras muestra un tamaño minúsculo en el DOM. Consecuencia para el delta: cada ejecución contra el iceberg cuenta como agresión activa del bando que lo golpea, inflando el delta bruto en una dirección, mientras que un único actor, comprometido e inmóvil, es la verdadera causa.</p><p class="l-de">Danach das <strong>durch Icebergs verfälschte Delta</strong>: <em>Orderflow Fondamentaux</em> Kapitel 5 zeigt, dass ein Iceberg passiv absorbiert, während er im DOM nur eine winzige Größe anzeigt. Für das Delta heißt das: Jede Ausführung gegen den Iceberg zählt als aktive Aggression der Seite, die darauf einschlägt, und bläht das Roh-Delta in eine Richtung auf – während in Wahrheit ein einzelner, engagierter, unbeweglicher Akteur die Ursache ist.</p><p class="l-fr">Une divergence qui se forme pile au niveau d'un iceberg actif ne mesure pas un changement de sentiment collectif ; elle mesure la taille du mur. Croise toujours avec le footprint (cellule à volume anormal, prix figé) avant de conclure.</p><p class="l-en">A divergence forming right at an active iceberg's level isn't measuring a shift in collective sentiment; it's measuring the wall's size. Always cross-check with the footprint (abnormal-volume cell, frozen price) before concluding.</p><p class="l-es">Una divergencia que se forma justo en el nivel de un iceberg activo no mide un cambio del sentimiento colectivo; mide el tamaño del muro. Cruza siempre con el footprint (celda de volumen anormal, precio congelado) antes de concluir.</p><p class="l-de">Eine Divergenz, die sich genau auf dem Level eines aktiven Iceberg bildet, misst keinen Stimmungswechsel im Kollektiv; sie misst die Größe der Wand. Gleiche immer mit dem Footprint ab (Zelle mit abnormalem Volumen, eingefrorener Preis), bevor du ein Fazit ziehst.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="cvd-tired"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, un trend day sain : la divergence se répète sans jamais aboutir, les corps restent larges. À droite, une série qui rétrécit avant de céder. <b>Ce n'est pas la divergence qui prévient : c'est la taille des corps qui la porte.</b></span>
+        <span class="l-en">On the left, a healthy trend day: divergence repeats without ever landing, bodies stay wide. On the right, a series that shrinks before giving way. <b>It isn't the divergence that warns you: it's the size of the bodies carrying it.</b></span>
+        <span class="l-es">A la izquierda, un trend day sano: la divergencia se repite sin llegar nunca a nada, los cuerpos siguen siendo amplios. A la derecha, una serie que se encoge antes de ceder. <b>No es la divergencia la que avisa: es el tamaño de los cuerpos que la acompañan.</b></span>
+        <span class="l-de">Links ein gesunder Trend Day: Die Divergenz wiederholt sich, ohne je zu greifen, die Körper bleiben breit. Rechts eine Serie, die schrumpft, bevor sie nachgibt. <b>Nicht die Divergenz warnt dich – sondern die Größe der Körper, die sie trägt.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="niveaux">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">CVD × niveaux</span><span class="l-en">CVD × levels</span><span class="l-es">CVD × niveles</span><span class="l-de">CVD × Level</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Une divergence ne vaut quelque chose qu'à un prix où le marché a une raison de réagir.</p>
+      <p class="ch-sub l-en">A divergence is only worth something at a price where the market has a reason to react.</p>
+      <p class="ch-sub l-es">Una divergencia solo vale algo a un precio donde el mercado tiene una razón para reaccionar.</p>
+      <p class="ch-sub l-de">Eine Divergenz ist nur dort etwas wert, wo der Markt einen Grund zur Reaktion hat.</p>
+    </div>
+    <div>
+      <p class="l-fr">Une divergence qui se produit n'importe où sur le graphique n'est pas la même chose qu'une divergence qui se produit exactement là où le marché a une raison de réagir. <em>Breakout Mastery</em> chapitre 5 le résume en une triangulation : le <strong>volume profile</strong> répond à OÙ (le niveau vaut-il quelque chose : PDH, VAH, HVN ?), le <strong>footprint</strong> répond à QUOI (absorption ou imbalances empilées à la traversée ?), le <strong>CVD</strong> répond à QUI (l'agression confirme-t-elle ?).</p><p class="l-en">A divergence happening anywhere on the chart isn't the same as one happening exactly where the market has a reason to react. <em>Breakout Mastery</em> chapter 5 sums it up as a triangulation: <strong>volume profile</strong> answers WHERE (does the level mean anything: PDH, VAH, HVN?), <strong>footprint</strong> answers WHAT (absorption or stacked imbalances at the crossing?), <strong>CVD</strong> answers WHO (does aggression confirm?).</p><p class="l-es">Una divergencia que ocurre en cualquier punto del gráfico no es lo mismo que una que ocurre justo donde el mercado tiene una razón para reaccionar. <em>Breakout Mastery</em> capítulo 5 lo resume en una triangulación: el <strong>volume profile</strong> responde al DÓNDE (¿vale algo el nivel: PDH, VAH, HVN?), el <strong>footprint</strong> responde al QUÉ (¿absorption o stacked imbalances en el cruce?), el <strong>CVD</strong> responde al QUIÉN (¿confirma la agresión?).</p><p class="l-de">Eine Divergenz irgendwo im Chart ist nicht dasselbe wie eine, die genau dort entsteht, wo der Markt einen Grund zur Reaktion hat. <em>Breakout Mastery</em> Kapitel 5 fasst es als Triangulation zusammen: Das <strong>Volume Profile</strong> beantwortet das WO (hat das Level überhaupt Bedeutung – PDH, VAH, HVN?), der <strong>Footprint</strong> beantwortet das WAS (Absorption oder Stacked Imbalances beim Durchlaufen?), das <strong>CVD</strong> beantwortet das WER (bestätigt die Aggression?).</p><p class="l-fr">Une divergence isolée, sans niveau structurel derrière elle (<em>Market Structure</em>), sans gisement de liquidité identifié (<em>Liquidity Pools</em>), est une information. La même divergence pile sur un EQH fraîchement balayé, ou au contact d'un OB HTF, mérite que tu cherches une entrée.</p><p class="l-en">An isolated divergence, with no structural level behind it (<em>Market Structure</em>), no identified liquidity deposit (<em>Liquidity Pools</em>), is information. The same divergence sitting right on a freshly swept EQH, or on contact with an HTF OB, is worth looking for an entry.</p><p class="l-es">Una divergencia aislada, sin nivel estructural detrás (<em>Market Structure</em>), sin una bolsa de liquidez identificada (<em>Liquidity Pools</em>), es información. La misma divergencia justo sobre un EQH recién barrido, o al contacto con un OB de HTF, merece que busques una entrada.</p><p class="l-de">Eine isolierte Divergenz ohne strukturelles Level dahinter (<em>Market Structure</em>), ohne identifizierte Liquiditätsansammlung (<em>Liquidity Pools</em>) ist eine Information. Dieselbe Divergenz genau auf einem frisch gesweepten EQH oder im Kontakt mit einem HTF-OB ist es wert, nach einem Einstieg zu suchen.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="cvd-tri"></div>
+      <figcaption>
+        <span class="l-fr">La triangulation de <em>Breakout Mastery</em>, isolée. <b>Une divergence CVD répond au QUI ; sans le OÙ et le QUOI, elle ne suffit jamais seule.</b></span>
+        <span class="l-en"><em>Breakout Mastery</em>'s triangulation, isolated. <b>A CVD divergence answers the WHO; without the WHERE and the WHAT, it's never enough alone.</b></span>
+        <span class="l-es">La triangulación de <em>Breakout Mastery</em>, aislada. <b>Una divergencia de CVD responde al QUIÉN; sin el DÓNDE y el QUÉ, nunca basta por sí sola.</b></span>
+        <span class="l-de">Die Triangulation aus <em>Breakout Mastery</em>, isoliert. <b>Eine CVD-Divergenz beantwortet das WER; ohne das WO und das WAS reicht sie allein nie aus.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Le pont vers Volume Profile</span><span class="l-en">The bridge to Volume Profile</span><span class="l-es">El puente hacia Volume Profile</span><span class="l-de">Die Brücke zum Volume Profile</span></span>
+      <p class="l-fr">Le « OÙ » de cette triangulation (VAH, VAL, POC, naked POC) est le sujet complet du module <em>Volume Profile &amp; VWAP</em>. Ici, retiens seulement que le CVD sans ce contexte de niveau est aveugle à la moitié de la question.</p>
+      <p class="l-en">The "WHERE" of this triangulation (VAH, VAL, POC, naked POC) is the full subject of the <em>Volume Profile &amp; VWAP</em> module. Here, keep only this: CVD without that level context is blind to half the question.</p>
+      <p class="l-es">El «DÓNDE» de esta triangulación (VAH, VAL, POC, naked POC) es el tema completo del módulo <em>Volume Profile &amp; VWAP</em>. Aquí quédate solo con esto: el CVD sin ese contexto de niveles es ciego a la mitad de la pregunta.</p>
+      <p class="l-de">Das „WO“ dieser Triangulation – VAH, VAL, POC, Naked POC – ist das vollständige Thema des Moduls <em>Volume Profile &amp; VWAP</em>. Merke dir hier nur: Das CVD ohne diesen Level-Kontext ist blind für die Hälfte der Frage.</p>
+    </div>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Le CVD s'affiche sous les bougies du Footprint et du Chart. Il repart à 18h, heure de New York. Son panneau relie lui-même les sommets et les creux qui divergent : trait plein pour une divergence régulière, tirets pour une cachée, points orange pour une absorption, gris quand elle est invalidée. Tu peux aussi le lire sur une unité plus longue que le graphique.</hub-t><hub-t class="l-en">CVD is displayed under the candles of the Footprint and the Chart. It restarts at 6 pm New York time. Its panel links diverging highs and lows by itself: a solid line for a regular divergence, dashes for a hidden one, orange dots for an absorption, grey once it is invalidated. You can also read it on a longer timeframe than the chart.</hub-t><hub-t class="l-es">El CVD se muestra bajo las velas del Footprint y del Chart. Vuelve a cero a las 18:00, hora de Nueva York. Su panel une solo los máximos y mínimos que divergen: línea continua para una divergencia regular, guiones para una oculta, puntos naranjas para una absorción, gris cuando queda invalidada. También puedes leerlo en una unidad más larga que el gráfico.</hub-t><hub-t class="l-de">Das CVD liegt unter den Kerzen des Footprints und des Charts. Es beginnt um 18 Uhr New Yorker Zeit neu. Sein Panel verbindet divergierende Hochs und Tiefs selbst: durchgezogen für eine reguläre Divergenz, gestrichelt für eine versteckte, orange Punkte für eine Absorption, grau, sobald sie hinfällig ist. Du kannst es auch auf einer längeren Zeiteinheit als der des Charts lesen.</hub-t></p></aside></div>
+</section>
+<section id="indicateur">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">L'indicateur CVD Divergence Scalper</span><span class="l-en">The CVD Divergence Scalper indicator</span><span class="l-es">El indicador CVD Divergence Scalper</span><span class="l-de">Der Indikator CVD Divergence Scalper</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Du concept au signal, sans remplacer la lecture manuelle.</p>
+      <p class="ch-sub l-en">From concept to signal, without replacing the manual read.</p>
+      <p class="ch-sub l-es">Del concepto a la señal, sin sustituir la lectura manual.</p>
+      <p class="ch-sub l-de">Vom Konzept zum Signal – ohne das manuelle Lesen zu ersetzen.</p>
+    </div>
+    <div>
+      <p class="l-fr">Repérer ces divergences à l'œil oblige à comparer deux courbes sans arrêt. Le <strong>CVD Divergence Scalper</strong>, notre script TradingView pour NQ, ES et RTY, le fait en continu sur le graphique. Il ne remplace pas la lecture : c'est à toi de vérifier l'ancrage, le niveau et le contexte avant d'agir.</p>
+      <p class="l-en">Spotting these divergences by eye means comparing two curves all the time. The <strong>CVD Divergence Scalper</strong>, our TradingView script for NQ, ES and RTY, does it continuously on the chart. It does not replace the read: checking the anchor, the level and the context before acting is still up to you.</p>
+      <p class="l-es">Detectar estas divergencias a ojo obliga a comparar dos curvas sin parar. El <strong>CVD Divergence Scalper</strong>, nuestro script de TradingView para NQ, ES y RTY, lo hace de forma continua en el gráfico. No sustituye la lectura: te toca a ti comprobar el anclaje, el nivel y el contexto antes de actuar.</p>
+      <p class="l-de">Diese Divergenzen mit dem Auge zu finden heißt, ständig zwei Kurven zu vergleichen. Der <strong>CVD Divergence Scalper</strong>, unser TradingView-Skript für NQ, ES und RTY, macht das fortlaufend auf dem Chart. Er ersetzt das Lesen nicht: Anker, Level und Kontext prüfst du selbst, bevor du handelst.</p>
+    </div>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Cinq principes. Aucun ne trade : tous protègent contre une lecture de courbe hors contexte.</p>
+      <p class="ch-sub l-en">Five principles. None of them trades: all of them guard against reading a curve out of context.</p>
+      <p class="ch-sub l-es">Cinco principios. Ninguno opera: todos protegen contra una lectura de curva fuera de contexto.</p>
+      <p class="ch-sub l-de">Fünf Prinzipien. Keines davon tradet – alle schützen davor, eine Kurve ohne Kontext zu lesen.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">Régulière, cachée, absorption, exhaustion : quatre familles, pas une seule</hub-t><hub-t class="l-en">Regular, hidden, absorption, exhaustion: four families, not one</hub-t><hub-t class="l-es">Regular, oculta, absorption, exhaustion: cuatro familias, no una sola</hub-t><hub-t class="l-de">Regulär, versteckt, Absorption, Exhaustion – vier Familien, nicht nur eine</hub-t></h4><p><hub-t class="l-fr">La divergence classique n'est qu'une des quatre ; la cachée, souvent ignorée, est la plus utile en continuation.</hub-t><hub-t class="l-en">The classic divergence is only one of the four; the hidden one, often ignored, is the most useful in continuation.</hub-t><hub-t class="l-es">La divergencia clásica es solo una de las cuatro; la oculta, a menudo ignorada, es la más útil en continuación.</hub-t><hub-t class="l-de">Die klassische Divergenz ist nur eine der vier; die versteckte, oft ignorierte, ist bei Fortsetzungen die nützlichste.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">« Exhaustion » a deux sens dans ce cours : sache toujours lequel tu diagnostiques</hub-t><hub-t class="l-en">"Exhaustion" has two senses in this course: always know which one you're diagnosing</hub-t><hub-t class="l-es">«Exhaustion» tiene dos sentidos en este curso: sé siempre consciente de cuál estás diagnosticando</hub-t><hub-t class="l-de">„Exhaustion“ hat in diesem Kurs zwei Bedeutungen – wisse immer, welche du gerade diagnostizierst</hub-t></h4><p><hub-t class="l-fr">Divergence de courbe (Breakout Mastery) et assèchement de tape (Orderflow Fondamentaux) coïncident souvent, mais se lisent différemment.</hub-t><hub-t class="l-en">Curve divergence (Breakout Mastery) and tape dry-up (Orderflow Fondamentaux) often coincide, but read differently.</hub-t><hub-t class="l-es">La divergencia de curva (Breakout Mastery) y la sequía de tape (Orderflow Fondamentaux) suelen coincidir, pero se leen de forma distinta.</hub-t><hub-t class="l-de">Kurvendivergenz (Breakout Mastery) und Austrocknen des Tape (Orderflow Fondamentaux) fallen oft zusammen, werden aber unterschiedlich gelesen.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Une valeur absolue de CVD ne veut rien dire sans son ancrage</hub-t><hub-t class="l-en">A CVD's absolute value means nothing without its anchor</hub-t><hub-t class="l-es">El valor absoluto de un CVD no significa nada sin su anclaje</hub-t><hub-t class="l-de">Der Absolutwert eines CVD bedeutet ohne seinen Anker nichts</hub-t></h4><p><hub-t class="l-fr">Ancre-le sur l'événement qui a ouvert ta thèse, pas sur l'horloge par défaut.</hub-t><hub-t class="l-en">Anchor it to the event that opened your thesis, not to the default clock.</hub-t><hub-t class="l-es">Ánclalo al evento que abrió tu tesis, no al reloj por defecto.</hub-t><hub-t class="l-de">Verankere ihn auf dem Ereignis, das deine These eröffnet hat, nicht auf der Standarduhr.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Une divergence en plein trend day établi n'est pas la même chose qu'une divergence après une série déjà fatiguée</hub-t><hub-t class="l-en">A divergence in the middle of an established trend day isn't the same as one after an already-tired series</hub-t><hub-t class="l-es">Una divergencia en pleno trend day establecido no es lo mismo que una divergencia tras una serie ya cansada</hub-t><hub-t class="l-de">Eine Divergenz mitten in einem etablierten Trend Day ist nicht dasselbe wie eine nach einer bereits ermüdeten Serie</hub-t></h4><p><hub-t class="l-fr">Fader la première, c'est fader la structure elle-même.</hub-t><hub-t class="l-en">Fading the first one means fading structure itself.</hub-t><hub-t class="l-es">Operar en contra de la primera es ir contra la propia estructura.</hub-t><hub-t class="l-de">Die erste zu faden heißt, die Struktur selbst zu faden.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Une divergence sans niveau derrière elle est une information, pas un trade</hub-t><hub-t class="l-en">A divergence with no level behind it is information, not a trade</hub-t><hub-t class="l-es">Una divergencia sin un nivel detrás es información, no un trade</hub-t><hub-t class="l-de">Eine Divergenz ohne Level dahinter ist eine Information, kein Trade</hub-t></h4><p><hub-t class="l-fr">Croise toujours avec la structure (Market Structure) et la liquidité (Liquidity Pools) avant d'agir.</hub-t><hub-t class="l-en">Always cross-check with structure (Market Structure) and liquidity (Liquidity Pools) before acting.</hub-t><hub-t class="l-es">Cruza siempre con la estructura (Market Structure) y la liquidez (Liquidity Pools) antes de actuar.</hub-t><hub-t class="l-de">Gleiche immer mit der Struktur (Market Structure) und der Liquidität (Liquidity Pools) ab, bevor du handelst.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Ce module enseigne une <strong>taxonomie de lecture, pas un système de trading</strong>. Nommer une famille de divergence ne dit ni quand entrer ni combien risquer : c'est le rôle des modules qui l'appliquent (<em>Breakout Mastery</em>, <em>Orderflow Fondamentaux</em>, l'indicateur CVD Divergence Scalper). Une lecture correcte produit quand même des séries perdantes.</p>
+      <p class="l-en">This module teaches a <strong>reading taxonomy, not a trading system</strong>. Naming a divergence family tells you neither when to enter nor how much to risk: that's the job of the modules that apply it (<em>Breakout Mastery</em>, <em>Orderflow Fondamentaux</em>, the CVD Divergence Scalper indicator). A correct read still produces losing streaks.</p>
+      <p class="l-es">Este módulo enseña una <strong>taxonomía de lectura, no un sistema de trading</strong>. Nombrar una familia de divergencia no te dice cuándo entrar ni cuánto arriesgar: eso es trabajo de los módulos que la aplican (<em>Breakout Mastery</em>, <em>Orderflow Fondamentaux</em>, el indicador CVD Divergence Scalper). Una lectura correcta produce igualmente rachas perdedoras.</p>
+      <p class="l-de">Dieses Modul vermittelt eine <strong>Lese-Taxonomie, kein Tradingsystem</strong>. Eine Divergenzfamilie zu benennen sagt dir weder, wann du einsteigen, noch, wie viel du riskieren sollst – das ist Aufgabe der Module, die sie anwenden (<em>Breakout Mastery</em>, <em>Orderflow Fondamentaux</em>, der Indikator CVD Divergence Scalper). Auch eine korrekte Lesart produziert Verlustserien.</p>
+    </div>
+  </div>
+</section>
+</body></html>

@@ -1,6 +1,7 @@
 import Shell, { Arrow } from "@/components/shell";
 import Readings from "@/components/readings";
 import { ReadingsChart } from "@/components/readings-chart";
+import TrackFilm from "@/components/track-film";
 import { getLibrary } from "@/lib/library";
 import { getLearners } from "@/lib/learners";
 import { dict, fmtMinutes, fmtNumber } from "@/lib/i18n-dict";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params: { lang } }) {
 
 function Row({ lesson, t, lang }) {
   return (
-    <a className="lr" href={lesson.href} data-lesson={lesson.slug} data-title={lesson.title} data-ref={lesson.reference ? "" : undefined} suppressHydrationWarning>
+    <a className="lr" href={lesson.href} data-lesson={lesson.slug} data-title={lesson.title} data-film={lesson.film || undefined} data-ref={lesson.reference ? "" : undefined} suppressHydrationWarning>
       <span className="lr-n" aria-hidden="true">
         {lesson.reference ? (
           <svg viewBox="0 0 16 16" width="16" height="16">
@@ -56,6 +57,7 @@ export default async function Home({ params: { lang } }) {
   const [lib, learners] = await Promise.all([getLibrary(lang), getLearners()]);
   const { tracks, lessons, scripts, links } = lib;
   const first = lessons[0];
+  const film = { play: t.play, pause: t.pause };
   const fmt = (n) => fmtNumber(n, lang).replace("-", "\u2212");
 
   const readings = ["flow", "footprint", "ict", "gamma"].map((key) => {
@@ -111,12 +113,15 @@ export default async function Home({ params: { lang } }) {
         {tracks.map((tr) => (
           <section className="track" key={tr.id} id={tr.key} data-track="" suppressHydrationWarning>
             <header>
-              <h3>{tr.name || t.other}</h3>
-              {tr.text && <p>{tr.text}</p>}
-              <p className="track-meta">
-                {t.lessons(tr.lessons.length)}, {fmtMinutes(tr.minutes, lang)}
-              </p>
-              <p className="track-count" data-count="" hidden suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<b>0</b> ${t.of} ${tr.lessons.length}<i aria-hidden="true"></i>` }} />
+              <div>
+                <h3>{tr.name || t.other}</h3>
+                {tr.text && <p>{tr.text}</p>}
+                <p className="track-meta">
+                  {t.lessons(tr.lessons.length)}, {fmtMinutes(tr.minutes, lang)}
+                </p>
+                <p className="track-count" data-count="" hidden suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<b>0</b> ${t.of} ${tr.lessons.length}<i aria-hidden="true"></i>` }} />
+              </div>
+              {tr.film && <TrackFilm name={tr.film} href={[...tr.lessons, ...tr.references].find((l) => l.film === tr.film)?.href} scope=".track" t={film} />}
             </header>
             <div className="lrs">
               {tr.lessons.map((l) => (

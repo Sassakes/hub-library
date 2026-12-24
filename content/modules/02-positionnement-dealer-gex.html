@@ -1,0 +1,683 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Positionnement dealer &amp; GEX en pratique" data-title-en="Dealer positioning &amp; GEX in practice" data-title-es="Posicionamiento del dealer y GEX en la práctica" data-title-de="Dealer-Positionierung &amp; GEX in der Praxis"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Positionnement dealer &amp; GEX en pratique</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}h1 .r{color:var(--red)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.red{border-color:rgba(239,83,80,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.red h5{color:var(--red)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.red li::before{background:var(--red)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--txt-2);vertical-align:top}
+td:first-child{color:var(--txt);font-weight:500}
+tr:hover td{background:var(--bg-2)}
+.ok{color:var(--teal);font-weight:600}.ko{color:var(--red);font-weight:600}.mid{color:var(--gold);font-weight:600}
+.tscroll{overflow-x:auto}
+.tscroll table{min-width:640px}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">Options · Mécanique de couverture dealer · SPX / NDX</span><span class="l-en">Options · Dealer hedging mechanics · SPX / NDX</span><span class="l-es">Opciones · Mecánica de cobertura del dealer · SPX / NDX</span><span class="l-de">Optionen · Hedging-Mechanik der Dealer · SPX / NDX</span></div>
+    <h1 class="l-fr">Le nœud ne <span class="t">retient</span> pas le prix.<br>Il <span class="r">oblige</span> le dealer.</h1>
+    <h1 class="l-en">The node doesn't <span class="t">hold</span> price.<br>It <span class="r">obligates</span> the dealer.</h1>
+    <h1 class="l-es">El nodo no <span class="t">retiene</span> el precio.<br>Él <span class="r">obliga</span> al dealer.</h1>
+    <h1 class="l-de">Der Node <span class="t">hält</span> den Preis nicht.<br>Sie <span class="r">zwingt</span> den Dealer.</h1>
+    <p class="lead l-fr">Le module précédent a posé le langage des Greeks. Celui-ci l'applique : comment un strike passe d'inerte à explosif puis à saturé ; comment distinguer un nœud qui compte d'un nœud qui ne fera jamais rien ; comment lire une carte gamma comme une matrice de scénarios plutôt qu'une collection de niveaux ; et pourquoi un support qui cède ne s'effondre pas. Il <em>s'inverse en résistance</em>, mécaniquement. C'est le manuel d'exécution : ce que fait le dealer, à quel endroit, et donc ce que le prix va probablement faire ensuite.</p>
+    <p class="lead l-en">The previous module built the Greeks' vocabulary. This one puts it to work: how a strike moves from inert to explosive to saturated; how to tell a node that matters from one that never will; how to read a gamma map as a scenario matrix instead of a pile of levels; and why a support that gives way doesn't collapse. It <em>flips into resistance</em>, mechanically. This is the execution manual: what the dealer does, where, and therefore what price is likely to do next.</p>
+    <p class="lead l-es">El módulo anterior sentó el lenguaje de las Greeks. Este lo aplica: cómo un strike pasa de inerte a explosivo y luego a saturado; cómo distinguir un nodo que importa de uno que nunca hará nada; cómo leer un mapa de gamma como una matriz de escenarios en lugar de un montón de niveles; y por qué un soporte que cede no se derrumba sin más: <em>se invierte en resistencia</em>, de forma mecánica. Es el manual de ejecución: qué hace el dealer, dónde, y por tanto qué es probable que haga el precio a continuación.</p>
+    <p class="lead l-de">Das vorherige Modul hat das Vokabular der Greeks gelegt. Dieses wendet es an: wie ein Strike von inaktiv zu explosiv und dann zu gesättigt wird; wie du einen Node, der zählt, von einem unterscheidest, der nie etwas bewirken wird; wie du eine Gamma-Map als Szenario-Matrix liest statt als Haufen von Leveln; und warum eine Unterstützung, die nachgibt, nicht einfach zusammenbricht – sie <em>kippt mechanisch in Widerstand</em>. Das ist das Ausführungshandbuch: was der Dealer tut, wo er es tut, und damit, was der Preis als Nächstes wahrscheinlich macht.</p>
+    <div class="hero-tags">
+      <span class="tag">KING NODE</span>
+      <span class="tag">GATEKEEPER</span>
+      <span class="tag">FLIP ZONE</span>
+      <span class="tag">AIR POCKET</span>
+      <span class="tag">+GEX / −GEX</span>
+      <span class="tag">HEDGE EXHAUSTION</span>
+      <span class="tag">0DTE</span>
+    </div>
+  </div>
+</header>
+<section id="cycle">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Le cycle de vie d'un strike</span><span class="l-en">The lifecycle of a strike</span><span class="l-es">El ciclo de vida de un strike</span><span class="l-de">Der Lebenszyklus eines Strikes</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Un strike n'est pas une valeur fixe sur une carte. Il traverse trois phases mécaniques entre l'ouverture et l'expiration, et une seule d'entre elles déplace vraiment le prix.</p>
+      <p class="ch-sub l-en">A strike is not a fixed value on a map. It moves through three mechanical phases between open and expiry, and only one of them actually moves price.</p>
+      <p class="ch-sub l-es">Un strike no es un valor fijo en un mapa. Atraviesa tres fases mecánicas entre la apertura y el vencimiento, y solo una de ellas mueve realmente el precio.</p>
+      <p class="ch-sub l-de">Ein Strike ist kein fester Wert auf einer Karte. Er durchläuft zwischen Eröffnung und Verfall drei mechanische Phasen – und nur eine davon bewegt den Preis wirklich.</p>
+    </div>
+    <div>
+      <p class="l-fr">Rappel du cadre posé au module précédent : le dealer est le casino, il ne parie pas, il couvre. Chaque option que le joueur détient oblige le dealer à porter le delta inverse dans le sous-jacent. Ce que ce module ajoute, c'est la dimension <strong>proximité</strong> : l'ampleur de cette obligation de couverture n'est pas constante. Elle suit un cycle de vie complet, prévisible, à mesure que le prix se rapproche puis dépasse un strike donné.</p>
+      <p class="l-en">Recall the frame from the previous module: the dealer is the casino, they don't bet, they hedge. Every option the player holds obligates the dealer to carry the inverse delta in the underlying. What this module adds is the <strong>proximity</strong> dimension: the size of that hedging obligation isn't constant. It follows a full, predictable lifecycle as price approaches and then passes a given strike.</p>
+      <p class="l-es">Recordemos el marco del módulo anterior: el dealer es el casino, no apuesta, se cubre. Cada opción que tiene el jugador obliga al dealer a llevar el delta inverso en el subyacente. Lo que añade este módulo es la dimensión de <strong>proximidad</strong>: el tamaño de esa obligación de cobertura no es constante, sino que sigue un ciclo de vida completo y predecible a medida que el precio se acerca a un strike dado y luego lo supera.</p>
+      <p class="l-de">Zur Erinnerung an den Rahmen aus dem vorherigen Modul: Der Dealer ist das Casino, er wettet nicht, er sichert ab. Jede Option, die der Spieler hält, zwingt den Dealer, das inverse Delta im Basiswert zu halten. Dieses Modul ergänzt die Dimension der <strong>Nähe</strong>: Die Größe dieser Absicherungspflicht ist nicht konstant – sie folgt einem vollständigen, vorhersehbaren Lebenszyklus, während sich der Preis einem Strike nähert und ihn dann passiert.</p>
+      <p><hub-t class="l-fr">Trois phases gouvernent ce cycle.</hub-t><hub-t class="l-en">Three phases govern this cycle.</hub-t><hub-t class="l-es">Tres fases gobiernan este ciclo.</hub-t><hub-t class="l-de">Drei Phasen bestimmen diesen Zyklus.</hub-t></p><ul><li><hub-t class="l-fr"><strong>Loin hors de la monnaie</strong>, le delta est proche de zéro : le dealer ne porte presque aucune couverture, et le strike est inerte. Le prix l'ignore complètement, quelle que soit la taille nominale du nœud.</hub-t><hub-t class="l-en"><strong>Far out-of-the-money</strong>, delta is near zero: the dealer carries almost no hedge, and the strike is inert. Price ignores it completely, whatever the node's nominal size.</hub-t><hub-t class="l-es"><strong>Muy fuera del dinero</strong>, el delta es casi cero: el dealer apenas lleva cobertura y el strike está inerte; el precio lo ignora por completo, sea cual sea el tamaño nominal del nodo.</hub-t><hub-t class="l-de"><strong>Weit aus dem Geld</strong> liegt das Delta nahe null: Der Dealer hält kaum Absicherung, und der Strike ist inaktiv – der Preis ignoriert ihn völlig, egal wie groß die nominale Größe des Nodes ist.</hub-t></li><li><hub-t class="l-fr"><strong>À la monnaie</strong>, le delta est maximal en sensibilité : chaque tick oblige un ajustement, et c'est la zone de flux dealer le plus intense.</hub-t><hub-t class="l-en"><strong>At-the-money</strong>, delta is maximally sensitive: every tick forces an adjustment, and this is the zone of the most intense dealer flow.</hub-t><hub-t class="l-es"><strong>En el dinero</strong>, el delta tiene su máxima sensibilidad: cada tick obliga a un ajuste, y es la zona de flujo del dealer más intenso.</hub-t><hub-t class="l-de"><strong>Am Geld</strong> ist das Delta maximal sensitiv: Jeder Tick erzwingt eine Anpassung, und das ist die Zone mit dem intensivsten Dealer-Flow.</hub-t></li><li><hub-t class="l-fr"><strong>Profondément dans la monnaie</strong>, le delta est saturé à ±1 : la couverture est déjà à sa taille complète, et un mouvement supplémentaire dans le même sens ne crée plus aucune pression de couverture nouvelle. Le flux s'arrête, non par changement de sentiment, mais parce que le calcul est épuisé.</hub-t><hub-t class="l-en"><strong>Deep in-the-money</strong>, delta is saturated at ±1: the hedge is already at full size, and further movement in the same direction creates no new hedging pressure. The flow stops, not from a change in sentiment, but because the math has run out.</hub-t><hub-t class="l-es"><strong>Muy dentro del dinero</strong>, el delta está saturado en ±1: la cobertura ya tiene su tamaño completo y un movimiento adicional en la misma dirección ya no genera ninguna presión de cobertura nueva. El flujo se detiene, no por un cambio de sentimiento, sino porque el cálculo se ha agotado.</hub-t><hub-t class="l-de"><strong>Tief im Geld</strong> ist das Delta bei ±1 gesättigt: Die Absicherung hat bereits ihre volle Größe, und eine weitere Bewegung in dieselbe Richtung erzeugt keinen neuen Absicherungsdruck mehr. Der Flow stoppt, nicht wegen eines Stimmungswechsels, sondern weil die Rechnung ausgeschöpft ist.</hub-t></li></ul>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Phase</th><th>Statut de l'option</th><th>Delta</th><th>Couverture dealer</th><th>Impact marché</th></tr>
+          <tr class="l-en"><th>Phase</th><th>Option status</th><th>Delta</th><th>Dealer hedge</th><th>Market impact</th></tr>
+          <tr class="l-es"><th>Fase</th><th>Estado de la opción</th><th>Delta</th><th>Cobertura del dealer</th><th>Impacto en el mercado</th></tr>
+          <tr class="l-de"><th>Phase</th><th>Optionsstatus</th><th>Delta</th><th>Dealer-Hedge</th><th>Marktauswirkung</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>1. Loin OTM</td><td>Jetons spéculatifs</td><td>Δ ≈ 0</td><td>Quasi nulle</td><td class="ko">Le prix ignore le nœud</td></tr>
+          <tr class="l-fr"><td>2. ATM</td><td>Sensibilité maximale</td><td>Δ ≈ 0,5</td><td>Ajustement rapide et continu</td><td class="mid">Volatilité active, feedback maximal</td></tr>
+          <tr class="l-fr"><td>3. Deep ITM</td><td>Deltas saturés</td><td>Δ → ±1</td><td>Taille complète, plus d'ajustement</td><td class="ok">Le flux s'arrête, feedback éteint</td></tr>
+          <tr class="l-en"><td>1. Far OTM</td><td>Speculative chips</td><td>Δ ≈ 0</td><td>Almost none</td><td class="ko">Price ignores the node</td></tr>
+          <tr class="l-en"><td>2. ATM</td><td>Maximum sensitivity</td><td>Δ ≈ 0.5</td><td>Rapid, continuous adjustment</td><td class="mid">Volatility active, max feedback</td></tr>
+          <tr class="l-en"><td>3. Deep ITM</td><td>Deltas saturated</td><td>Δ → ±1</td><td>Fully sized, no more adjustment</td><td class="ok">Flow stops, feedback dies</td></tr>
+          <tr class="l-es"><td>1. OTM lejano</td><td>Fichas especulativas</td><td>Δ ≈ 0</td><td>Casi nula</td><td class="ko">El precio ignora el nodo</td></tr>
+          <tr class="l-es"><td>2. ATM</td><td>Sensibilidad máxima</td><td>Δ ≈ 0,5</td><td>Ajuste rápido y continuo</td><td class="mid">Volatilidad activa, feedback máximo</td></tr>
+          <tr class="l-es"><td>3. Deep ITM</td><td>Deltas saturados</td><td>Δ → ±1</td><td>Tamaño completo, sin más ajustes</td><td class="ok">El flujo se detiene, feedback apagado</td></tr>
+          <tr class="l-de"><td>1. Weit OTM</td><td>Spekulative Chips</td><td>Δ ≈ 0</td><td>Fast keine</td><td class="ko">Der Preis ignoriert den Node</td></tr>
+          <tr class="l-de"><td>2. ATM</td><td>Maximale Sensitivität</td><td>Δ ≈ 0,5</td><td>Schnelle, kontinuierliche Anpassung</td><td class="mid">Volatilität aktiv, maximales Feedback</td></tr>
+          <tr class="l-de"><td>3. Deep ITM</td><td>Gesättigte Deltas</td><td>Δ → ±1</td><td>Volle Größe, keine Anpassung mehr</td><td class="ok">Der Flow stoppt, Feedback erlischt</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-saturation"></div>
+      <figcaption>
+        <span class="l-fr">La courbe de saturation. Le flux de couverture n'est pas proportionnel à la taille du nœud : il est proportionnel à la <em>proximité</em>. Loin du strike, rien ne bouge ; deep ITM, plus rien ne bouge non plus : la couverture est déjà pleine. <b>Toute la pression mécanique vit dans la bosse du milieu, et c'est la seule zone qui mérite une réaction.</b></span>
+        <span class="l-en">The saturation curve. Hedge flow isn't proportional to node size: it's proportional to <em>proximity</em>. Far from the strike, nothing moves; deep ITM, nothing moves either: the hedge is already full. <b>All the mechanical pressure lives in the hump in the middle, and that's the only zone worth reacting to.</b></span>
+        <span class="l-es">La curva de saturación. El flujo de cobertura no es proporcional al tamaño del nodo: es proporcional a la <em>proximidad</em>. Lejos del strike no se mueve nada; deep ITM tampoco se mueve nada, porque la cobertura ya está llena. <b>Toda la presión mecánica vive en la joroba central, y es la única zona que merece una reacción.</b></span>
+        <span class="l-de">Die Sättigungskurve. Der Hedge-Flow ist nicht proportional zur Größe des Nodes: Er ist proportional zur <em>Nähe</em>. Weit weg vom Strike bewegt sich nichts; deep ITM bewegt sich ebenfalls nichts – die Absicherung ist bereits voll. <b>Der gesamte mechanische Druck liegt im Buckel in der Mitte, und nur diese Zone verdient eine Reaktion.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout">
+      <span class="k"><span class="l-fr">La distance décide, pas la taille</span><span class="l-en">Distance decides, not size</span><span class="l-es">Decide la distancia, no el tamaño</span><span class="l-de">Die Distanz entscheidet, nicht die Größe</span></span>
+      <p class="l-fr">Un mur de puts massif trois pour cent sous le spot ne contraint rien aujourd'hui. Son delta est trop proche de zéro pour exiger une couverture significative : c'est de l'énergie potentielle qui n'a pas encore été activée. Ce qui compte, c'est la proximité : à mesure que le spot s'en approche, le delta commence à compter, et la pression de couverture grandit avec lui.</p><p class="l-en">A massive put wall three percent below spot constrains nothing today. Its delta is too close to zero to demand meaningful hedging: it's potential energy that hasn't been activated yet. What matters is proximity: as spot moves toward it, delta starts to matter, and hedging pressure grows with it.</p><p class="l-es">Un put wall masivo un tres por ciento por debajo del spot no condiciona nada hoy. Su delta está demasiado cerca de cero para exigir una cobertura significativa: es energía potencial que aún no se ha activado. Lo que cuenta es la proximidad: a medida que el spot se acerca, el delta empieza a importar y la presión de cobertura crece con él.</p><p class="l-de">Eine massive Put Wall drei Prozent unter dem Spot schränkt heute nichts ein. Ihr Delta liegt zu nah an null, um eine nennenswerte Absicherung zu verlangen – es ist potenzielle Energie, die noch nicht aktiviert wurde. Entscheidend ist die Nähe: Je näher der Spot kommt, desto mehr zählt das Delta, und der Absicherungsdruck wächst mit.</p><p class="l-fr"><strong>Un nœud loin du spot n'est pas un signal ; c'est une observation.</strong> Suivre le profil GEX complet (pas seulement les pics les plus larges) est ce qui permet de distinguer un nœud actif d'un nœud dormant.</p><p class="l-en"><strong>A node far from spot isn't a signal; it's an observation.</strong> Tracking the full GEX profile (not just the largest peaks) is what separates a live node from a dormant one.</p><p class="l-es"><strong>Un nodo lejos del spot no es una señal; es una observación.</strong> Seguir el perfil GEX completo, y no solo los picos más grandes, es lo que permite distinguir un nodo activo de uno dormido.</p><p class="l-de"><strong>Ein Node weit vom Spot ist kein Signal, sondern eine Beobachtung.</strong> Das komplette GEX-Profil zu verfolgen – nicht nur die größten Spitzen – unterscheidet einen aktiven Node von einem schlafenden.</p>
+    </div>
+  </div>
+</section>
+<section id="noeuds">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">Nœuds réels contre nœuds de couverture</span><span class="l-en">Real nodes vs hedge nodes</span><span class="l-es">Nodos reales frente a nodos de cobertura</span><span class="l-de">Echte Nodes vs. Hedge-Nodes</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Toutes les grosses concentrations d'exposition sur la carte ne se valent pas. La croissance signale l'intention ; la décroissance signale un dénouement de protection. Confondre les deux fausse toute la lecture.</p>
+      <p class="ch-sub l-en">Not every large exposure cluster on the map carries the same weight. Growth signals intent; decay signals protection being unwound. Confusing the two breaks the entire read.</p>
+      <p class="ch-sub l-es">No todas las grandes concentraciones de exposición del mapa valen lo mismo. El crecimiento señala intención; el decaimiento señala que una protección se está deshaciendo. Confundir ambas cosas falsea toda la lectura.</p>
+      <p class="ch-sub l-de">Nicht jede große Exposure-Konzentration auf der Karte wiegt gleich. Wachstum signalisiert Absicht; Abbau signalisiert, dass ein Schutz aufgelöst wird. Beides zu verwechseln verfälscht die gesamte Lesart.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un nœud n'est pas juste une taille : c'est une trajectoire. Un outil qui affiche uniquement l'exposition à l'instant t, sans son historique, traite deux structures fondamentalement différentes comme si elles étaient équivalentes.</p>
+      <p class="l-en">A node isn't just a size: it's a trajectory. A tool that only shows exposure at a single point in time, without its history, treats two fundamentally different structures as if they were equivalent.</p>
+      <p class="l-es">Un nodo no es solo un tamaño: es una trayectoria. Una herramienta que muestra solo la exposición en un instante, sin su historial, trata dos estructuras radicalmente distintas como si fueran equivalentes.</p>
+      <p class="l-de">Ein Node ist nicht nur eine Größe: Sie ist eine Entwicklung. Ein Tool, das nur die Exposure zu einem einzelnen Zeitpunkt zeigt, ohne ihre Historie, behandelt zwei grundverschiedene Strukturen, als wären sie gleichwertig.</p>
+    </div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">Nœud réel : la croissance signale l'intention</span><span class="l-en">Real node: growth signals intent</span><span class="l-es">Nodo real: el crecimiento señala intención</span><span class="l-de">Echter Node – Wachstum signalisiert Absicht</span></h5>
+        <ul>
+          <li class="l-fr">Se <strong>construit dans le temps</strong>, se renforce à mesure que le positionnement s'accumule.</li>
+          <li class="l-fr">Un nœud nettement plus gros qu'hier, c'est du positionnement qui s'ajoute, et que les dealers couvrent en continu.</li>
+          <li class="l-fr"><strong>Cible structurelle plus crédible</strong>, surtout s'il grossit dans le sens du mouvement en cours.</li>
+          <li class="l-en"><strong>Builds over time</strong>, strengthens as positioning accumulates.</li>
+          <li class="l-en">A node clearly larger than yesterday is positioning being added, which dealers hedge continuously.</li>
+          <li class="l-en"><strong>A more credible structural target</strong>, especially if it's growing in the direction of the current move.</li>
+          <li class="l-es">Se <strong>construye con el tiempo</strong> y se refuerza a medida que se acumula el posicionamiento.</li>
+          <li class="l-es">Un nodo claramente mayor que ayer es posicionamiento que se añade, y que los dealers cubren de forma continua.</li>
+          <li class="l-es"><strong>Objetivo estructural más creíble</strong>, sobre todo si crece en la dirección del movimiento en curso.</li>
+          <li class="l-de"><strong>Baut sich über die Zeit auf</strong> und wird stärker, wenn sich die Positionierung ansammelt.</li>
+          <li class="l-de">Ein Node, der deutlich größer ist als gestern, ist hinzukommende Positionierung, die die Dealer laufend absichern.</li>
+          <li class="l-de"><strong>Glaubwürdigeres strukturelles Ziel</strong>, besonders wenn sie in Richtung der laufenden Bewegung wächst.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">Nœud de couverture : la décroissance signale un dénouement</span><span class="l-en">Hedge node: decay signals unwind</span><span class="l-es">Nodo de cobertura: el decaimiento señala una liquidación</span><span class="l-de">Hedge-Node – Abbau signalisiert Auflösung</span></h5>
+        <ul>
+          <li class="l-fr">De la <strong>protection, pas de l'intention</strong>. Souvent loin OTM, gros en notionnel, mais statique.</li>
+          <li class="l-fr">Placé comme assurance contre un événement extrême ; ne migre pas, ne réagit pas au prix.</li>
+          <li class="l-fr">Peut ne jamais être testé. Sa taille sur la carte trompe si on ne vérifie pas s'il grossit ou rétrécit.</li>
+          <li class="l-en"><strong>Protection, not intent</strong>. Often far OTM, large in notional, but static.</li>
+          <li class="l-en">Placed as insurance against a tail event; doesn't migrate, doesn't react to price.</li>
+          <li class="l-en">May never be tested. Its size on the map misleads unless you check whether it's growing or shrinking.</li>
+          <li class="l-es"><strong>Protección, no intención</strong>. A menudo muy OTM, grande en nocional, pero estática.</li>
+          <li class="l-es">Colocado como seguro contra un evento extremo; no migra ni reacciona al precio.</li>
+          <li class="l-es">Puede que nunca se testee. Su tamaño en el mapa engaña si no compruebas si crece o se reduce.</li>
+          <li class="l-de"><strong>Schutz, nicht Absicht</strong>. Oft weit OTM, groß im Notional, aber statisch.</li>
+          <li class="l-de">Als Versicherung gegen ein Extremereignis platziert; wandert nicht und reagiert nicht auf den Preis.</li>
+          <li class="l-de">Wird womöglich nie getestet. Seine Größe auf der Karte täuscht, wenn du nicht prüfst, ob er wächst oder schrumpft.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <p class="l-fr">Le filtre pratique : quand tu identifies un gros nœud, vérifie d'abord s'il grossit ou rétrécit avant de te demander sa taille absolue. Un nœud statique ou en décroissance mérite moins de confiance, quelle que soit sa taille nominale.</p>
+      <p class="l-en">The practical filter: when you spot a large node, check whether it's growing or shrinking before you ask how big it is. A static or decaying node deserves less confidence, whatever its nominal size.</p>
+      <p class="l-es">El filtro práctico: cuando identifiques un nodo grande, comprueba primero si crece o se reduce antes de preguntarte cuál es su tamaño absoluto. Un nodo estático o en decaimiento merece menos confianza, sea cual sea su tamaño nominal.</p>
+      <p class="l-de">Der praktische Filter: Wenn du einen großen Node erkennst, prüfe zuerst, ob er wächst oder schrumpft, bevor du nach seiner absoluten Größe fragst. Einem statischen oder abbauenden Node gebührt weniger Vertrauen, egal wie groß er nominal ist.</p>
+      <p class="l-fr">Cette même logique gouverne le <strong>cycle de vie du nœud</strong> une fois qu'il est testé par le prix. Un nœud frais (jamais touché) produit la réaction la plus forte. Chaque contact que le prix fait puis quitte affaiblit le niveau : une partie du positionnement se clôture, une partie de la couverture dealer se dénoue, et le nœud n'est plus la même structure qu'à son premier test.</p>
+      <p class="l-en">The same logic governs the <strong>node's lifecycle</strong> once price has tested it. A fresh node (never touched) produces the strongest reaction. Every contact price makes and then leaves weakens the level: some positioning closes, some dealer hedge unwinds, and the node is no longer the same structure it was on the first test.</p>
+      <p class="l-es">Esta misma lógica gobierna el <strong>ciclo de vida del nodo</strong> una vez que el precio lo ha testeado. Un nodo fresco, nunca tocado, produce la reacción más fuerte. Cada contacto que el precio hace y luego abandona debilita el nivel: parte del posicionamiento se cierra, parte de la cobertura del dealer se deshace, y el nodo ya no es la misma estructura que en su primer test.</p>
+      <p class="l-de">Dieselbe Logik bestimmt den <strong>Lebenszyklus des Nodes</strong>, sobald der Preis ihn getestet hat. Ein frischer Node – nie berührt – erzeugt die stärkste Reaktion. Jeder Kontakt, den der Preis herstellt und wieder verlässt, schwächt das Level: Ein Teil der Positionierung wird geschlossen, ein Teil des Dealer-Hedges löst sich auf, und der Node ist nicht mehr dieselbe Struktur wie beim ersten Test.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-wear"></div>
+      <figcaption>
+        <span class="l-fr">L'usure d'un nœud. Le premier contact trouve toutes les positions en place ; à chaque passage, une partie se déboucle et le rebond raccourcit. <b>Trader un niveau trois fois testé, c'est trader un niveau affaibli : c'est la taille qu'on ajuste.</b></span>
+        <span class="l-en">A node wearing out. The first contact finds every position in place; on each pass some of them are unwound and the bounce gets shorter. <b>Trading a level tested three times is trading a weakened level: size is what you adjust.</b></span>
+        <span class="l-es">El desgaste de un nodo. El primer contacto encuentra todas las posiciones en su sitio; en cada paso una parte se deshace y el rebote se acorta. <b>Operar un nivel probado tres veces es operar un nivel debilitado: lo que se ajusta es el tamaño.</b></span>
+        <span class="l-de">Ein Node nutzt sich ab. Der erste Kontakt trifft auf alle Positionen; bei jedem Durchgang wird ein Teil aufgelöst und der Rebound wird kürzer. <b>Ein dreimal getestetes Level zu handeln heißt, ein geschwächtes Level zu handeln: Angepasst wird die Größe.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">La Heatmap range le gamma par strike et par échéance : ◆ marque une zone majeure, ↗ et ↘ disent si elle se renforce ou s'affaiblit depuis trente minutes. Dans le Sonar, un clic sur une zone ouvre sa fiche : son état, sa distance, le nombre de fois où elle a été testée.</hub-t><hub-t class="l-en">The Heatmap sorts gamma by strike and by expiry: ◆ marks a major zone, ↗ and ↘ tell you whether it has been strengthening or weakening over the last thirty minutes. In Sonar, clicking a zone opens its card: its state, its distance, how many times it has been tested.</hub-t><hub-t class="l-es">La Heatmap ordena el gamma por strike y por vencimiento: ◆ marca una zona mayor, ↗ y ↘ dicen si se refuerza o se debilita en los últimos treinta minutos. En el Sonar, un clic en una zona abre su ficha: su estado, su distancia, cuántas veces se ha probado.</hub-t><hub-t class="l-de">Die Heatmap ordnet das Gamma nach Strike und Verfall: ◆ markiert eine Hauptzone, ↗ und ↘ zeigen, ob sie in den letzten dreißig Minuten stärker oder schwächer geworden ist. Im Sonar öffnet ein Klick auf eine Zone ihre Karte: Zustand, Abstand, Zahl der Tests.</hub-t></p></aside></div>
+</section>
+<section id="matrice">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">La matrice des scénarios GEX × VEX</span><span class="l-en">The GEX × VEX scenario matrix</span><span class="l-es">La matriz de escenarios GEX × VEX</span><span class="l-de">Die GEX × VEX-Szenario-Matrix</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le gamma gouverne le range, le vanna gouverne la dérive. Croiser les deux signes à un endroit précis par rapport au spot donne les quatre configurations qui couvrent l'essentiel des séances.</p>
+      <p class="ch-sub l-en">Gamma governs the range, vanna governs the drift. Crossing both signs at a specific location relative to spot produces the four configurations that cover most sessions.</p>
+      <p class="ch-sub l-es">El gamma gobierna el rango, el vanna gobierna la deriva. Cruzar ambos signos en un punto concreto respecto al spot da las cuatro configuraciones que cubren la mayoría de las sesiones.</p>
+      <p class="ch-sub l-de">Gamma bestimmt die Range, Vanna bestimmt den Drift. Kreuzt du beide Vorzeichen an einer bestimmten Stelle relativ zum Spot, ergeben sich die vier Konfigurationen, die die meisten Sessions abdecken.</p>
+    </div>
+    <div>
+      <p class="l-fr">Une carte GEX n'est pas une prédiction directionnelle : c'est un signal comportemental. Elle ne dit pas <em>si</em> le prix va bouger, elle dit <em>comment</em> il va se comporter une fois qu'il bouge. Un catalyseur qui produit une baisse de 1 % peut refluer à 0,3 % à la clôture dans un environnement +GEX ; le même catalyseur peut voir ce 1 % s'étendre à 2,5 % sans aucune information supplémentaire dans un environnement −GEX. La combinaison des deux Greeks à un niveau donné (pas leur lecture isolée) est ce qui rend une carte actionnable.</p>
+      <p class="l-en">A GEX map isn't a directional prediction: it's a behavioural signal. It doesn't say <em>whether</em> price moves, it says <em>how</em> it will behave once it does. A catalyst that produces a 1% selloff may fade to 0.3% by the close in a +GEX environment; the same catalyst may see that 1% extend to 2.5% with no additional news in a −GEX environment. The combination of both Greeks at a given level (not either read in isolation) is what makes a map actionable.</p>
+      <p class="l-es">Un mapa GEX no es una predicción direccional: es una señal de comportamiento. No dice <em>si</em> el precio se moverá, dice <em>cómo</em> se comportará una vez que lo haga. Un catalizador que provoca una caída del 1 % puede diluirse hasta el 0,3 % al cierre en un entorno +GEX; el mismo catalizador puede ver cómo ese 1 % se extiende hasta el 2,5 % sin ninguna información adicional en un entorno −GEX. La combinación de ambas Greeks en un nivel dado, y no su lectura aislada, es lo que hace accionable un mapa.</p>
+      <p class="l-de">Eine GEX-Map ist keine Richtungsprognose: Sie ist ein Verhaltenssignal. Sie sagt nicht, <em>ob</em> sich der Preis bewegt, sondern <em>wie</em> er sich verhält, sobald er es tut. Ein Katalysator, der einen Rückgang von 1 % auslöst, kann in einem +GEX-Umfeld bis zum Schluss auf 0,3 % abebben; derselbe Katalysator kann in einem −GEX-Umfeld erleben, dass sich diese 1 % ohne jede zusätzliche Information auf 2,5 % ausdehnen. Die Kombination beider Greeks auf einem Level – nicht ihre isolierte Lesart – macht eine Map handelbar.</p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Configuration</th><th>Flux dealer</th><th>Feedback vol</th><th>Comportement</th><th>Approche</th></tr>
+          <tr class="l-en"><th>Setup</th><th>Dealer flow</th><th>Vol feedback</th><th>Market behaviour</th><th>Playbook</th></tr>
+          <tr class="l-es"><th>Setup</th><th>Flujo del dealer</th><th>Feedback de vol</th><th>Comportamiento</th><th>Playbook</th></tr>
+          <tr class="l-de"><th>Setup</th><th>Dealer-Flow</th><th>Vol-Feedback</th><th>Verhalten</th><th>Playbook</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="ok">+GEX +VEX sous spot</td><td>Achète les creux + achète quand la vol baisse</td><td>Le calme renforce les deux</td><td>Range serré, melt-up</td><td>Fader les extrêmes, pullbacks longs</td></tr>
+          <tr class="l-fr"><td class="mid">+GEX +VEX au-dessus</td><td>Vend les pointes + vend plus quand la vol monte</td><td>Vol qui monte amplifie la suppression</td><td>Plafond qui s'épaissit</td><td>Fader les cassures, short les pics</td></tr>
+          <tr class="l-fr"><td class="ko">−GEX −VEX sous spot</td><td>Vend les creux ; vend aussi quand la vol baisse</td><td>Le retour au calme n'amène aucun acheteur</td><td>Cassures nettes</td><td>Momentum short, suivre</td></tr>
+          <tr class="l-fr"><td class="ko">−GEX −VEX au-dessus</td><td>Achète les pointes + achète plus quand la vol monte</td><td>Boucle réflexive</td><td>Squeeze violent</td><td>Suivre la continuation</td></tr>
+          <tr class="l-en"><td class="ok">+GEX +VEX below spot</td><td>Buy dips + buy as vol falls</td><td>Calm reinforces both</td><td>Tight range, melt-up</td><td>Fade extremes, long pullbacks</td></tr>
+          <tr class="l-en"><td class="mid">+GEX +VEX above spot</td><td>Sell rips + sell more as vol rises</td><td>Rising vol amplifies suppression</td><td>Ceiling thickens</td><td>Fade breakouts, short spikes</td></tr>
+          <tr class="l-en"><td class="ko">−GEX −VEX below spot</td><td>Sells dips; also sells when vol falls</td><td>Calm returning brings no buyer</td><td>Sharp breakdowns</td><td>Momentum short, ride</td></tr>
+          <tr class="l-en"><td class="ko">−GEX −VEX above spot</td><td>Buy rips + buy more as vol rises</td><td>Reflexive loop</td><td>Violent squeeze</td><td>Follow continuation</td></tr>
+          <tr class="l-es"><td class="ok">+GEX +VEX bajo el spot</td><td>Compra los retrocesos + compra cuando cae la vol</td><td>La calma refuerza ambos</td><td>Rango estrecho, melt-up</td><td>Fadear los extremos, pullbacks largos</td></tr>
+          <tr class="l-es"><td class="mid">+GEX +VEX por encima</td><td>Vende los repuntes + vende más cuando sube la vol</td><td>Una vol al alza amplifica la supresión</td><td>El techo se engrosa</td><td>Fadear las rupturas, short en los picos</td></tr>
+          <tr class="l-es"><td class="ko">−GEX −VEX bajo el spot</td><td>Vende los retrocesos; también vende cuando baja la vol</td><td>La vuelta a la calma no trae ningún comprador</td><td>Rupturas limpias</td><td>Momentum short, acompañar</td></tr>
+          <tr class="l-es"><td class="ko">−GEX −VEX por encima</td><td>Compra los repuntes + compra más cuando sube la vol</td><td>Bucle reflexivo</td><td>Squeeze violento</td><td>Seguir la continuación</td></tr>
+          <tr class="l-de"><td class="ok">+GEX +VEX unter dem Spot</td><td>Kauft Dips + kauft, wenn die Vol fällt</td><td>Ruhe verstärkt beide</td><td>Enge Range, Melt-up</td><td>Extreme faden, Long-Pullbacks</td></tr>
+          <tr class="l-de"><td class="mid">+GEX +VEX darüber</td><td>Verkauft Rips + verkauft mehr, wenn die Vol steigt</td><td>Steigende Vol verstärkt die Unterdrückung</td><td>Decke wird dicker</td><td>Ausbrüche faden, Spikes shorten</td></tr>
+          <tr class="l-de"><td class="ko">−GEX −VEX unter dem Spot</td><td>Verkauft Dips; verkauft auch bei fallender Vol</td><td>Rückkehrende Ruhe bringt keinen Käufer</td><td>Scharfe Abbrüche</td><td>Momentum-Short, mitreiten</td></tr>
+          <tr class="l-de"><td class="ko">−GEX −VEX darüber</td><td>Kauft Rips + kauft mehr, wenn die Vol steigt</td><td>Reflexive Schleife</td><td>Heftiger Squeeze</td><td>Der Fortsetzung folgen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-matrix"></div>
+      <figcaption>
+        <span class="l-fr">La matrice du gamma en un coup d'œil. Colonne = position par rapport au prix ; ligne = signe du gamma. <b>Les deux cases du haut ont un appui mécanique contre le mouvement, les deux du bas n'en ont aucun.</b> Prendre l'une pour l'autre est l'erreur la plus chère de ce module.</span>
+        <span class="l-en">The gamma matrix at a glance. Column = position relative to price; row = gamma sign. <b>The two top cells have mechanical support against the move, the two bottom ones have none.</b> Mistaking one for the other is this module's costliest error.</span>
+        <span class="l-es">La matriz del gamma de un vistazo. Columna = posición respecto al precio; fila = signo del gamma. <b>Las dos celdas de arriba tienen un apoyo mecánico contra el movimiento, las dos de abajo no tienen ninguno.</b> Confundir una con otra es el error más caro de este módulo.</span>
+        <span class="l-de">Die Gamma-Matrix auf einen Blick. Spalte = Position relativ zum Preis; Zeile = Gamma-Vorzeichen. <b>Die beiden oberen Zellen haben mechanischen Halt gegen die Bewegung, die beiden unteren keinen.</b> Sie zu verwechseln ist der teuerste Fehler dieses Moduls.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Le contrôle dealer total</span><span class="l-en">Full dealer control</span><span class="l-es">El control total del dealer</span><span class="l-de">Die volle Dealer-Kontrolle</span></span>
+      <p class="l-fr">La cellule +GEX/+VEX sous spot est la seule où <strong>deux mécanismes indépendants</strong> capturent chaque creux en même temps : le rééquilibrage gamma et le flux vanna de compression de vol. C'est le socle du melt-up sans catalyseur : pas de news, tape calme, deux forces mécaniques distinctes qui achètent en simultané. C'est là qu'acheter un creux a le plus de logique mécanique derrière lui. Rien n'est garanti pour autant : une grosse nouvelle peut tout emporter.</p>
+      <p class="l-en">The +GEX/+VEX cell below spot is the only one where <strong>two independent mechanisms</strong> catch every dip at once: gamma rebalancing and vol-compression vanna flow. This is the foundation of the catalyst-free melt-up: no news, quiet tape, two separate mechanical forces bidding simultaneously. This is where buying a dip has the most mechanical logic behind it. Nothing is guaranteed for all that: big news can sweep it all away.</p>
+      <p class="l-es">La celda +GEX/+VEX bajo el spot es la única en la que <strong>dos mecanismos independientes</strong> absorben cada retroceso a la vez: el reequilibrio de gamma y el flujo de vanna por compresión de vol. Es la base del melt-up sin catalizador: sin noticias, tape tranquilo, dos fuerzas mecánicas distintas comprando a la vez. Aquí es donde comprar un retroceso tiene más lógica mecánica detrás. Aun así, nada está garantizado: una gran noticia puede llevárselo todo.</p>
+      <p class="l-de">Die Zelle +GEX/+VEX unter dem Spot ist die einzige, in der <strong>zwei unabhängige Mechanismen</strong> jeden Dip gleichzeitig auffangen: das Gamma-Rebalancing und der Vanna-Flow der Vol-Kompression. Das ist das Fundament des Melt-ups ohne Katalysator – keine News, ruhiges Tape, zwei getrennte mechanische Kräfte, die gleichzeitig kaufen. Hier steckt hinter dem Kauf eines Dips die meiste mechanische Logik. Garantiert ist trotzdem nichts: Eine große Nachricht kann alles wegfegen.</p>
+    </div>
+  </div>
+</section>
+<section id="king">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">King nodes, gatekeepers et poches d'air</span><span class="l-en">King nodes, gatekeepers and air pockets</span><span class="l-es">King nodes, gatekeepers y bolsas de aire</span><span class="l-de">King Nodes, Gatekeeper und Luftlöcher</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Un support GEX n'est pas une mémoire de prix. C'est une obligation mécanique active, ce qui veut dire qu'il peut s'inverser en résistance à la seconde où le prix le traverse.</p>
+      <p class="ch-sub l-en">A GEX support isn't a price memory. It's an active mechanical obligation, which means it can flip into resistance the instant price crosses through it.</p>
+      <p class="ch-sub l-es">Un soporte GEX no es una memoria de precio. Es una obligación mecánica activa, lo que significa que puede invertirse en resistencia en el instante en que el precio lo atraviesa.</p>
+      <p class="ch-sub l-de">Ein GEX-Support ist kein Preisgedächtnis. Er ist eine aktive mechanische Verpflichtung – was bedeutet, dass er in dem Moment zum Widerstand kippen kann, in dem der Preis ihn durchquert.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le support et la résistance classiques décrivent une mémoire de prix : des zones où acheteurs et vendeurs se sont déjà rencontrés et pourraient s'y retrouver. Un niveau GEX est structurellement différent : il décrit où les dealers sont <strong>mécaniquement obligés de couvrir maintenant</strong>, en fonction du positionnement options actuellement sur le board.</p><p class="l-en">Classic support and resistance describes price memory: zones where buyers and sellers previously transacted and might again. A GEX level is structurally different: it describes where dealers are <strong>mechanically obligated to hedge right now</strong>, based on the options positioning currently on the board.</p><p class="l-es">El soporte y la resistencia clásicos describen una memoria de precio: zonas donde compradores y vendedores ya se encontraron y podrían volver a hacerlo. Un nivel GEX es estructuralmente distinto: describe dónde los dealers están <strong>obligados mecánicamente a cubrirse ahora mismo</strong>, según el posicionamiento en opciones que hay actualmente en el board.</p><p class="l-de">Klassischer Support und Widerstand beschreiben ein Preisgedächtnis: Zonen, in denen Käufer und Verkäufer schon einmal gehandelt haben und es wieder tun könnten. Ein GEX-Level ist strukturell anders: Es beschreibt, wo Dealer <strong>jetzt mechanisch zur Absicherung verpflichtet</strong> sind, basierend auf der Optionspositionierung, die aktuell im Board steht.</p><p class="l-fr">Un strike à fort +GEX n'est pas un niveau où « des acheteurs sont déjà venus » : c'est un niveau où les dealers <em>doivent</em> acheter si le prix passe en dessous et vendre s'il passe au-dessus, en continu, tant que cette exposition existe. Cette obligation ne dépend d'aucun sentiment, d'aucun narratif : elle est imposée par les maths de la neutralité delta.</p><p class="l-en">A strike with large +GEX isn't a level where "buyers showed up before": it's a level where dealers <em>must</em> buy if price falls below it and sell if price rises above it, continuously, as long as that exposure remains. That obligation depends on no sentiment, no narrative: it's enforced by the math of delta-neutrality.</p><p class="l-es">Un strike con un +GEX grande no es un nivel donde «ya aparecieron compradores antes»: es un nivel donde los dealers <em>deben</em> comprar si el precio cae por debajo y vender si sube por encima, de forma continua, mientras exista esa exposición. Esa obligación no depende de ningún sentimiento ni de ningún relato: la impone la matemática de la neutralidad en delta.</p><p class="l-de">Ein Strike mit großem +GEX ist kein Level, an dem „schon früher Käufer aufgetaucht sind“ – es ist ein Level, an dem Dealer kaufen <em>müssen</em>, wenn der Preis darunter fällt, und verkaufen müssen, wenn er darüber steigt, laufend, solange diese Exposure besteht. Diese Verpflichtung hängt von keiner Stimmung und keinem Narrativ ab: Sie wird von der Mathematik der Delta-Neutralität erzwungen.</p>
+      <p><hub-t class="l-fr">Trois structures organisent une carte gamma au-delà d'un simple niveau isolé.</hub-t><hub-t class="l-en">Three structures organise a gamma map beyond a single isolated level.</hub-t><hub-t class="l-es">Tres estructuras organizan un mapa de gamma más allá de un nivel aislado.</hub-t><hub-t class="l-de">Drei Strukturen ordnen eine Gamma-Map über ein einzelnes, isoliertes Level hinaus.</hub-t></p><ul><li><hub-t class="l-fr">Le <strong>King Node</strong> est le strike à l'exposition absolue la plus large : le centre de gravité structurel du prix. Les dealers y portent leur plus grosse obligation de couverture, ce qui attire le prix comme un aimant à mesure qu'il approche. Traverser un gros King Node exige assez de momentum pour surpasser cet aimant ; c'est possible, mais le nœud résiste.</hub-t><hub-t class="l-en">The <strong>King Node</strong> is the strike with the largest absolute exposure: price's structural centre of gravity. Dealers carry their biggest hedging obligation there, which pulls price toward it like a magnet as it approaches. Trading through a large King Node requires enough momentum to overpower that magnet; it's possible, but the node fights back.</hub-t><hub-t class="l-es">El <strong>King Node</strong> es el strike con la mayor exposición absoluta: el centro de gravedad estructural del precio. Los dealers llevan ahí su mayor obligación de cobertura, lo que atrae al precio como un imán a medida que se acerca. Atravesar un King Node grande exige suficiente momentum para vencer ese imán; es posible, pero el nodo se resiste.</hub-t><hub-t class="l-de">Der <strong>King Node</strong> ist der Strike mit der größten absoluten Exposure – der strukturelle Schwerpunkt des Preises. Die Dealer tragen dort ihre größte Absicherungspflicht, was den Preis bei Annäherung wie ein Magnet anzieht. Einen großen King Node zu durchqueren erfordert genug Momentum, um diesen Magneten zu überwinden; das ist möglich, aber der Node wehrt sich.</hub-t></li><li><hub-t class="l-fr">Le <strong>Gatekeeper</strong> est un niveau intermédiaire, plus petit, situé entre le spot et le King Node : il ne fixe pas la cible finale, mais détermine si le chemin est dégagé ou encombré. S'il tient, le prix reste contenu ; s'il cède, le chemin vers le nœud suivant s'ouvre et l'accélération devient le scénario par défaut.</hub-t><hub-t class="l-en">The <strong>Gatekeeper</strong> is a smaller intermediate level sitting between spot and the King Node: it doesn't set the ultimate target, but determines whether the path is clear or congested. If it holds, price stays contained; if it fails, the path to the next node opens and acceleration becomes the base case.</hub-t><hub-t class="l-es">El <strong>Gatekeeper</strong> es un nivel intermedio más pequeño situado entre el spot y el King Node: no fija el objetivo final, pero determina si el camino está despejado o congestionado. Si aguanta, el precio queda contenido; si cede, se abre el camino hacia el siguiente nodo y la aceleración pasa a ser el escenario base.</hub-t><hub-t class="l-de">Der <strong>Gatekeeper</strong> ist ein kleineres Zwischenlevel zwischen Spot und King Node: Er legt nicht das endgültige Ziel fest, bestimmt aber, ob der Weg frei oder verstopft ist. Hält er, bleibt der Preis eingegrenzt; gibt er nach, öffnet sich der Weg zum nächsten Node, und Beschleunigung wird zum Basisszenario.</hub-t></li><li><hub-t class="l-fr">La <strong>poche d'air</strong> est l'inverse d'un King Node : une zone où l'exposition est quasi nulle dans les deux sens. Aucun aimant, aucun amortissement : le prix n'a aucune raison structurelle de ralentir. Quand une bascule de signe GEX borde une poche d'air, l'accélération qui suit peut être extrême.</hub-t><hub-t class="l-en">The <strong>air pocket</strong> is the King Node's opposite: a zone where exposure is near zero in both directions. No magnet, no damping: price has no structural reason to slow down. When a GEX sign flip borders an air pocket, the acceleration that follows can be extreme.</hub-t><hub-t class="l-es">La <strong>bolsa de aire</strong> es lo opuesto a un King Node: una zona donde la exposición es casi nula en ambas direcciones. Sin imán, sin amortiguación: el precio no tiene ninguna razón estructural para frenar. Cuando un cambio de signo del GEX bordea una bolsa de aire, la aceleración que sigue puede ser extrema.</hub-t><hub-t class="l-de">Das <strong>Luftloch</strong> ist das Gegenteil eines King Nodes: eine Zone, in der die Exposure in beide Richtungen nahe null liegt. Kein Magnet, keine Dämpfung – der Preis hat keinen strukturellen Grund, langsamer zu werden. Grenzt ein GEX-Vorzeichenwechsel an ein Luftloch, kann die folgende Beschleunigung extrem sein.</hub-t></li></ul>
+    </div><div data-film="carte"></div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">Gatekeeper : le checkpoint</span><span class="l-en">Gatekeeper: the checkpoint</span><span class="l-es">Gatekeeper: el punto de control</span><span class="l-de">Gatekeeper – der Checkpoint</span></h5>
+        <ul>
+          <li class="l-fr">Ne fixe pas la cible finale : <strong>détermine si on l'atteint proprement</strong> ou si on cale en route.</li>
+          <li class="l-fr">Plusieurs gatekeepers empilés entre spot et King Node → probabilité plus faible d'un mouvement propre.</li>
+          <li class="l-fr">Chemin dégagé, aucun gatekeeper entre spot et le King Node → l'accélération devient le scénario par défaut.</li>
+          <li class="l-en">Doesn't set the final target: <strong>determines whether price reaches it cleanly</strong> or stalls en route.</li>
+          <li class="l-en">Multiple gatekeepers stacked between spot and King Node → lower probability of a clean move.</li>
+          <li class="l-en">Open path, no gatekeepers between spot and King Node → acceleration is the base case.</li>
+          <li class="l-es">No fija el objetivo final: <strong>determina si se llega a él limpiamente</strong> o si el precio se atasca por el camino.</li>
+          <li class="l-es">Varios gatekeepers apilados entre el spot y el King Node → menor probabilidad de un movimiento limpio.</li>
+          <li class="l-es">Camino despejado, sin gatekeepers entre el spot y el King Node → la aceleración pasa a ser el escenario base.</li>
+          <li class="l-de">Legt das Endziel nicht fest – <strong>bestimmt, ob der Preis es sauber erreicht</strong> oder unterwegs stockt.</li>
+          <li class="l-de">Mehrere gestapelte Gatekeeper zwischen Spot und King Node → geringere Wahrscheinlichkeit für eine saubere Bewegung.</li>
+          <li class="l-de">Freier Weg, keine Gatekeeper zwischen Spot und King Node → Beschleunigung wird zum Basisszenario.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">Poche d'air : le vide structurel</span><span class="l-en">Air pocket: the structural void</span><span class="l-es">Bolsa de aire: el vacío estructural</span><span class="l-de">Luftloch – die strukturelle Leere</span></h5>
+        <ul>
+          <li class="l-fr">Exposition quasi nulle des deux côtés : <strong>aucun frein mécanique</strong> à un mouvement rapide.</li>
+          <li class="l-fr">Espace (poche d'air) + carburant (un nœud voisin qui grossit vite) = accélération.</li>
+          <li class="l-fr">Une bascule de signe GEX qui borde une poche d'air est l'une des zones les plus nerveuses de la carte.</li>
+          <li class="l-en">Near-zero exposure on both sides: <strong>no mechanical brake</strong> on a fast move.</li>
+          <li class="l-en">Space (air pocket) + fuel (a neighbouring node growing fast) = acceleration.</li>
+          <li class="l-en">A GEX sign flip bordering an air pocket is one of the most nervous areas on the map.</li>
+          <li class="l-es">Exposición casi nula a ambos lados: <strong>ningún freno mecánico</strong> a un movimiento rápido.</li>
+          <li class="l-es">Espacio (bolsa de aire) + combustible (un nodo vecino que crece rápido) = aceleración.</li>
+          <li class="l-es">Un cambio de signo del GEX que bordea una bolsa de aire es una de las zonas más nerviosas del mapa.</li>
+          <li class="l-de">Nahezu keine Exposure auf beiden Seiten – <strong>keine mechanische Bremse</strong> für eine schnelle Bewegung.</li>
+          <li class="l-de">Raum (Luftloch) + Treibstoff (ein benachbarter Node, der schnell wächst) = Beschleunigung.</li>
+          <li class="l-de">Ein GEX-Vorzeichenwechsel, der an ein Luftloch grenzt, ist eine der nervösesten Zonen der Karte.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-role"></div>
+      <figcaption>
+        <span class="l-fr">Le même strike, deux rôles. Tant que le prix est au-dessus du King Node, les dealers achètent chaque retour vers lui : il soutient. Une fois le prix passé dessous, ils vendent chaque remontée vers lui : il plafonne. <b>Ce n'est pas le niveau qui a changé, c'est le côté d'où le prix arrive.</b></span>
+        <span class="l-en">The same strike, two roles. While price is above the King Node, dealers buy every return to it: it supports. Once price has passed below, they sell every climb back to it: it caps. <b>The level hasn't changed; the side price arrives from has.</b></span>
+        <span class="l-es">El mismo strike, dos papeles. Mientras el precio está por encima del King Node, los dealers compran cada regreso hacia él: sostiene. Una vez que el precio pasa por debajo, venden cada subida hacia él: hace de techo. <b>No ha cambiado el nivel, sino el lado desde el que llega el precio.</b></span>
+        <span class="l-de">Derselbe Strike, zwei Rollen. Solange der Preis über dem King Node liegt, kaufen die Dealer jeden Rücklauf zu ihm: Er stützt. Liegt der Preis einmal darunter, verkaufen sie jeden Anstieg zurück zu ihm: Er deckelt. <b>Nicht das Level hat sich geändert, sondern die Seite, von der der Preis kommt.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout">
+      <span class="k"><span class="l-fr">La zone de tolérance</span><span class="l-en">The tolerance band</span><span class="l-es">La banda de tolerancia</span><span class="l-de">Das Toleranzband</span></span>
+      <p class="l-fr">Un test de nœud peut dévier dans une fourchette d'environ ±50 cents sur QQQ/SPY et ±5 $ sur SPX, soit à peu près ±20 points sur NQ et ±5 sur ES, sans que ce soit un « raté ». Le flux de couverture mécanique s'active dans cette bande de tolérance : traite tout test dans cette fourchette comme une interaction valide avec le nœud, pas comme un échec du niveau.</p>
+      <p class="l-en">A node test can deflect within roughly ±50 cents on QQQ/SPY and ±$5 on SPX, roughly ±20 points on NQ and ±5 on ES, without being a "miss." Mechanical hedge flow activates within that tolerance band: treat any test within that range as a valid node interaction, not a failed level.</p>
+      <p class="l-es">Un test de nodo puede desviarse dentro de un margen de aproximadamente ±50 centavos en QQQ/SPY y ±5 $ en SPX, es decir, unos ±20 puntos en NQ y ±5 en ES, sin que sea un «fallo». El flujo de cobertura mecánico se activa dentro de esa banda de tolerancia: trata cualquier test dentro de ese margen como una interacción válida con el nodo, no como un fallo del nivel.</p>
+      <p class="l-de">Ein Node-Test kann innerhalb von etwa ±50 Cent auf QQQ/SPY und ±5 $ auf SPX, also grob ±20 Punkte im NQ und ±5 im ES, abweichen, ohne ein „Verfehlen“ zu sein. Der mechanische Hedge-Flow wird innerhalb dieses Toleranzbands aktiv: Behandle jeden Test in diesem Bereich als gültige Interaktion mit dem Node, nicht als gescheitertes Level.</p>
+    </div>
+  </div>
+</section>
+<section id="tug">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">La zone de tiraillement : spot entre deux nœuds</span><span class="l-en">The tug-of-war zone: spot between two nodes</span><span class="l-es">La zona de tira y afloja: spot entre dos nodos</span><span class="l-de">Die Tauziehen-Zone – Spot zwischen zwei Nodes</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Quand le spot est coincé entre deux niveaux GEX significatifs, le signe de chacun (pas leur simple présence) dicte quatre caractères de marché totalement différents.</p>
+      <p class="ch-sub l-en">When spot sits between two significant GEX levels, the sign of each (not just their presence) dictates four completely different market characters.</p>
+      <p class="ch-sub l-es">Cuando el spot queda atrapado entre dos niveles GEX significativos, el signo de cada uno —no su mera presencia— dicta cuatro caracteres de mercado totalmente distintos.</p>
+      <p class="ch-sub l-de">Sitzt der Spot zwischen zwei bedeutenden GEX-Leveln, bestimmt das Vorzeichen jedes Levels – nicht bloß seine Existenz – vier völlig unterschiedliche Marktcharaktere.</p>
+    </div>
+    <div>
+      <p class="l-fr">La configuration la plus confortable est un <strong>+GEX en dessous du prix et un −GEX au-dessus</strong>. En bas, le dealer achète les creux : il y a un plancher. En haut, il n'y a pas de plafond : si le prix entre dans la zone négative, la couverture achète avec lui. Tant que la vol reste calme, le prix s'appuie sur son plancher et la configuration penche vers le haut. Quand la vol se réveille, c'est ce plancher qu'il faut surveiller : tout le reste en dépend.</p>
+      <p class="l-en">The most comfortable configuration is <strong>+GEX below price and −GEX above</strong>. Below, the dealer buys the dips: there is a floor. Above, there is no ceiling: if price enters the negative zone, hedging buys with it. While vol stays calm, price leans on its floor and the configuration tilts upward. When vol wakes up, that floor is what to watch: everything else depends on it.</p>
+      <p class="l-es">La configuración más cómoda es un <strong>+GEX por debajo del precio y un −GEX por encima</strong>. Abajo, el dealer compra los retrocesos: hay un suelo. Arriba no hay techo: si el precio entra en la zona negativa, la cobertura compra con él. Mientras la vol sigue en calma, el precio se apoya en su suelo y la configuración se inclina al alza. Cuando la vol despierta, ese suelo es lo que hay que vigilar: todo lo demás depende de él.</p>
+      <p class="l-de">Die bequemste Konfiguration ist ein <strong>+GEX unter dem Preis und ein −GEX darüber</strong>. Unten kauft der Dealer die Dips: Es gibt einen Boden. Oben gibt es keine Decke: Tritt der Preis in die negative Zone ein, kauft das Hedging mit. Solange die Vol ruhig bleibt, stützt sich der Preis auf seinen Boden, und die Konfiguration neigt nach oben. Wacht die Vol auf, gilt es genau diesen Boden zu beobachten: Alles andere hängt daran.</p>
+      <p class="l-fr">La configuration inversée, <strong>−GEX en dessous et +GEX au-dessus</strong>, ressemble à un range mais se trade comme un piège. Le haut est vendu par les dealers, le bas n'est tenu par personne : la configuration penche vers le bas. L'erreur classique est de jouer les deux bords de la même façon. Vendre le haut a un appui mécanique ; acheter le bas n'en a aucun.</p>
+      <p class="l-en">The inverted configuration, <strong>−GEX below and +GEX above</strong>, looks like a range but trades like a trap. The top is sold by dealers, the bottom is held by no one: the configuration tilts downward. The classic mistake is to play both edges the same way. Selling the top has mechanical support; buying the bottom has none.</p>
+      <p class="l-es">La configuración inversa, <strong>−GEX por debajo y +GEX por encima</strong>, parece un rango pero se opera como una trampa. Arriba venden los dealers, abajo no sostiene nadie: la configuración se inclina a la baja. El error clásico es jugar los dos bordes de la misma manera. Vender arriba tiene un apoyo mecánico; comprar abajo no tiene ninguno.</p>
+      <p class="l-de">Die umgekehrte Konfiguration, <strong>−GEX darunter und +GEX darüber</strong>, sieht aus wie eine Range, handelt sich aber wie eine Falle. Oben verkaufen die Dealer, unten hält niemand: Die Konfiguration neigt nach unten. Der klassische Fehler ist, beide Ränder gleich zu spielen. Oben zu verkaufen hat mechanischen Halt, unten zu kaufen keinen.</p>
+    </div><div data-film="aimant"></div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Configuration</th><th>Positionnement dealer</th><th>Comportement vol</th><th>Caractère du marché</th><th>Approche</th></tr>
+          <tr class="l-en"><th>Configuration</th><th>Dealer positioning</th><th>Vol behaviour</th><th>Market character</th><th>Tactical bias</th></tr>
+          <tr class="l-es"><th>Configuración</th><th>Posicionamiento del dealer</th><th>Comportamiento de la vol</th><th>Carácter del mercado</th><th>Sesgo táctico</th></tr>
+          <tr class="l-de"><th>Konfiguration</th><th>Dealer-Positionierung</th><th>Vol-Verhalten</th><th>Marktcharakter</th><th>Taktischer Bias</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="ok">+GEX en bas / −GEX en haut</td><td>Achète les creux, suit la hausse</td><td>Calme → appui sur le plancher · vol ↑ → plancher testé</td><td>Penche vers le haut</td><td>Acheter le retour au plancher, suivre la cassure du haut</td></tr>
+          <tr class="l-fr"><td class="ko">−GEX en bas / +GEX en haut</td><td>Vend les creux, vend aussi les hausses</td><td>Vol ↓ → haché · vol ↑ → cassure par le bas</td><td>Penche vers le bas</td><td>Vendre sous le plafond, ne pas acheter le bas sans confirmation</td></tr>
+          <tr class="l-fr"><td>Spot entre deux gros +GEX</td><td>Couvertures opposées massives</td><td>Vol plate → magnétisme collant</td><td>Range intraday qui se contracte</td><td>Attendre le pin et les fausses cassures</td></tr>
+          <tr class="l-en"><td class="ok">+GEX below / −GEX above</td><td>Buys dips, follows the rally</td><td>Calm → leans on the floor · vol ↑ → floor tested</td><td>Tilts upward</td><td>Buy the return to the floor, follow the upside break</td></tr>
+          <tr class="l-en"><td class="ko">−GEX below / +GEX above</td><td>Sells dips, sells rallies too</td><td>Vol ↓ → choppy · vol ↑ → downside break</td><td>Tilts downward</td><td>Sell below the ceiling, don't buy the low without confirmation</td></tr>
+          <tr class="l-en"><td>Spot between two large +GEX</td><td>Massive opposing hedges</td><td>Flat vol → sticky magnetism</td><td>Intraday range shrinks</td><td>Expect pinning and fake breaks</td></tr>
+          <tr class="l-es"><td class="ok">+GEX abajo / −GEX arriba</td><td>Compra los retrocesos, sigue la subida</td><td>Calma → apoyo en el suelo · vol ↑ → suelo a prueba</td><td>Se inclina al alza</td><td>Comprar el regreso al suelo, seguir la ruptura al alza</td></tr>
+          <tr class="l-es"><td class="ko">−GEX abajo / +GEX arriba</td><td>Vende los retrocesos y también las subidas</td><td>Vol ↓ → picado · vol ↑ → ruptura a la baja</td><td>Se inclina a la baja</td><td>Vender bajo el techo, no comprar abajo sin confirmación</td></tr>
+          <tr class="l-es"><td>Spot entre dos grandes +GEX</td><td>Coberturas opuestas masivas</td><td>Vol plana → magnetismo pegajoso</td><td>El rango intradía se contrae</td><td>Esperar pinning y falsas rupturas</td></tr>
+          <tr class="l-de"><td class="ok">+GEX unten / −GEX oben</td><td>Kauft Dips, folgt dem Anstieg</td><td>Ruhe → stützt sich auf den Boden · Vol ↑ → Boden im Test</td><td>Neigt nach oben</td><td>Rücklauf zum Boden kaufen, dem Ausbruch nach oben folgen</td></tr>
+          <tr class="l-de"><td class="ko">−GEX unten / +GEX oben</td><td>Verkauft Dips und auch Anstiege</td><td>Vol ↓ → zerhackt · Vol ↑ → Bruch nach unten</td><td>Neigt nach unten</td><td>Unter der Decke verkaufen, unten nicht ohne Bestätigung kaufen</td></tr>
+          <tr class="l-de"><td>Spot zwischen zwei großen +GEX</td><td>Massive gegenläufige Hedges</td><td>Flache Vol → klebriger Magnetismus</td><td>Intraday-Range schrumpft</td><td>Pinning und Fehlausbrüche erwarten</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">L'image de l'aimant</span><span class="l-en">The magnet picture</span><span class="l-es">La imagen del imán</span><span class="l-de">Das Magnetbild</span></span>
+      <p class="l-fr">Quand le spot est suspendu entre deux gros nœuds positifs, il se comporte comme un aimant en suspension entre deux autres : il vibre au centre, incapable de s'engager. Il ne s'échappe que lorsqu'un des deux aimants faiblit : un basculement de IV qui fait pivoter le positionnement dealer, ou une décroissance d'exposition qui le retire du jeu. Jusque-là, l'oscillation <strong>est</strong> la structure, pas du bruit.</p>
+      <p class="l-en">When spot is suspended between two large positive nodes, it behaves like a magnet hanging between two others: it vibrates in the centre, unable to commit either way. It only escapes when one magnet weakens: an IV shift that rotates dealer positioning, or exposure decay that removes it from the equation. Until then, the oscillation <strong>is</strong> the structure, not noise.</p>
+      <p class="l-es">Cuando el spot queda suspendido entre dos grandes nodos positivos, se comporta como un imán colgado entre otros dos: vibra en el centro, incapaz de comprometerse. Solo escapa cuando uno de los dos imanes se debilita: un cambio de IV que hace rotar el posicionamiento del dealer, o un decaimiento de exposición que lo saca del juego. Hasta entonces, la oscilación <strong>es</strong> la estructura, no ruido.</p>
+      <p class="l-de">Hängt der Spot zwischen zwei großen positiven Nodes, verhält er sich wie ein Magnet, der zwischen zwei anderen schwebt: Er vibriert in der Mitte und kann sich nicht festlegen. Er entkommt erst, wenn einer der Magneten schwächer wird – durch eine IV-Verschiebung, die die Dealer-Positionierung dreht, oder durch Exposure-Abbau, der ihn aus der Rechnung nimmt. Bis dahin <strong>ist</strong> die Oszillation die Struktur, nicht Rauschen.</p>
+    </div>
+  </div>
+</section>
+<section id="ressorts">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">Nœuds empilés : le ressort de volatilité</span><span class="l-en">Stacked nodes: the volatility spring</span><span class="l-es">Nodos apilados: el resorte de volatilidad</span><span class="l-de">Gestapelte Nodes – die Volatilitätsfeder</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Deux niveaux GEX de signe opposé collés l'un à l'autre forment un ressort chargé : franchir le niveau intérieur inverse la polarité de couverture en quelques ticks.</p>
+      <p class="ch-sub l-en">Two GEX levels of opposite sign sitting right next to each other form a loaded spring: crossing the inner level flips hedging polarity within a few ticks.</p>
+      <p class="ch-sub l-es">Dos niveles GEX de signo opuesto pegados el uno al otro forman un resorte cargado: cruzar el nivel interior invierte la polaridad de la cobertura en unos pocos ticks.</p>
+      <p class="ch-sub l-de">Zwei GEX-Level mit entgegengesetztem Vorzeichen, die direkt aneinander liegen, bilden eine gespannte Feder: Das innere Level zu durchbrechen kehrt die Hedging-Polarität innerhalb weniger Ticks um.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un empilement de nœuds est différent d'un large écart entre deux niveaux : c'est une configuration où un mouvement modeste pousse le prix à travers les deux en séquence. Dès que le prix franchit le niveau intérieur, la polarité de couverture bascule et l'énergie libérée accélère le prix directement dans le niveau extérieur.</p>
+      <p class="l-en">A stacked-node configuration is different from a wide gap between two levels: it's a setup where a modest move pushes price through both in sequence. The moment price crosses the inner level, hedging polarity flips and the released energy accelerates price directly into the outer level.</p>
+      <p class="l-es">Una configuración de nodos apilados es distinta de un gran hueco entre dos niveles: es un setup en el que un movimiento modesto empuja el precio a través de ambos en secuencia. En cuanto el precio cruza el nivel interior, la polaridad de la cobertura se invierte y la energía liberada acelera el precio directamente hacia el nivel exterior.</p>
+      <p class="l-de">Eine Konstellation gestapelter Nodes unterscheidet sich von einer großen Lücke zwischen zwei Leveln: Es ist ein Setup, in dem eine moderate Bewegung den Preis nacheinander durch beide treibt. Sobald der Preis das innere Level durchquert, kippt die Hedging-Polarität, und die freigesetzte Energie beschleunigt den Preis direkt in das äußere Level.</p>
+      <p class="l-fr">Le <strong>rug-pull</strong> (+GEX empilé au-dessus d'un −GEX) est le plus contre-intuitif des deux. Le spot repose sur un nœud +GEX qui paraît soutenant : les dealers achètent les creux. Mais juste en dessous se trouve un cluster −GEX. À l'instant où le +GEX cède, les dealers cessent d'acheter les creux et commencent à les vendre. Le renversement est presque immédiat. Le marché perd son plancher <em>et</em> gagne un accélérateur pro-cyclique simultanément.</p>
+      <p class="l-en">The <strong>rug-pull</strong> (+GEX stacked above −GEX) is the more counterintuitive of the two. Spot is sitting on a +GEX node that looks supportive: dealers are buying dips. But directly below sits a −GEX cluster. The instant the +GEX gives way, dealers stop buying dips and start selling them. The reversal is almost immediate. The market loses its floor <em>and</em> gains a pro-cyclical accelerant at the same time.</p>
+      <p class="l-es">El <strong>rug-pull</strong> —+GEX apilado sobre un −GEX— es el más contraintuitivo de los dos. El spot descansa sobre un nodo +GEX que parece de apoyo: los dealers compran los retrocesos. Pero justo debajo hay un clúster −GEX. En el instante en que el +GEX cede, los dealers dejan de comprar los retrocesos y empiezan a venderlos. La inversión es casi inmediata. El mercado pierde su suelo <em>y</em> gana un acelerador procíclico al mismo tiempo.</p>
+      <p class="l-de">Der <strong>Rug-Pull</strong> – +GEX über einem −GEX – ist der kontraintuitivere der beiden. Der Spot ruht auf einem +GEX-Node, der stützend wirkt: Die Dealer kaufen Dips. Doch direkt darunter liegt ein −GEX-Cluster. In dem Moment, in dem das +GEX nachgibt, hören die Dealer auf, Dips zu kaufen, und fangen an, sie zu verkaufen. Die Umkehr kommt fast sofort. Der Markt verliert seinen Boden <em>und</em> gewinnt gleichzeitig einen prozyklischen Beschleuniger.</p>
+      <p class="l-fr">Le <strong>slingshot</strong> est l'image miroir : juste au-dessus du prix se trouve une zone −GEX et, au-dessus d'elle, un gros nœud +GEX. La zone négative n'est pas un plafond, c'est un accélérateur qui attend. Quand le prix y entre, les dealers short gamma achètent avec la hausse et le mouvement s'emballe, jusqu'au nœud +GEX où la couverture redevient contrariante. <strong>Ce nœud est la cible logique : c'est là que l'accélération s'éteint.</strong></p>
+      <p class="l-en">The <strong>slingshot</strong> is the mirror image: just above price sits a −GEX zone and, above that, a large +GEX node. The negative zone isn't a ceiling, it's an accelerator waiting to be used. When price enters it, short-gamma dealers buy with the rally and the move runs away, up to the +GEX node where hedging turns contrarian again. <strong>That node is the logical target: it's where the acceleration dies out.</strong></p>
+      <p class="l-es">El <strong>slingshot</strong> es la imagen espejo: justo por encima del precio hay una zona −GEX y, sobre ella, un gran nodo +GEX. La zona negativa no es un techo, es un acelerador que espera. Cuando el precio entra, los dealers cortos en gamma compran con la subida y el movimiento se dispara, hasta el nodo +GEX, donde la cobertura vuelve a ir en contra. <strong>Ese nodo es el objetivo lógico: ahí se apaga la aceleración.</strong></p>
+      <p class="l-de">Der <strong>Slingshot</strong> ist das Spiegelbild: Direkt über dem Preis liegt eine −GEX-Zone und darüber ein großer +GEX-Node. Die negative Zone ist keine Decke, sondern ein wartender Beschleuniger. Tritt der Preis ein, kaufen die Dealer mit Short Gamma den Anstieg mit, und die Bewegung zieht davon, bis zum +GEX-Node, wo das Hedging wieder dagegenhält. <strong>Dieser Node ist das logische Ziel: Dort erlischt die Beschleunigung.</strong></p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Type d'empilement</th><th>Transition dealer</th><th>Réponse vol</th><th>Réaction marché</th><th>Trade</th></tr>
+          <tr class="l-en"><th>Stack type</th><th>Dealer transition</th><th>Vol response</th><th>Market reaction</th><th>Trade setup</th></tr>
+          <tr class="l-es"><th>Tipo de apilamiento</th><th>Transición del dealer</th><th>Respuesta de la vol</th><th>Reacción del mercado</th><th>Trade</th></tr>
+          <tr class="l-de"><th>Stack-Typ</th><th>Dealer-Übergang</th><th>Vol-Reaktion</th><th>Marktreaktion</th><th>Trade-Setup</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="ko">+GEX puis −GEX, sous le prix</td><td>Achète les creux → vend les creux</td><td>Vol ↑ amplifie</td><td>« Rug-pull » vers le bas</td><td>Short la cassure, stop au-dessus</td></tr>
+          <tr class="l-fr"><td class="ok">−GEX puis +GEX, au-dessus du prix</td><td>Achète la hausse → la vend au nœud</td><td>Vol ↓ stabilise</td><td>« Slingshot » vers le haut</td><td>Long la clôture dans la zone, cible le nœud +GEX, stop en dessous</td></tr>
+          <tr class="l-en"><td class="ko">+GEX then −GEX, below price</td><td>Buying dips → selling dips</td><td>Vol ↑ magnifies</td><td>"Rug-pull" down</td><td>Short breakdown, stop above</td></tr>
+          <tr class="l-en"><td class="ok">−GEX then +GEX, above price</td><td>Buys the rally → sells it at the node</td><td>Vol ↓ stabilises</td><td>"Slingshot" up</td><td>Long the close inside the zone, target the +GEX node, stop below</td></tr>
+          <tr class="l-es"><td class="ko">+GEX y luego −GEX, bajo el precio</td><td>Compra retrocesos → vende retrocesos</td><td>Vol ↑ amplifica</td><td>«Rug-pull» a la baja</td><td>Short en la ruptura, stop por encima</td></tr>
+          <tr class="l-es"><td class="ok">−GEX y luego +GEX, sobre el precio</td><td>Compra la subida → la vende en el nodo</td><td>Vol ↓ estabiliza</td><td>«Slingshot» al alza</td><td>Largo en el cierre dentro de la zona, objetivo el nodo +GEX, stop debajo</td></tr>
+          <tr class="l-de"><td class="ko">+GEX, dann −GEX, unter dem Preis</td><td>Kauft Dips → verkauft Dips</td><td>Vol ↑ verstärkt</td><td>„Rug-Pull“ nach unten</td><td>Short auf den Bruch, Stop darüber</td></tr>
+          <tr class="l-de"><td class="ok">−GEX, dann +GEX, über dem Preis</td><td>Kauft den Anstieg → verkauft ihn am Node</td><td>Vol ↓ stabilisiert</td><td>„Slingshot“ nach oben</td><td>Long beim Schluss in der Zone, Ziel der +GEX-Node, Stop darunter</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-structures"></div>
+      <figcaption>
+        <span class="l-fr">Le même ressort, deux directions. À gauche, perdre le nœud +GEX retire le plancher et ajoute un vendeur mécanique au même moment. À droite, entrer dans la zone −GEX ajoute un acheteur mécanique, jusqu'au nœud +GEX qui éteint le mouvement. <b>N'entre jamais sur l'approche : attends la clôture à travers le niveau intérieur. C'est elle qui dit que la couverture a changé de sens.</b></span>
+        <span class="l-en">The same spring, two directions. On the left, losing the +GEX node removes the floor and adds a mechanical seller at the same moment. On the right, entering the −GEX zone adds a mechanical buyer, up to the +GEX node that puts the move out. <b>Never enter on the approach: wait for the close through the inner level. That is what tells you hedging has changed direction.</b></span>
+        <span class="l-es">El mismo resorte, dos direcciones. A la izquierda, perder el nodo +GEX quita el suelo y añade un vendedor mecánico en el mismo momento. A la derecha, entrar en la zona −GEX añade un comprador mecánico, hasta el nodo +GEX que apaga el movimiento. <b>No entres nunca en la aproximación: espera el cierre a través del nivel interior. Es lo que dice que la cobertura ha cambiado de sentido.</b></span>
+        <span class="l-de">Dieselbe Feder, zwei Richtungen. Links nimmt der Verlust des +GEX-Nodes den Boden weg und fügt im selben Moment einen mechanischen Verkäufer hinzu. Rechts bringt der Eintritt in die −GEX-Zone einen mechanischen Käufer, bis zum +GEX-Node, der die Bewegung löscht. <b>Steig nie beim Anlauf ein: Warte auf den Schluss durch das innere Level. Er zeigt, dass das Hedging die Richtung gewechselt hat.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Timing d'entrée</span><span class="l-en">Entry timing</span><span class="l-es">Timing de entrada</span><span class="l-de">Einstiegs-Timing</span></span>
+      <p class="l-fr">L'edge pratique sur un empilement de nœuds est le <strong>timing</strong>, pas l'anticipation. N'entre pas sur l'approche : entre sur une bougie qui <em>clôture</em> à travers le nœud intérieur, pas une simple mèche. À ce moment-là, tu ne prédis pas une cassure : tu suis un changement mécanique de comportement dealer qui s'est déjà produit. Le stop se place de l'autre côté du nœud qui vient de céder : y revenir signifierait que le basculement s'est inversé et que l'énergie stockée s'est dissipée.</p>
+      <p class="l-en">The practical edge on a stacked-node setup is <strong>timing</strong>, not anticipation. Don't enter on the approach: enter on a candle that <em>closes</em> through the inner node, not just a wick. At that point you aren't predicting a break: you're following a mechanical change in dealer behaviour that has already happened. The stop belongs on the other side of the node that just broke: a return through it would mean the flip reversed and the stored energy dissipated.</p>
+      <p class="l-es">La ventaja práctica en un setup de nodos apilados es el <strong>timing</strong>, no la anticipación. No entres en la aproximación: entra con una vela que <em>cierre</em> a través del nodo interior, no con una simple mecha. En ese momento no estás prediciendo una ruptura: sigues un cambio mecánico en el comportamiento del dealer que ya ha ocurrido. El stop va al otro lado del nodo que acaba de ceder: volver a cruzarlo significaría que el cambio se revirtió y que la energía almacenada se disipó.</p>
+      <p class="l-de">Der praktische Edge bei einem Setup mit gestapelten Nodes ist das <strong>Timing</strong>, nicht die Antizipation. Steig nicht bei der Annäherung ein: Steig auf einer Kerze ein, die durch den inneren Node <em>schließt</em>, nicht nur mit einem Docht. Dann sagst du keinen Bruch voraus – du folgst einer mechanischen Verhaltensänderung der Dealer, die bereits stattgefunden hat. Der Stop gehört auf die andere Seite des Nodes, der gerade nachgegeben hat: Ein Zurückkehren durch sie würde bedeuten, dass der Flip sich umgekehrt hat und die gespeicherte Energie verpufft ist.</p>
+    </div>
+  </div>
+</section>
+<section id="pit">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">Le pit −GEX : l'épuisement de couverture</span><span class="l-en">The −GEX pit: hedge exhaustion</span><span class="l-es">El pozo −GEX: el agotamiento de la cobertura</span><span class="l-de">Die −GEX-Grube – Hedge-Erschöpfung</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Une chute nourrie par la couverture des dealers finit par manquer de carburant. C'est le carburant qui a une limite, pas le prix.</p>
+      <p class="ch-sub l-en">A drop fed by dealer hedging ends up running out of fuel. It's the fuel that has a limit, not price.</p>
+      <p class="ch-sub l-es">Una caída alimentada por la cobertura de los dealers acaba quedándose sin combustible. Lo que tiene un límite es el combustible, no el precio.</p>
+      <p class="ch-sub l-de">Einem Fall, den das Hedging der Dealer nährt, geht irgendwann der Treibstoff aus. Eine Grenze hat der Treibstoff, nicht der Preis.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un <strong>pit −GEX</strong> est une zone de prix où le positionnement dealer devient entièrement pro-cyclique. La foule y détient une concentration lourde de puts et les dealers sont nets gamma short. Chaque tick plus bas les oblige à vendre davantage pour rester delta-neutres. La baisse ne se contente pas de continuer : <em>elle accélère sous son propre poids mécanique</em>.</p>
+      <p class="l-en">A <strong>−GEX pit</strong> is a price zone where dealer positioning turns fully pro-cyclical. The crowd holds a heavy concentration of puts there and dealers are net short gamma. Every tick lower forces them to sell more to stay delta-neutral. The decline doesn't merely continue: <em>it accelerates under its own mechanical weight</em>.</p>
+      <p class="l-es">Un <strong>pozo −GEX</strong> es una zona de precio donde el posicionamiento del dealer se vuelve totalmente procíclico. La multitud mantiene ahí una fuerte concentración de puts y los dealers están net gamma short. Cada tick más bajo los obliga a vender más para seguir neutrales en delta. La caída no se limita a continuar: <em>se acelera bajo su propio peso mecánico</em>.</p>
+      <p class="l-de">Eine <strong>−GEX-Grube</strong> ist eine Preiszone, in der die Dealer-Positionierung vollständig prozyklisch wird. Die Masse hält dort eine hohe Konzentration an Puts, und die Dealer sind netto Gamma short. Jeder Tick tiefer zwingt sie, mehr zu verkaufen, um delta-neutral zu bleiben. Der Rückgang setzt sich nicht bloß fort: <em>Er beschleunigt sich unter seinem eigenen mechanischen Gewicht</em>.</p>
+      <p class="l-fr">L'analogie du sable est juste : marche sur du sable meuble au bord d'une falaise, et plus tu glisses vite, plus le sable cède sous toi. La surface se dérobe <em>tant que ton poids appuie dessus</em>. Ici, ce sable est la vente de couverture du dealer. Ce qui rend un pit dangereux, ce n'est pas qu'il tombe : c'est qu'il tombe d'une manière qui <strong>donne l'impression qu'un événement grave se produit</strong>, alors que la mécanique fonctionne exactement comme prévu. Aucun catalyseur fondamental n'est requis : le profil d'exposition existant suffit.</p>
+      <p class="l-en">The sand analogy holds: step onto loose sand near a cliff edge and the faster you slide, the more sand gives way beneath you. The surface collapses <em>for as long as your weight presses on it</em>. Here that sand is dealer hedge-selling. What makes a pit dangerous isn't that it falls: it's that it falls in a way that <strong>feels like something serious is happening</strong>, when the mechanics are operating exactly as designed. No fundamental catalyst is required: the existing exposure profile is sufficient.</p>
+      <p class="l-es">La analogía de la arena es acertada: pisa arena suelta cerca del borde de un acantilado y, cuanto más rápido te deslizas, más arena cede bajo tus pies. La superficie se derrumba <em>mientras tu peso presiona sobre ella</em>. Aquí esa arena es la venta de cobertura del dealer. Lo que hace peligroso a un pozo no es que caiga: es que cae de una manera que <strong>da la sensación de que está pasando algo grave</strong>, cuando la mecánica funciona exactamente como estaba diseñada. No hace falta ningún catalizador fundamental: el perfil de exposición existente basta.</p>
+      <p class="l-de">Die Sand-Analogie trifft zu: Tritt auf losen Sand nahe einer Klippenkante, und je schneller du rutschst, desto mehr Sand gibt unter dir nach. Die Oberfläche bricht weg, <em>solange dein Gewicht auf ihr lastet</em>. Hier ist dieser Sand der Hedge-Verkauf der Dealer. Gefährlich macht eine Grube nicht, dass sie fällt: sondern dass sie so fällt, dass es sich <strong>anfühlt, als geschehe etwas Ernstes</strong>, während die Mechanik genau wie vorgesehen arbeitet. Es braucht keinen fundamentalen Katalysator – das bestehende Exposure-Profil reicht.</p>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">L'épuisement de la couverture</span><span class="l-en">The exhaustion of hedging</span><span class="l-es">El agotamiento de la cobertura</span><span class="l-de">Die Erschöpfung des Hedgings</span></span>
+      <p class="l-fr">Les dealers sont gamma short depuis les puts que la foule a achetés. Le spot descend, le delta des puts grossit en valeur absolue, la couverture requise augmente en continu. Mais quand ces puts entrent profondément dans la monnaie, <strong>leur delta approche −1, et −1 est le maximum. Il ne peut pas descendre plus bas.</strong></p><p class="l-en">Dealers are short gamma from the puts the crowd bought. As spot falls, put deltas grow in magnitude and the required hedge increases continuously. But once those puts go deep in-the-money, <strong>their delta approaches −1, and −1 is the maximum. It cannot go lower.</strong></p><p class="l-es">Los dealers están gamma short por los puts que compró la multitud. Cuando el spot baja, el delta de los puts crece en valor absoluto y la cobertura necesaria aumenta de forma continua. Pero cuando esos puts entran muy dentro del dinero, <strong>su delta se acerca a −1, y −1 es el máximo. No puede bajar más.</strong></p><p class="l-de">Die Dealer sind durch die Puts, die die Masse gekauft hat, Gamma short. Fällt der Spot, wächst das Delta der Puts im Betrag, und die nötige Absicherung steigt kontinuierlich. Doch sobald diese Puts tief ins Geld laufen, <strong>nähert sich ihr Delta −1 – und −1 ist das Maximum. Tiefer geht es nicht.</strong></p><p class="l-fr">Une fois les deltas saturés, une baisse supplémentaire ne crée plus <em>aucune</em> nouvelle demande de couverture. Le dealer a déjà vendu tout ce que son exposition l'obligeait à vendre. <strong>Le flux vendeur mécanique s'arrête, non pas parce que le sentiment s'améliore, mais parce que le carburant est épuisé.</strong> Cela ne met aucun plancher sous le prix : d'autres vendeurs peuvent prendre le relais, et chaque nouveau put acheté remet du carburant.</p><p class="l-en">Once deltas saturate, further downside creates <em>no</em> new hedging demand at all. The dealer has already sold everything the exposure required. <strong>The mechanical sell flow stops, not because sentiment improved, but because the fuel ran out.</strong> That puts no floor under price: other sellers can take over, and every new put bought adds fuel again.</p><p class="l-es">Una vez saturados los deltas, una caída adicional no genera <em>ninguna</em> demanda de cobertura nueva. El dealer ya ha vendido todo lo que su exposición le obligaba a vender. <strong>El flujo vendedor mecánico se detiene, no porque mejore el sentimiento, sino porque se ha agotado el combustible.</strong> Eso no pone ningún suelo bajo el precio: otros vendedores pueden tomar el relevo, y cada nuevo put comprado vuelve a echar combustible.</p><p class="l-de">Sind die Deltas gesättigt, erzeugt weiteres Minus <em>überhaupt keine</em> neue Absicherungsnachfrage mehr. Der Dealer hat bereits alles verkauft, was seine Exposure verlangte. <strong>Der mechanische Verkaufsflow stoppt – nicht weil sich die Stimmung bessert, sondern weil der Treibstoff aufgebraucht ist.</strong> Das zieht keinen Boden unter den Preis: Andere Verkäufer können übernehmen, und jeder neu gekaufte Put bringt wieder Treibstoff.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-fuel"></div>
+      <figcaption>
+        <span class="l-fr">La chute et son compteur de carburant. Les barres violettes sont les ventes que chaque nouveau plus-bas oblige le dealer à produire. Elles culminent, rétrécissent, puis s'éteignent à la ligne dorée : les deltas sont saturés. <b>Le vendeur mécanique n'a plus rien à vendre. Si personne ne prend le relais, le prix peut se retourner sans qu'aucun gros acheteur n'apparaisse.</b></span>
+        <span class="l-en">The drop and its fuel gauge. The purple bars are the selling each new low forces the dealer to produce. They peak, shrink, then die out at the gold line: deltas are saturated. <b>The mechanical seller has nothing left to sell. If no one takes over, price can turn without any big buyer showing up.</b></span>
+        <span class="l-es">La caída y su indicador de combustible. Las barras violetas son las ventas que cada nuevo mínimo obliga al dealer a producir. Alcanzan su pico, se encogen y se apagan en la línea dorada: los deltas están saturados. <b>El vendedor mecánico ya no tiene nada que vender. Si nadie toma el relevo, el precio puede girar sin que aparezca ningún gran comprador.</b></span>
+        <span class="l-de">Der Fall und seine Tankanzeige. Die violetten Balken sind die Verkäufe, zu denen jedes neue Tief den Dealer zwingt. Sie gipfeln, schrumpfen und erlöschen an der goldenen Linie: Die Deltas sind gesättigt. <b>Der mechanische Verkäufer hat nichts mehr zu verkaufen. Übernimmt niemand, kann der Preis drehen, ohne dass ein großer Käufer auftaucht.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div>
+      <p class="l-fr">L'image du <strong>ballon maintenu sous l'eau</strong> complète le tableau. Plus tu l'enfonces, plus la pression ascendante stockée est grande. Ce que le cadre « support / résistance » rate ici : un support suppose quelque chose <em>en dessous</em> qui retient le prix.</p><p class="l-en">The <strong>balloon held underwater</strong> image completes it. The deeper you push, the greater the stored upward pressure. What the "support / resistance" frame misses here: support implies something <em>underneath</em> holding price up.</p><p class="l-es">La imagen del <strong>globo sumergido bajo el agua</strong> completa el cuadro. Cuanto más lo hundas, mayor es la presión ascendente almacenada. Lo que el marco de «soporte / resistencia» no ve aquí: un soporte supone que hay algo <em>por debajo</em> que sostiene el precio.</p><p class="l-de">Das Bild vom <strong>unter Wasser gehaltenen Ballon</strong> rundet es ab. Je tiefer du ihn drückst, desto größer der gespeicherte Auftrieb. Was das „Support / Widerstand“-Raster hier übersieht: Ein Support setzt voraus, dass etwas <em>darunter</em> den Preis hält.</p><p class="l-fr">Le retournement d'un pit −GEX n'est pas un support : c'est une <strong>compression, puis un épuisement, puis une libération</strong>. La pression haussière se construisait pendant toute la descente. Elle n'attendait pas à un niveau : elle était <em>générée par la baisse elle-même</em>. C'est pourquoi un dépassement sous un nœud se surveille de près : c'est parfois là que le retournement se prépare.</p><p class="l-en">A −GEX pit reversal isn't support: it's <strong>compression, then exhaustion, then release</strong>. The upward pressure was building throughout the decline. It wasn't waiting at a level: it was <em>generated by the decline itself</em>. That is why an overshoot below a node deserves close watching: it's sometimes where the reversal is being prepared.</p><p class="l-es">El giro de un pozo −GEX no es un soporte: es <strong>compresión, luego agotamiento, luego liberación</strong>. La presión alcista se fue acumulando durante toda la caída. No esperaba en un nivel: <em>la generó la propia caída</em>. Por eso un exceso por debajo de un nodo se vigila de cerca: a veces es ahí donde se prepara el giro.</p><p class="l-de">Die Umkehr einer −GEX-Grube ist kein Support – sie ist <strong>Kompression, dann Erschöpfung, dann Freisetzung</strong>. Der Aufwärtsdruck baute sich während des gesamten Rückgangs auf. Er wartete nicht an einem Level: Er wurde <em>vom Rückgang selbst erzeugt</em>. Deshalb verdient ein Durchrutschen unter einen Node genaue Beobachtung: Manchmal bereitet sich dort die Umkehr vor.</p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Signal au retest</th><th>Issue</th><th>Raison mécanique</th></tr>
+          <tr class="l-en"><th>Signal on the retest</th><th>Outcome</th><th>Mechanical reason</th></tr>
+          <tr class="l-es"><th>Señal en el retest</th><th>Desenlace</th><th>Razón mecánica</th></tr>
+          <tr class="l-de"><th>Signal beim Retest</th><th>Ergebnis</th><th>Mechanischer Grund</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="ok">VIX qui redescend de son pic</td><td class="ok">Extension vers l'étage supérieur</td><td>+VEX sous le spot soutient ; le dénouement de couverture commence</td></tr>
+          <tr class="l-fr"><td class="ko">VIX qui ré-accélère sur le contact</td><td class="ko">Rejet</td><td>Vendeurs toujours actifs sous stress ; le gamma short au-dessus est intact</td></tr>
+          <tr class="l-fr"><td class="ok">Clôture au-dessus de la poche</td><td class="ok">Squeeze, continuation</td><td>Résistance inversée en support ; rachat dealer actif</td></tr>
+          <tr class="l-fr"><td class="ko">Mèche sans acceptation</td><td class="ko">Rejet</td><td>La couche de gamma short au-dessus est toujours en place</td></tr>
+          <tr class="l-en"><td class="ok">VIX curling down from its peak</td><td class="ok">Run to the higher shelf</td><td>+VEX below supports; hedge unwind begins</td></tr>
+          <tr class="l-en"><td class="ko">VIX re-accelerating on the tag</td><td class="ko">Rejection</td><td>Sellers still active under stress; short gamma above intact</td></tr>
+          <tr class="l-en"><td class="ok">Close above the pocket</td><td class="ok">Squeeze, continuation</td><td>Resistance flipped to support; dealer buyback active</td></tr>
+          <tr class="l-en"><td class="ko">Wick with no acceptance</td><td class="ko">Rejection</td><td>The short-gamma layer above is still in place</td></tr>
+          <tr class="l-es"><td class="ok">VIX girando a la baja desde su pico</td><td class="ok">Extensión hacia el escalón superior</td><td>+VEX bajo el spot sostiene; empieza la liquidación de coberturas</td></tr>
+          <tr class="l-es"><td class="ko">VIX reacelerando en el toque</td><td class="ko">Rechazo</td><td>Los vendedores siguen activos bajo estrés; el gamma short de arriba sigue intacto</td></tr>
+          <tr class="l-es"><td class="ok">Cierre por encima de la bolsa</td><td class="ok">Squeeze, continuación</td><td>Resistencia convertida en soporte; recompra del dealer activa</td></tr>
+          <tr class="l-es"><td class="ko">Mecha sin aceptación</td><td class="ko">Rechazo</td><td>La capa de gamma short de arriba sigue en su sitio</td></tr>
+          <tr class="l-de"><td class="ok">VIX dreht von seinem Hoch nach unten</td><td class="ok">Lauf zum höheren Level</td><td>+VEX unter dem Spot stützt; der Hedge-Abbau beginnt</td></tr>
+          <tr class="l-de"><td class="ko">VIX beschleunigt beim Kontakt erneut</td><td class="ko">Zurückweisung</td><td>Verkäufer unter Stress weiter aktiv; das Short Gamma darüber ist intakt</td></tr>
+          <tr class="l-de"><td class="ok">Schlusskurs über der Luftzone</td><td class="ok">Squeeze, Fortsetzung</td><td>Widerstand zu Support gekippt; Dealer-Rückkauf aktiv</td></tr>
+          <tr class="l-de"><td class="ko">Docht ohne Akzeptanz</td><td class="ko">Zurückweisung</td><td>Die Short-Gamma-Schicht darüber ist weiterhin vorhanden</td></tr>
+        </tbody>
+      </table>
+      <p class="l-fr">La lecture rejet-vs-squeeze dépend presque entièrement de <strong>ce que fait la volatilité au moment du contact</strong>, pas du prix seul. Une mèche avec un VIX qui monte et la même mèche avec un VIX qui baisse sont deux structures différentes : la première est la mécanique de rejet encore à l'œuvre, la seconde est l'épuisement terminé et la compression qui se libère.</p>
+      <p class="l-en">The reject-vs-squeeze read depends almost entirely on <strong>what volatility is doing at the moment of the tag</strong>, not on price alone. A wick with a rising VIX and the same wick with a falling VIX are two different structures: the first is rejection mechanics still at work, the second is exhaustion complete and compression releasing.</p>
+      <p class="l-es">La lectura rechazo-vs-squeeze depende casi por completo de <strong>lo que hace la volatilidad en el momento del toque</strong>, no solo del precio. Una mecha con un VIX al alza y la misma mecha con un VIX a la baja son dos estructuras distintas: la primera es la mecánica de rechazo aún en marcha; la segunda es el agotamiento completado y la compresión que se libera.</p>
+      <p class="l-de">Ob Zurückweisung oder Squeeze, hängt fast ausschließlich davon ab, <strong>was die Volatilität im Moment des Kontakts macht</strong>, nicht vom Preis allein. Ein Docht bei steigendem VIX und derselbe Docht bei fallendem VIX sind zwei verschiedene Strukturen: Der erste ist die noch laufende Zurückweisungsmechanik, der zweite die abgeschlossene Erschöpfung mit sich lösender Kompression.</p>
+    </div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">GO : jouer le retournement sans le chasser</span><span class="l-en">GO: trade the reversal without chasing</span><span class="l-es">GO: operar el giro sin perseguirlo</span><span class="l-de">GO – die Umkehr traden, ohne ihr hinterherzulaufen</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Attends deux confirmations</strong> : une tentative de continuation qui échoue dans le pit (mèche ou absorption, plus de nouveaux plus-bas malgré les tentatives), <em>et</em> un VIX qui recourbe depuis son pic.</li>
+          <li class="l-fr"><strong>Entre sur le premier pullback</strong> après le snap, jamais sur le snap lui-même.</li>
+          <li class="l-fr"><strong>Vise l'étage +GEX suivant</strong> au-dessus du spot, ou le premier nœud d'offre solide.</li>
+          <li class="l-fr"><strong>Pourquoi le pullback</strong> : le premier pic est du rachat de shorts, volatil et court. La vraie jambe est le dénouement dealer, plus lent, plus soutenu.</li>
+          <li class="l-en"><strong>Wait for two confirmations</strong>: a failed continuation attempt into the pit (wick or absorption, no new lows despite trying), <em>and</em> a VIX curling down from its peak.</li>
+          <li class="l-en"><strong>Enter on the first pullback</strong> after the snap, never on the snap itself.</li>
+          <li class="l-en"><strong>Target the next +GEX shelf</strong> above spot, or the first strong supply node.</li>
+          <li class="l-en"><strong>Why the pullback</strong>: the first spike is short covering, volatile and brief. The real leg is the dealer unwind: slower and more sustained.</li>
+          <li class="l-es"><strong>Espera dos confirmaciones</strong>: un intento de continuación fallido dentro del pozo (mecha o absorption, sin nuevos mínimos pese a intentarlo), <em>y</em> un VIX girando a la baja desde su pico.</li>
+          <li class="l-es"><strong>Entra en el primer pullback</strong> tras el snap, nunca en el snap mismo.</li>
+          <li class="l-es"><strong>Apunta al siguiente escalón +GEX</strong> por encima del spot, o al primer nodo de oferta sólido.</li>
+          <li class="l-es"><strong>Por qué el pullback</strong>: el primer pico es cobertura de cortos, volátil y breve. El verdadero tramo es la liquidación del dealer, más lenta y más sostenida.</li>
+          <li class="l-de"><strong>Warte auf zwei Bestätigungen</strong>: einen gescheiterten Fortsetzungsversuch in die Grube (Docht oder Absorption, keine neuen Tiefs trotz Versuchen), <em>und</em> einen VIX, der von seinem Hoch nach unten dreht.</li>
+          <li class="l-de"><strong>Steig beim ersten Pullback ein</strong>, der auf den Snap folgt, nie auf dem Snap selbst.</li>
+          <li class="l-de"><strong>Ziel ist das nächste +GEX-Level</strong> über dem Spot oder der erste starke Angebots-Node.</li>
+          <li class="l-de"><strong>Warum der Pullback</strong>: Die erste Spitze ist Short Covering – volatil und kurz. Das eigentliche Bein ist der Dealer-Abbau – langsamer und nachhaltiger.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">NO-GO : l'épuisement n'est pas atteint</span><span class="l-en">NO-GO: exhaustion has not been reached</span><span class="l-es">NO-GO: no se ha alcanzado el agotamiento</span><span class="l-de">NO-GO – die Erschöpfung ist nicht erreicht</span></h5>
+        <ul>
+          <li class="l-fr"><strong>De nouveaux plus-bas avec un VIX encore en hausse</strong>. C'est l'invalidation propre : il reste du delta de put à faire entrer dans la monnaie, donc il reste de la couverture à vendre.</li>
+          <li class="l-fr"><strong>Acheter le snap initial</strong> : tu prends la jambe la plus volatile et la moins fiable des deux.</li>
+          <li class="l-fr"><strong>Confondre profondeur et signal</strong> : la taille de la chute ne dit rien du timing. Seule la saturation le dit.</li>
+          <li class="l-fr"><strong>Fader un pit en cours</strong>, tant que le carburant coule, tu te mets en travers d'un vendeur qui n'a pas le choix.</li>
+          <li class="l-en"><strong>New lows with a VIX still rising</strong>. That's the clean invalidation: there is put delta still coming into the money, so there is still hedge left to sell.</li>
+          <li class="l-en"><strong>Buying the initial snap</strong>: you take the more volatile and less reliable of the two legs.</li>
+          <li class="l-en"><strong>Confusing depth with signal</strong>: how far it fell says nothing about timing. Only saturation does.</li>
+          <li class="l-en"><strong>Fading a pit in progress</strong>, while the fuel still flows you are standing in front of a seller with no choice.</li>
+          <li class="l-es"><strong>Nuevos mínimos con un VIX que sigue subiendo</strong>: es la invalidación limpia. Aún queda delta de put por entrar en el dinero, así que aún queda cobertura por vender.</li>
+          <li class="l-es"><strong>Comprar el snap inicial</strong>: te quedas con el más volátil y menos fiable de los dos tramos.</li>
+          <li class="l-es"><strong>Confundir profundidad con señal</strong>: lo lejos que cayó no dice nada del timing. Solo lo dice la saturación.</li>
+          <li class="l-es"><strong>Fadear un pozo en curso</strong>: mientras el combustible sigue fluyendo, te pones delante de un vendedor que no tiene elección.</li>
+          <li class="l-de"><strong>Neue Tiefs bei weiter steigendem VIX</strong> – das ist die saubere Invalidierung: Es läuft noch Put-Delta ins Geld, also gibt es noch Hedge zu verkaufen.</li>
+          <li class="l-de"><strong>Den ersten Snap kaufen</strong> – du nimmst das volatilere und unzuverlässigere der beiden Beine.</li>
+          <li class="l-de"><strong>Tiefe mit Signal verwechseln</strong> – wie weit es gefallen ist, sagt nichts über das Timing. Das tut nur die Sättigung.</li>
+          <li class="l-de"><strong>Eine laufende Grube faden</strong> – solange der Treibstoff noch fließt, stellst du dich einem Verkäufer in den Weg, der keine Wahl hat.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="regimes">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">La boucle joueur–casino : les cinq phases</span><span class="l-en">The player–casino loop: the five phases</span><span class="l-es">El bucle jugador–casino: las cinco fases</span><span class="l-de">Die Spieler-Casino-Schleife – die fünf Phasen</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Ces mécaniques ne surviennent pas isolément. Elles tournent en cycle, dans un ordre qu'on retrouve souvent, à toutes les échelles de temps.</p>
+      <p class="ch-sub l-en">These mechanics don't occur in isolation. They cycle in an order you often find again, at every timescale.</p>
+      <p class="ch-sub l-es">Estas mecánicas no ocurren de forma aislada. Giran en ciclo, en un orden que se repite a menudo, en todas las escalas de tiempo.</p>
+      <p class="ch-sub l-de">Diese Mechaniken treten nicht isoliert auf. Sie laufen in einem Zyklus ab, dessen Reihenfolge man oft wiederfindet, auf jeder Zeitebene.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="dg-cycle"></div>
+      <figcaption>
+        <span class="l-fr">Le cycle complet, de la stabilité à la capitulation et retour. Les phases 1 et 5 sont vertes parce que le dealer y est gamma long : il amortit. La phase 3 est rouge parce qu'il y est gamma short : il amplifie. <b>La question à te poser avant toute session n'est pas « où va le marché » mais « dans quelle phase suis-je », parce que la même configuration de prix se trade dans deux sens opposés selon la phase.</b></span>
+        <span class="l-en">The full cycle, from stability to capitulation and back. Phases 1 and 5 are green because the dealer is long gamma there: damping. Phase 3 is red because they are short gamma: amplifying. <b>The question to ask before any session isn't "where is the market going" but "which phase am I in", because the same price setup trades in opposite directions depending on the phase.</b></span>
+        <span class="l-es">El ciclo completo, de la estabilidad a la capitulación y de vuelta. Las fases 1 y 5 son verdes porque ahí el dealer está gamma long: amortigua. La fase 3 es roja porque ahí está gamma short: amplifica. <b>La pregunta que debes hacerte antes de cualquier sesión no es «hacia dónde va el mercado», sino «en qué fase estoy», porque la misma configuración de precio se opera en sentidos opuestos según la fase.</b></span>
+        <span class="l-de">Der vollständige Zyklus, von der Stabilität zur Kapitulation und zurück. Die Phasen 1 und 5 sind grün, weil der Dealer dort Gamma long ist: Er dämpft. Phase 3 ist rot, weil er dort Gamma short ist: Er verstärkt. <b>Die Frage vor jeder Session lautet nicht „Wohin geht der Markt“, sondern „In welcher Phase bin ich“ – denn dasselbe Preissetup wird je nach Phase in entgegengesetzte Richtungen getradet.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Phase</th><th>Le joueur</th><th>Le dealer</th><th>Flux produit</th><th>Résultat</th></tr>
+          <tr class="l-en"><th>Phase</th><th>The player</th><th>The dealer</th><th>Flow produced</th><th>Outcome</th></tr>
+          <tr class="l-es"><th>Fase</th><th>El jugador</th><th>El dealer</th><th>Flujo producido</th><th>Resultado</th></tr>
+          <tr class="l-de"><th>Phase</th><th>Der Spieler</th><th>Der Dealer</th><th>Erzeugter Flow</th><th>Ergebnis</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="ok">1 · Vol basse</td><td>Vend des options</td><td>Gamma long</td><td>Achète les creux, vend les pointes</td><td>Stabilité, range tenu</td></tr>
+          <tr class="l-fr"><td class="mid">2 · Vol qui monte</td><td>Achète de la protection</td><td>Gamma short</td><td>Couverture pro-cyclique</td><td>La vol se nourrit d'elle-même</td></tr>
+          <tr class="l-fr"><td class="ko">3 · Capitulation</td><td>Panique, achète encore</td><td>Couvre agressivement dans le sens</td><td>Vente forcée maximale</td><td>« Le fond se dérobe »</td></tr>
+          <tr class="l-fr"><td class="mid">4 · Saturation</td><td>Encaisse ses profits</td><td>Dénoue ses couvertures</td><td>Flux de rachat</td><td>Retournement en V</td></tr>
+          <tr class="l-fr"><td class="ok">5 · Vol crush</td><td>Se repositionne long</td><td>Gamma long à nouveau</td><td>Pin de range</td><td>Dérive haussière lente</td></tr>
+          <tr class="l-en"><td class="ok">1 · Low vol</td><td>Sells options</td><td>Long gamma</td><td>Buys dips, sells rips</td><td>Stability, range holds</td></tr>
+          <tr class="l-en"><td class="mid">2 · Vol rising</td><td>Buys protection</td><td>Short gamma</td><td>Pro-cyclical hedging</td><td>Vol feeds on itself</td></tr>
+          <tr class="l-en"><td class="ko">3 · Capitulation</td><td>Panics, buys more</td><td>Hedges hard with the move</td><td>Peak forced selling</td><td>"The floor is falling out"</td></tr>
+          <tr class="l-en"><td class="mid">4 · Saturation</td><td>Cashes in</td><td>Unwinds hedges</td><td>Buyback flow</td><td>V-shaped reversal</td></tr>
+          <tr class="l-en"><td class="ok">5 · Vol crush</td><td>Re-positions long</td><td>Long gamma again</td><td>Range pin</td><td>Slow upward drift</td></tr>
+          <tr class="l-es"><td class="ok">1 · Vol baja</td><td>Vende opciones</td><td>Gamma long</td><td>Compra caídas, vende picos</td><td>Estabilidad, el rango aguanta</td></tr>
+          <tr class="l-es"><td class="mid">2 · Vol sube</td><td>Compra protección</td><td>Gamma short</td><td>Cobertura procíclica</td><td>La vol se alimenta de sí misma</td></tr>
+          <tr class="l-es"><td class="ko">3 · Capitulación</td><td>Entra en pánico, compra más</td><td>Se cubre con fuerza a favor del movimiento</td><td>Venta forzada máxima</td><td>«El suelo se hunde»</td></tr>
+          <tr class="l-es"><td class="mid">4 · Saturación</td><td>Cobra sus beneficios</td><td>Deshace sus coberturas</td><td>Flujo de recompra</td><td>Reversión en V</td></tr>
+          <tr class="l-es"><td class="ok">5 · Vol crush</td><td>Se reposiciona en largo</td><td>Gamma long de nuevo</td><td>Pin de rango</td><td>Deriva alcista lenta</td></tr>
+          <tr class="l-de"><td class="ok">1 · Niedrige Vol</td><td>Verkauft Optionen</td><td>Gamma long</td><td>Kauft Dips, verkauft Rips</td><td>Stabilität, Range hält</td></tr>
+          <tr class="l-de"><td class="mid">2 · Vol steigt</td><td>Kauft Schutz</td><td>Gamma short</td><td>Prozyklisches Hedging</td><td>Die Vol nährt sich selbst</td></tr>
+          <tr class="l-de"><td class="ko">3 · Kapitulation</td><td>Gerät in Panik, kauft mehr</td><td>Sichert sich massiv in Bewegungsrichtung ab</td><td>Maximaler Zwangsverkauf</td><td>„Der Boden bricht weg“</td></tr>
+          <tr class="l-de"><td class="mid">4 · Sättigung</td><td>Kassiert Gewinne</td><td>Löst seine Hedges auf</td><td>Rückkauf-Flow</td><td>V-förmige Umkehr</td></tr>
+          <tr class="l-de"><td class="ok">5 · Vol Crush</td><td>Positioniert sich wieder long</td><td>Wieder Gamma long</td><td>Range-Pin</td><td>Langsame Aufwärtsdrift</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Ce que la boucle t'apprend</span><span class="l-en">What the loop teaches</span><span class="l-es">Lo que te enseña el bucle</span><span class="l-de">Was dir die Schleife beibringt</span></span>
+      <p class="l-fr">Beaucoup de retournements en V ont une part mécanique : c'est l'<strong>échappement d'un cluster d'exposition unilatéral</strong>. La reprise peut alors être mieux soutenue qu'elle n'en a l'air, parce qu'elle n'attend pas de capital frais : <strong>elle est nourrie par le dénouement de l'exposition même qui a causé la chute</strong>. La foule qui a poussé le marché dans le pit alimente la remontée en prenant ses profits.</p>
+      <p class="l-en">Many V-shaped reversals have a mechanical side: they are the <strong>release of a one-sided exposure cluster</strong>. The recovery can then be better supported than it looks, because it isn't waiting for fresh capital: <strong>it's fed by the unwind of the very exposure that caused the drop</strong>. The crowd that pushed the market into the pit feeds the climb out by taking profits.</p>
+      <p class="l-es">Muchos giros en V tienen una parte mecánica: son <strong>el escape de un clúster de exposición unilateral</strong>. La recuperación puede entonces estar mejor sostenida de lo que parece, porque no espera capital fresco: <strong>la alimenta el cierre de la misma exposición que causó la caída</strong>. La multitud que empujó al mercado al pozo alimenta la subida al tomar beneficios.</p>
+      <p class="l-de">Viele V-Umkehrungen haben einen mechanischen Anteil: Sie sind die <strong>Entladung eines einseitigen Exposure-Clusters</strong>. Die Erholung kann dann besser gestützt sein, als sie aussieht, weil sie nicht auf frisches Kapital wartet: <strong>Sie wird vom Abbau genau der Exposure genährt, die den Fall verursacht hat</strong>. Die Masse, die den Markt in die Grube gedrückt hat, nährt den Anstieg durch Gewinnmitnahmen.</p>
+    </div>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Pour savoir de quel côté du dealer tu te trouves, ouvre Long / Short gamma : le régime au prix en direct, le gamma net en millions de dollars par 1 %, les bascules depuis l'ouverture et la distance au Zero Gamma. Le réglage 0DTE isole l'échéance du jour.</hub-t><hub-t class="l-en">To know which side of the dealer you are on, open Long / Short gamma: the regime at the live price, net gamma in millions of dollars per 1%, the flips since the open and the distance to Zero Gamma. The 0DTE setting isolates today's expiry.</hub-t><hub-t class="l-es">Para saber de qué lado del dealer estás, abre Long / Short gamma: el régimen al precio en vivo, el gamma neto en millones de dólares por 1 %, los cambios desde la apertura y la distancia al Zero Gamma. El ajuste 0DTE aísla el vencimiento del día.</hub-t><hub-t class="l-de">Um zu wissen, auf welcher Seite des Dealers du stehst, öffne Long / Short gamma: das Regime zum Live-Preis, das Netto-Gamma in Millionen Dollar pro 1 %, die Wechsel seit der Eröffnung und der Abstand zum Zero Gamma. Die Einstellung 0DTE isoliert den heutigen Verfall.</hub-t></p></aside></div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">09</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Ce module se comprime en cinq principes. Ils supposent tous la même chose : tu ne trades pas un niveau, tu trades l'obligation d'un acteur.</p>
+      <p class="ch-sub l-en">This module compresses into five principles. All of them assume the same thing: you are not trading a level, you are trading somebody's obligation.</p>
+      <p class="ch-sub l-es">Este módulo se comprime en cinco principios. Todos asumen lo mismo: no operas un nivel, operas la obligación de un actor.</p>
+      <p class="ch-sub l-de">Dieses Modul lässt sich auf fünf Prinzipien verdichten. Alle setzen dasselbe voraus: Du tradest kein Level, du tradest die Verpflichtung eines Akteurs.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">Un nœud n'est pas un niveau, c'est une obligation</hub-t><hub-t class="l-en">A node isn't a level, it's an obligation</hub-t><hub-t class="l-es">Un nodo no es un nivel, es una obligación</hub-t><hub-t class="l-de">Ein Node ist kein Level, sondern eine Verpflichtung</hub-t></h4><p><hub-t class="l-fr">Un nœud n'a aucun pouvoir sur le prix. Il décrit ce que le dealer <em>devra faire</em> si le prix arrive là. Quand tu regardes un nœud, pose toujours la question active : <em>à ce prix, il achète ou il vend ?</em> Si tu ne peux pas répondre, tu ne peux pas trader ce nœud.</hub-t><hub-t class="l-en">A node has no power over price. It describes what the dealer <em>will have to do</em> if price gets there. When you look at a node, always ask the active question: <em>at this price, are they buying or selling?</em> If you can't answer, you can't trade that node.</hub-t><hub-t class="l-es">Un nodo no tiene ningún poder sobre el precio. Describe lo que el dealer <em>tendrá que hacer</em> si el precio llega ahí. Cuando mires un nodo, hazte siempre la pregunta activa: <em>¿a este precio, compra o vende?</em> Si no puedes responder, no puedes operar ese nodo.</hub-t><hub-t class="l-de">Ein Node hat keine Macht über den Preis. Er beschreibt, was der Dealer <em>tun muss</em>, wenn der Preis dort ankommt. Wenn du einen Node betrachtest, stell dir immer die aktive Frage: <em>Kauft oder verkauft er bei diesem Preis?</em> Kannst du das nicht beantworten, kannst du diesen Node nicht traden.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">La croissance vaut intention ; la décroissance vaut protection</hub-t><hub-t class="l-en">Growth means intent; decay means protection</hub-t><hub-t class="l-es">El crecimiento es intención; el decaimiento es protección</hub-t><hub-t class="l-de">Wachstum bedeutet Absicht; Abbau bedeutet Schutz</hub-t></h4><p><hub-t class="l-fr">La taille d'un nœud sur la carte ne le rend pas structurel. Un nœud qui grossit jour après jour reflète un positionnement actif que les dealers couvrent en continu : c'est une cible plus crédible. Un gros nœud statique ou qui se réduit est souvent une couverture institutionnelle déjà neutralisée : il peut ne produire aucune réaction au contact.</hub-t><hub-t class="l-en">A node's size on the map doesn't make it structural. A node that grows day after day reflects active positioning dealers are continuously hedging: that's a more credible target. A large static or shrinking node is often institutional protection already neutralised: it may produce no reaction at all on contact.</hub-t><hub-t class="l-es">El tamaño de un nodo en el mapa no lo hace estructural. Un nodo que crece día tras día refleja un posicionamiento activo que los dealers cubren de forma continua: es un objetivo más creíble. Un nodo grande pero estático o que se reduce suele ser una cobertura institucional ya neutralizada: puede no producir ninguna reacción al contacto.</hub-t><hub-t class="l-de">Die Größe eines Nodes auf der Karte macht ihn nicht strukturell. Ein Node, der von Tag zu Tag wächst, spiegelt aktive Positionierung wider, die die Dealer laufend absichern – das ist ein glaubwürdigeres Ziel. Ein großer, statischer oder schrumpfender Node ist oft eine bereits neutralisierte institutionelle Absicherung: Bei Kontakt löst er womöglich gar keine Reaktion aus.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Entre sur la clôture à travers, jamais sur l'approche</hub-t><hub-t class="l-en">Enter on the close through, never on the approach</hub-t><hub-t class="l-es">Entra en el cierre a través, nunca en la aproximación</hub-t><hub-t class="l-de">Steig auf dem Schlusskurs durch das Level ein, nie bei der Annäherung</hub-t></h4><p><hub-t class="l-fr">Toute la valeur d'un empilement de nœuds (rug-pull comme slingshot) vient de l'<em>inversion de polarité</em>. Tant que le niveau intérieur tient, la polarité est inchangée et tu es du mauvais côté du dealer. La clôture confirmée à travers est le seul signal que la bascule a eu lieu.</hub-t><hub-t class="l-en">All the value in a stacked-node setup (rug-pull and slingshot alike) comes from the <em>polarity flip</em>. While the inner level holds, polarity is unchanged and you are on the wrong side of the dealer. A confirmed close through it is the only signal the flip actually happened.</hub-t><hub-t class="l-es">Todo el valor de un apilamiento de nodos —tanto rug-pull como slingshot— viene de la <em>inversión de polaridad</em>. Mientras el nivel interior aguante, la polaridad no cambia y estás en el lado equivocado del dealer. Un cierre confirmado a través del nivel es la única señal de que el cambio realmente ocurrió.</hub-t><hub-t class="l-de">Der gesamte Wert eines Setups mit gestapelten Nodes – Rug-Pull wie Slingshot – liegt im <em>Polaritätswechsel</em>. Solange das innere Level hält, ist die Polarität unverändert, und du stehst auf der falschen Seite des Dealers. Ein bestätigter Schlusskurs durch das Level ist das einzige Signal, dass der Flip tatsächlich stattgefunden hat.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Dans un pit, c'est la vol qui donne le timing, pas le prix</hub-t><hub-t class="l-en">In a pit, volatility gives you the timing, not price</hub-t><hub-t class="l-es">En un pozo, el timing lo da la vol, no el precio</hub-t><hub-t class="l-de">In einer Grube liefert die Vol das Timing, nicht der Preis</hub-t></h4><p><hub-t class="l-fr">La profondeur de la chute ne dit rien : seule la saturation compte, et la saturation se lit dans le comportement du VIX au contact. VIX qui ré-accélère = il reste du carburant. VIX qui recourbe depuis son pic = le carburant est épuisé. <em>Ne fade jamais un pit tant que le VIX monte encore.</em></hub-t><hub-t class="l-en">How far it fell tells you nothing: only saturation matters, and saturation is read in what VIX does on the tag. VIX re-accelerating = fuel remains. VIX curling down from its peak = the fuel is gone. <em>Never fade a pit while VIX is still rising.</em></hub-t><hub-t class="l-es">Lo lejos que cayó no dice nada: solo importa la saturación, y la saturación se lee en lo que hace el VIX en el toque. VIX reacelerando = queda combustible. VIX girando a la baja desde su pico = el combustible se ha acabado. <em>Nunca fadees un pozo mientras el VIX siga subiendo.</em></hub-t><hub-t class="l-de">Wie tief es gefallen ist, sagt nichts: Nur die Sättigung zählt, und die Sättigung liest du daran, was der VIX beim Kontakt macht. VIX beschleunigt erneut = es ist noch Treibstoff da. VIX dreht von seinem Hoch nach unten = der Treibstoff ist weg. <em>Fade eine Grube nie, solange der VIX noch steigt.</em></hub-t></p></li>
+<li><h4><hub-t class="l-fr">Identifie la phase avant d'identifier le setup</hub-t><hub-t class="l-en">Identify the phase before you identify the setup</hub-t><hub-t class="l-es">Identifica la fase antes de identificar el setup</hub-t><hub-t class="l-de">Erkenne die Phase, bevor du das Setup erkennst</hub-t></h4><p><hub-t class="l-fr">La même configuration de prix se trade dans deux sens opposés selon que le dealer est gamma long (phases 1 et 5 : fader les extrêmes) ou gamma short (phases 2 et 3 : suivre, jamais contrer). <strong>La phase n'est pas un détail de contexte : c'est ce qui détermine si ton setup est valide ou inversé.</strong></hub-t><hub-t class="l-en">The same price configuration trades in opposite directions depending on whether the dealer is long gamma (phases 1 and 5: fade the extremes) or short gamma (phases 2 and 3: follow, never fight). <strong>The phase isn't background context: it decides whether your setup is valid or inverted.</strong></hub-t><hub-t class="l-es">La misma configuración de precio se opera en sentidos opuestos según el dealer esté gamma long (fases 1 y 5: fadear los extremos) o gamma short (fases 2 y 3: seguir, nunca oponerse). <strong>La fase no es un detalle de contexto: decide si tu setup es válido o está invertido.</strong></hub-t><hub-t class="l-de">Dieselbe Preiskonstellation wird in entgegengesetzte Richtungen getradet, je nachdem, ob der Dealer Gamma long (Phasen 1 und 5: Extreme faden) oder Gamma short ist (Phasen 2 und 3: folgen, nie kontern). <strong>Die Phase ist kein Kontextdetail: Sie entscheidet, ob dein Setup gültig oder invertiert ist.</strong></hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Tout ce qui précède décrit des <strong>mécaniques structurelles, pas des résultats garantis</strong>. Un cluster d'exposition peut rester non testé pendant des semaines, et un catalyseur macro peut écraser complètement les flux de couverture. Ces outils servent à comprendre <em>l'équilibre des forces</em> et à savoir de quel côté du dealer tu te places, jamais à prédire un niveau ou un horaire précis.</p>
+      <p class="l-en">Everything above describes <strong>structural mechanics, not guaranteed outcomes</strong>. An exposure cluster can sit untested for weeks, and a macro catalyst can completely override hedging flows. These tools exist to understand <em>the balance of forces</em> and to know which side of the dealer you are standing on, never to predict an exact level or an exact time.</p>
+      <p class="l-es">Todo lo anterior describe <strong>mecánicas estructurales, no resultados garantizados</strong>. Un clúster de exposición puede quedar sin testear durante semanas, y un catalizador macro puede anular por completo los flujos de cobertura. Estas herramientas sirven para entender <em>el equilibrio de fuerzas</em> y saber en qué lado del dealer te colocas, nunca para predecir un nivel o una hora exactos.</p>
+      <p class="l-de">Alles Obige beschreibt <strong>strukturelle Mechaniken, keine garantierten Ergebnisse</strong>. Ein Exposure-Cluster kann wochenlang ungetestet bleiben, und ein Makro-Katalysator kann Hedging-Flows vollständig überlagern. Diese Werkzeuge dienen dazu, <em>das Kräftegleichgewicht</em> zu verstehen und zu wissen, auf welcher Seite des Dealers du stehst – nie dazu, ein exaktes Level oder einen exakten Zeitpunkt vorherzusagen.</p>
+    </div>
+  </div>
+</section>
+</body></html>
