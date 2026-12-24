@@ -8,7 +8,8 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ["cheerio", "postcss"],
     // Lus sur le disque par lib/og.js : à emporter dans la fonction, Vercel ne le devine pas.
-    outputFileTracingIncludes: { "/og/**": ["./app/fonts/*.woff", "./public/gd-mark.png"] },
+    // Les leçons du dépôt (lib/content.js) servent à toutes les pages : l'accueil en compte les minutes.
+    outputFileTracingIncludes: { "/**": ["./content/modules/*.html"], "/og/**": ["./app/fonts/*.woff", "./public/gd-mark.png", "./public/films/*-og.jpg"] },
   },
   async headers() {
     return [
@@ -21,6 +22,8 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      // Un film refait garde son nom : un jour de cache, puis on revérifie.
+      { source: "/films/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       // Ailleurs que sur le vrai domaine (aperçus Vercel, poste local) : jamais indexé.
       { source: "/:path*", missing: [{ type: "host", value: HOST }], headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Le module brut est la même leçon, sans adresse par langue : une seule doit sortir.

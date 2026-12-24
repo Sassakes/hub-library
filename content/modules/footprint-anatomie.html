@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Lire un footprint : anatomie" data-title-en="Reading a footprint: anatomy" data-title-es="Leer un footprint: anatomía" data-title-de="Einen Footprint lesen: Anatomie"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lire un footprint : anatomie</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}h1 .r{color:var(--red)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.gold{border-color:rgba(240,185,11,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.gold h5{color:var(--gold)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.gold li::before{background:var(--gold)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--txt-2);vertical-align:top}
+td:first-child{color:var(--txt);font-weight:500}
+tr:hover td{background:var(--bg-2)}
+.tscroll{overflow-x:auto}
+.tscroll table{min-width:640px}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.glhint{font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;margin:22px 0 0;max-width:none}
+.glhint u{text-decoration:none;border-bottom:1px dotted rgba(240,185,11,.85);color:var(--txt-2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">Foot Print · Lecture fondamentale · tous instruments</span><span class="l-en">Foot Print · Foundational reading · all instruments</span><span class="l-es">Foot Print · Lectura fundamental · todos los instrumentos</span><span class="l-de">Foot Print · Grundlagen des Lesens · alle Instrumente</span></div>
+    <h1 class="l-fr">Un footprint n'est pas <span class="r">un graphique</span>.<br>C'est <span class="t">un alphabet</span>.</h1>
+    <h1 class="l-en">A footprint isn't <span class="r">a chart</span>.<br>It's <span class="t">an alphabet</span>.</h1>
+    <h1 class="l-es">Un footprint no es <span class="r">un gráfico</span>.<br>Es <span class="t">un alfabeto</span>.</h1>
+    <h1 class="l-de">Ein Footprint ist kein <span class="r">Chart</span>.<br>Er ist <span class="t">ein Alphabet</span>.</h1>
+    <p class="lead l-fr">Ce module ne trade rien. Il t'apprend à lire une cellule, une imbalance, un delta et une forme de bougie : les briques que <em>Breakout Mastery</em> assemble en thèse de cassure, et que <em>Footprint Execution ICT</em> assemble en validation de zone. Sans cet alphabet, ces deux cours te demandent de reconnaître des mots que tu n'as jamais appris à épeler. Avec lui, ils deviennent évidents.</p>
+    <p class="lead l-en">This module trades nothing. It teaches you to read a cell, an imbalance, a delta, and a candle shape: the bricks that <em>Breakout Mastery</em> assembles into a breakout thesis, and that <em>Footprint Execution ICT</em> assembles into zone validation. Without this alphabet, both those courses ask you to recognise words you were never taught to spell. With it, they become obvious.</p>
+    <p class="lead l-es">Este módulo no opera nada. Te enseña a leer una celda, un imbalance, un delta y la forma de una vela: los ladrillos que <em>Breakout Mastery</em> ensambla en una tesis de ruptura, y que <em>Footprint Execution ICT</em> ensambla en la validación de una zona. Sin este alfabeto, esos dos cursos te piden reconocer palabras que nunca aprendiste a deletrear. Con él, se vuelven evidentes.</p>
+    <p class="lead l-de">Dieses Modul handelt nichts. Es bringt dir bei, eine Zelle, ein Imbalance, ein Delta und eine Kerzenform zu lesen – die Bausteine, die <em>Breakout Mastery</em> zu einer Bruch-These und <em>Footprint Execution ICT</em> zur Validierung einer Zone zusammensetzt. Ohne dieses Alphabet verlangen dir beide Kurse ab, Wörter zu erkennen, die du nie buchstabieren gelernt hast. Mit ihm werden sie offensichtlich.</p>
+    <div class="hero-tags">
+      <span class="tag">BID × ASK</span>
+      <span class="tag">IMBALANCE</span>
+      <span class="tag">DELTA &amp; CVD</span>
+      <span class="tag">P / b / D</span>
+      <span class="tag">ABSORPTION</span>
+      <span class="tag">EXHAUSTION</span>
+    </div>
+      <p class="glhint l-fr">Les sigles en <u>pointillé doré</u> livrent leur définition au survol, ou au tap sur mobile.</p>
+      <p class="glhint l-en">Acronyms with a <u>dotted gold underline</u> reveal their meaning on hover, or tap on mobile.</p>
+      <p class="glhint l-es">Las siglas con <u>subrayado punteado dorado</u> muestran su definición al pasar el cursor, o al tocar en el móvil.</p>
+      <p class="glhint l-de">Kürzel mit <u>goldener Punktlinie</u> zeigen ihre Definition beim Darüberfahren – oder per Tipp auf dem Handy.</p>
+  </div>
+</header>
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Pourquoi ouvrir la bougie</span><span class="l-en">Why open the candle</span><span class="l-es">Por qué abrir la vela</span><span class="l-de">Warum die Kerze öffnen</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Un chandelier OHLC te donne quatre nombres. Un footprint t'en donne des centaines, parce que la question qu'il répond n'est pas « où est allé le prix », mais « qui l'a fait bouger ».</p>
+      <p class="ch-sub l-en">An OHLC candle gives you four numbers. A footprint gives you hundreds, because the question it answers isn't "where did price go", it's "who made it move".</p>
+      <p class="ch-sub l-es">Una vela OHLC te da cuatro números. Un footprint te da cientos, porque la pregunta que responde no es «adónde fue el precio», sino «quién lo movió».</p>
+      <p class="ch-sub l-de">Eine OHLC-Kerze liefert dir vier Zahlen. Ein Footprint liefert dir Hunderte – denn die Frage, die er beantwortet, lautet nicht „wohin ist der Preis gelaufen“, sondern „wer hat ihn bewegt“.</p>
+    </div>
+    <div>
+      <p class="l-fr">Deux bougies peuvent avoir exactement le même open, high, low et close, et raconter deux histoires opposées. L'une est portée par une agression acheteuse qui grossit à chaque niveau : un vrai déplacement. L'autre est portée par des stops déclenchés en cascade pendant qu'un vendeur institutionnel absorbe tout ce qui se présente : un piège. En OHLC, elles sont identiques. <strong>Le footprint est la seule vue qui les distingue</strong>, parce qu'il montre le volume exécuté à chaque prix, séparé entre acheteurs agressifs et vendeurs agressifs.</p>
+      <p class="l-en">Two candles can carry the exact same open, high, low and close, and tell two opposite stories. One is carried by buying aggression that grows at every level: a real move. The other is carried by stops firing in a cascade while an institutional seller absorbs everything offered: a trap. In OHLC, they're identical. <strong>The footprint is the only view that tells them apart</strong>, because it shows the volume executed at every price, split between aggressive buyers and aggressive sellers.</p>
+      <p class="l-es">Dos velas pueden tener exactamente el mismo open, high, low y close, y contar dos historias opuestas. Una la impulsa una agresión compradora que crece en cada nivel: un movimiento real. La otra la impulsan stops activados en cascada mientras un vendedor institucional absorbe todo lo que se ofrece: una trampa. En OHLC son idénticas. <strong>El footprint es la única vista que las distingue</strong>, porque muestra el volumen ejecutado en cada precio, separado entre compradores agresivos y vendedores agresivos.</p>
+      <p class="l-de">Zwei Kerzen können exakt dasselbe Open, High, Low und Close haben und zwei gegensätzliche Geschichten erzählen. Die eine wird von einer kaufenden Aggression getragen, die auf jedem Level wächst – eine echte Bewegung. Die andere wird von kaskadenartig ausgelösten Stops getragen, während ein institutioneller Verkäufer alles absorbiert, was angeboten wird – eine Falle. In OHLC sind sie identisch. <strong>Der Footprint ist die einzige Ansicht, die sie unterscheidet</strong>, weil er das ausgeführte Volumen auf jedem Preis zeigt, getrennt nach aggressiven Käufern und aggressiven Verkäufern.</p>
+      <p class="l-fr">C'est un changement d'échelle, pas un indicateur de plus. Le chandelier résume une bougie en quatre points ; le footprint la déroule en dizaines de lignes, une par niveau de prix touché. La contrepartie de cette richesse : ça ne se lit pas d'un coup d'œil. Ce module construit la lecture pièce par pièce, dans l'ordre où elle doit se faire : la cellule, puis l'imbalance, puis le delta, puis la forme, puis le vocabulaire qui les combine.</p>
+      <p class="l-en">It's a change of scale, not one more indicator. The candlestick summarises a bar into four points; the footprint unrolls it into dozens of lines, one per price level touched. The trade-off for that richness: it doesn't read at a glance. This module builds the reading piece by piece, in the order it has to happen: the cell, then the imbalance, then the delta, then the shape, then the vocabulary that combines them.</p>
+      <p class="l-es">Es un cambio de escala, no un indicador más. La vela japonesa resume una barra en cuatro puntos; el footprint la despliega en decenas de líneas, una por nivel de precio tocado. La contrapartida de tanta riqueza: no se lee de un vistazo. Este módulo construye la lectura pieza a pieza, en el orden en que debe hacerse: la celda, luego el imbalance, luego el delta, luego la forma, luego el vocabulario que los combina.</p>
+      <p class="l-de">Das ist ein Wechsel der Größenordnung, kein weiterer Indikator. Die Candlestick-Kerze fasst eine Bar in vier Punkten zusammen; der Footprint rollt sie in Dutzende Zeilen auf, eine pro berührtem Preislevel. Der Preis für diesen Reichtum: Er lässt sich nicht auf einen Blick lesen. Dieses Modul baut das Lesen Stück für Stück auf, in der Reihenfolge, in der es ablaufen muss – die Zelle, dann das Imbalance, dann das Delta, dann die Form, dann das Vokabular, das sie kombiniert.</p>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Ce que ce module n'est pas</span><span class="l-en">What this module is not</span><span class="l-es">Lo que este módulo no es</span><span class="l-de">Was dieses Modul nicht ist</span></span>
+      <p class="l-fr">Il ne te dit pas quand entrer. <em>Breakout Mastery</em> applique ce vocabulaire à la validation d'une cassure ; <em>Footprint Execution ICT</em> l'applique à la validation d'une zone. Ici, tu apprends seulement à lire, pour arriver aux deux autres cours en sachant déjà de quoi ils parlent.</p>
+      <p class="l-en">It doesn't tell you when to enter. <em>Breakout Mastery</em> applies this vocabulary to validating a break; <em>Footprint Execution ICT</em> applies it to validating a zone. Here, you only learn to read, so you arrive at both other courses already knowing what they're talking about.</p>
+      <p class="l-es">No te dice cuándo entrar. <em>Breakout Mastery</em> aplica este vocabulario a la validación de una ruptura; <em>Footprint Execution ICT</em> lo aplica a la validación de una zona. Aquí solo aprendes a leer, para llegar a los otros dos cursos sabiendo ya de qué hablan.</p>
+      <p class="l-de">Es sagt dir nicht, wann du einsteigen sollst. <em>Breakout Mastery</em> wendet dieses Vokabular auf die Validierung eines Bruchs an; <em>Footprint Execution ICT</em> wendet es auf die Validierung einer Zone an. Hier lernst du nur das Lesen – damit du die beiden anderen Kurse schon mit dem Wissen beginnst, wovon sie sprechen.</p>
+    </div>
+  </div>
+</section>
+<section id="cellule">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">La cellule bid × ask</span><span class="l-en">The bid × ask cell</span><span class="l-es">La celda bid × ask</span><span class="l-de">Die Bid × Ask-Zelle</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Chaque niveau de prix touché par une bougie porte deux nombres : le volume vendu au bid, le volume acheté à l'ask. C'est la seule brique du footprint. Tout le reste n'est qu'une façon de comparer des cellules entre elles.</p>
+      <p class="ch-sub l-en">Every price level a candle touches carries two numbers: volume sold at the bid, volume bought at the ask. That's the footprint's only brick. Everything else is just a way of comparing cells to each other.</p>
+      <p class="ch-sub l-es">Cada nivel de precio tocado por una vela lleva dos números: el volumen vendido al bid y el volumen comprado al ask. Es el único ladrillo del footprint. Todo lo demás es solo una forma de comparar celdas entre sí.</p>
+      <p class="ch-sub l-de">Jedes Preislevel, das eine Kerze berührt, trägt zwei Zahlen: das am Bid verkaufte Volumen und das am Ask gekaufte Volumen. Das ist der einzige Baustein des Footprints. Alles andere ist nur eine Art, Zellen miteinander zu vergleichen.</p>
+    </div>
+    <div>
+      <p class="l-fr">Sur chaque niveau, le graphique empile deux colonnes : à gauche le volume exécuté au <strong>bid</strong> (des vendeurs qui ont accepté le prix acheteur, donc de la vente agressive) et à droite le volume exécuté à l'<strong>ask</strong>, des acheteurs qui ont accepté le prix vendeur, donc de l'achat agressif. Une cellule où l'ask domine largement le bid dit : à ce prix précis, l'initiative était acheteuse. L'inverse dit l'inverse. Une cellule où les deux colonnes sont proches dit : personne ne contrôlait, l'enchère était équilibrée à ce niveau.</p>
+      <p class="l-en">At every level, the chart stacks two columns: on the left the volume executed at the <strong>bid</strong> (sellers who accepted the buyer's price, so aggressive selling) and on the right the volume executed at the <strong>ask</strong>, buyers who accepted the seller's price, so aggressive buying. A cell where the ask heavily outweighs the bid says: at this exact price, initiative was on the buy side. The reverse says the reverse. A cell where both columns are close says: nobody was in control, the auction was balanced at that level.</p>
+      <p class="l-es">En cada nivel, el gráfico apila dos columnas: a la izquierda el volumen ejecutado al <strong>bid</strong> (vendedores que aceptaron el precio del comprador, es decir, venta agresiva) y a la derecha el volumen ejecutado al <strong>ask</strong>, compradores que aceptaron el precio del vendedor, es decir, compra agresiva. Una celda donde el ask supera con mucho al bid dice: en este precio exacto, la iniciativa era compradora. Lo contrario dice lo contrario. Una celda donde ambas columnas se parecen dice: nadie controlaba, la subasta estaba equilibrada en ese nivel.</p>
+      <p class="l-de">Auf jedem Level stapelt der Chart zwei Spalten: links das am <strong>Bid</strong> ausgeführte Volumen – Verkäufer, die den Preis des Käufers akzeptiert haben, also aggressives Verkaufen – und rechts das am <strong>Ask</strong> ausgeführte Volumen – Käufer, die den Preis des Verkäufers akzeptiert haben, also aggressives Kaufen. Eine Zelle, in der der Ask den Bid deutlich übertrifft, sagt: Auf genau diesem Preis lag die Initiative bei den Käufern. Das Gegenteil sagt das Gegenteil. Eine Zelle, in der beide Spalten nahe beieinander liegen, sagt: Niemand hatte die Kontrolle, die Auktion war auf diesem Level ausgeglichen.</p>
+      <p class="l-fr">Empile ces cellules du bas vers le haut sur toute la fourchette de la bougie et tu obtiens le footprint complet : une carte niveau par niveau de qui a gagné l'enchère, et par combien. Le <strong>POC de bougie</strong> (point of control) est simplement le niveau où le volume total (bid plus ask) est le plus élevé : là où la bougie a le plus « vécu ».</p>
+      <p class="l-en">Stack these cells from bottom to top across the candle's full range and you get the complete footprint: a level-by-level map of who won the auction, and by how much. The <strong>candle POC</strong> (point of control) is simply the level where total volume (bid plus ask) is highest: where the candle "lived" the most.</p>
+      <p class="l-es">Apila estas celdas de abajo hacia arriba sobre todo el rango de la vela y obtienes el footprint completo: un mapa nivel por nivel de quién ganó la subasta, y por cuánto. El <strong>POC de vela</strong> (point of control) es simplemente el nivel donde el volumen total (bid más ask) es mayor: donde la vela más «vivió».</p>
+      <p class="l-de">Stapele diese Zellen von unten nach oben über die gesamte Spanne der Kerze, und du erhältst den kompletten Footprint: eine Karte Level für Level, wer die Auktion gewonnen hat und mit welchem Abstand. Der <strong>Kerzen-POC</strong> (Point of Control) ist schlicht das Level, auf dem das Gesamtvolumen – Bid plus Ask – am höchsten ist: dort, wo die Kerze am meisten „gelebt“ hat.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="fp-anatomy"></div>
+      <figcaption>
+        <span class="l-fr">Six niveaux, six cellules bid×ask. Lis chaque cellule isolément d'abord : quel côté domine, de combien. <b>Le POC (la case encadrée) marque où la bougie a concentré le plus de désaccord</b> : c'est le niveau que le marché a jugé le plus digne de discussion, et souvent celui que le prix reviendra retester.</span>
+        <span class="l-en">Six levels, six bid×ask cells. Read each cell in isolation first: which side dominates, by how much. <b>The POC (gold outline) marks where the candle concentrated the most disagreement</b>: the level the market judged most worth arguing over, and often the one price will come back to retest.</span>
+        <span class="l-es">Seis niveles, seis celdas bid×ask. Lee primero cada celda por separado: qué lado domina y por cuánto. <b>El POC (la celda enmarcada) marca dónde la vela concentró más desacuerdo</b>: el nivel que el mercado consideró más digno de discusión, y a menudo el que el precio volverá a retestear.</span>
+        <span class="l-de">Sechs Level, sechs Bid×Ask-Zellen. Lies zuerst jede Zelle einzeln: Welche Seite dominiert, und mit welchem Abstand. <b>Der POC (die gerahmte Zelle) markiert, wo die Kerze am meisten Uneinigkeit konzentriert hat</b> – das Level, über das der Markt am liebsten gestritten hat und das der Preis oft erneut testen wird.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">ABSPIELEN</span></button>
+    </figure>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Le delta de bougie</span><span class="l-en">The candle delta</span><span class="l-es">El delta de la vela</span><span class="l-de">Das Kerzen-Delta</span></span>
+      <p class="l-fr">Additionne l'ask moins le bid de chaque cellule et tu obtiens le <strong>delta de la bougie</strong> : un seul nombre qui résume qui a gagné, au net, sur toute la fourchette. Delta positif = agression acheteuse nette. Delta négatif = agression vendeuse nette. Retiens juste la définition ici : le chapitre 4 en fait quelque chose.</p>
+      <p class="l-en">Add up ask minus bid for every cell and you get the <strong>candle delta</strong>: one number that summarises who won, net, across the whole range. Positive delta = net buying aggression. Negative delta = net selling aggression. Just hold onto the definition here: chapter 4 puts it to work.</p>
+      <p class="l-es">Suma ask menos bid de cada celda y obtienes el <strong>delta de la vela</strong>: un único número que resume quién ganó, en neto, sobre todo el rango. Delta positivo = agresión compradora neta. Delta negativo = agresión vendedora neta. Quédate solo con la definición aquí: el capítulo 4 la pone a trabajar.</p>
+      <p class="l-de">Addiere Ask minus Bid jeder Zelle, und du erhältst das <strong>Kerzen-Delta</strong>: eine einzige Zahl, die zusammenfasst, wer über die gesamte Spanne netto gewonnen hat. Positives Delta = netto kaufende Aggression. Negatives Delta = netto verkaufende Aggression. Merk dir hier nur die Definition – Kapitel 4 setzt sie ein.</p>
+    </div>
+  </div>
+</section>
+<section id="imbalance">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">L'imbalance et le stacking</span><span class="l-en">The imbalance and the stack</span><span class="l-es">El imbalance y el stacking</span><span class="l-de">Das Imbalance und das Stacking</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Comparer une cellule à elle-même ne dit pas grand-chose. Comparer une cellule à sa voisine diagonale : c'est là que l'imbalance apparaît, et c'est la comparaison la plus lue de tout le footprint.</p>
+      <p class="ch-sub l-en">Comparing a cell to itself doesn't say much. Comparing a cell to its diagonal neighbour: that's where the imbalance appears, and it's the single most-read comparison on the whole footprint.</p>
+      <p class="ch-sub l-es">Comparar una celda consigo misma no dice mucho. Compararla con su vecina en diagonal: ahí aparece el imbalance, y es la comparación más leída de todo el footprint.</p>
+      <p class="ch-sub l-de">Eine Zelle mit sich selbst zu vergleichen, sagt nicht viel. Sie mit ihrer diagonalen Nachbarin zu vergleichen – dort entsteht das Imbalance, und es ist der am häufigsten gelesene Vergleich im gesamten Footprint.</p>
+    </div>
+    <div>
+      <p class="l-fr">La comparaison ne se fait pas à l'horizontale (bid contre ask du <em>même</em> niveau) mais en <strong>diagonale</strong> : l'ask d'un niveau contre le bid du niveau juste en dessous. La raison est mécanique. Quand un acheteur lève l'offre au prix N, le vendeur qui lui fait face au même instant n'est pas celui qui frappe le bid à N : c'est celui qui frappe le bid à N−1, l'autre extrémité du spread. Comparer deux cellules côte à côte, c'est opposer deux enchères qui n'ont jamais été en concurrence. Côté vendeur, la lecture s'inverse : le bid d'un niveau contre l'ask du niveau juste au-dessus.</p>
+      <p class="l-en">The comparison isn't horizontal (bid vs ask at the <em>same</em> level). It's <strong>diagonal</strong>: one level's ask against the bid of the level just below it. The reason is mechanical. When a buyer lifts the offer at price N, the seller facing them at that same instant isn't the one hitting the bid at N: it's the one hitting the bid at N−1, the other end of the spread. Comparing two cells side by side sets two auctions against each other that were never competing. On the selling side the reading flips: one level's bid against the ask of the level just above.</p>
+      <p class="l-es">La comparación no es horizontal (bid contra ask del <em>mismo</em> nivel) sino en <strong>diagonal</strong>: el ask de un nivel contra el bid del nivel inmediatamente inferior. La razón es mecánica. Cuando un comprador levanta la oferta al precio N, el vendedor que tiene enfrente en ese mismo instante no es el que golpea el bid en N: es el que golpea el bid en N−1, el otro extremo del spread. Comparar dos celdas una al lado de la otra es enfrentar dos subastas que nunca compitieron. Del lado vendedor la lectura se invierte: el bid de un nivel contra el ask del nivel inmediatamente superior.</p>
+      <p class="l-de">Der Vergleich ist nicht horizontal (Bid gegen Ask auf <em>demselben</em> Level), sondern <strong>diagonal</strong>: der Ask eines Levels gegen den Bid des Levels direkt darunter. Der Grund ist mechanisch. Wenn ein Käufer das Angebot beim Preis N hebt, ist der Verkäufer, der ihm im selben Moment gegenübersteht, nicht derjenige, der den Bid bei N trifft – sondern derjenige, der den Bid bei N−1 trifft, am anderen Ende des Spreads. Zwei Zellen nebeneinander zu vergleichen heißt, zwei Auktionen gegenüberzustellen, die nie gegeneinander angetreten sind. Auf der Verkäuferseite dreht sich die Lesart um: der Bid eines Levels gegen den Ask des Levels direkt darüber.</p>
+      <p class="l-fr">Le seuil usuel est un ratio <strong>≥ 3:1</strong> : l'un des deux camps de la diagonale pèse au moins trois fois plus lourd que l'autre. Une seule imbalance est une observation locale. <strong>Trois imbalances consécutives ou plus du même côté forment un stacking</strong> : le même camp gagne, niveau après niveau, sur toute une zone, pas un accident isolé, un contrôle prolongé de l'enchère.</p>
+      <p class="l-en">The usual threshold is a <strong>≥3:1</strong> ratio: one side of the diagonal wins by at least three times the other. A single imbalance is a local observation. <strong>Three or more consecutive imbalances on the same side form a stack</strong>: the same side keeps winning, level after level, across a whole zone, not an isolated accident, a sustained grip on the auction.</p>
+      <p class="l-es">El umbral habitual es una proporción <strong>≥ 3:1</strong>: uno de los dos lados de la diagonal pesa al menos tres veces más que el otro. Un solo imbalance es una observación local. <strong>Tres o más imbalances consecutivos del mismo lado forman un stacking</strong>: el mismo bando gana, nivel tras nivel, a lo largo de toda una zona, no un accidente aislado, sino un control sostenido de la subasta.</p>
+      <p class="l-de">Die übliche Schwelle ist ein Verhältnis von <strong>≥ 3:1</strong> – eine der beiden Seiten der Diagonale wiegt mindestens dreimal so schwer wie die andere. Ein einzelnes Imbalance ist eine lokale Beobachtung. <strong>Drei oder mehr aufeinanderfolgende Imbalances auf derselben Seite bilden ein Stacking</strong>: Dieselbe Seite gewinnt Level um Level über eine ganze Zone – kein isolierter Zufall, sondern eine anhaltende Kontrolle der Auktion.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="fp-diagonal"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, une diagonale simple sous le seuil : pas d'imbalance, juste du bruit. À droite, trois imbalances d'affilée du même côté : un stacking. <b>C'est le stacking, pas l'imbalance isolée, qui mérite ton attention</b> : une seule cellule extrême peut être un accident d'exécution ; trois d'affilée ne le sont presque jamais.</span>
+        <span class="l-en">On the left, a simple diagonal below threshold: no imbalance, just noise. On the right, three imbalances running on the same side: a stack. <b>It's the stack, not the isolated imbalance, that deserves your attention</b>: one extreme cell can be an execution accident; three in a row almost never are.</span>
+        <span class="l-es">A la izquierda, una diagonal simple bajo el umbral: sin imbalance, solo ruido. A la derecha, tres imbalances seguidos del mismo lado: un stacking. <b>Es el stacking, no el imbalance aislado, lo que merece tu atención</b>: una sola celda extrema puede ser un accidente de ejecución; tres seguidas casi nunca lo son.</span>
+        <span class="l-de">Links eine einfache Diagonale unter der Schwelle: kein Imbalance, nur Rauschen. Rechts drei Imbalances in Folge auf derselben Seite: ein Stacking. <b>Das Stacking verdient deine Aufmerksamkeit, nicht das isolierte Imbalance</b> – eine einzelne extreme Zelle kann ein Ausführungszufall sein; drei hintereinander sind es fast nie.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">ABSPIELEN</span></button>
+    </figure>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Le seuil n'est pas une constante</span><span class="l-en">The threshold isn't a constant</span><span class="l-es">El umbral no es una constante</span><span class="l-de">Die Schwelle ist keine Konstante</span></span>
+      <p class="l-fr">3:1 est un point de départ, pas une loi. Un instrument fin comme NQ disperse son volume sur beaucoup de prix : regroupe plusieurs ticks par rangée (quatre, soit un point, est un bon départ) et exige un volume minimum par cellule, sinon un simple 6 contre 1 passe pour une imbalance. Un instrument épais comme ES se lit tick par tick. Le principe de la diagonale, lui, ne change pas.</p>
+      <p class="l-en">3:1 is a starting point, not a law. A thin instrument like NQ scatters its volume over many prices: group several ticks per row (four, or one point, is a good start) and require a minimum volume per cell, otherwise a mere 6 against 1 passes for an imbalance. A thick instrument like ES can be read tick by tick. The diagonal principle itself does not change.</p>
+      <p class="l-es">3:1 es un punto de partida, no una ley. Un instrumento fino como NQ reparte su volumen entre muchos precios: agrupa varios ticks por fila (cuatro, es decir un punto, es un buen comienzo) y exige un volumen mínimo por celda; si no, un simple 6 contra 1 pasa por imbalance. Un instrumento grueso como ES se lee tick a tick. El principio de la diagonal, en cambio, no cambia.</p>
+      <p class="l-de">3:1 ist ein Ausgangspunkt, kein Gesetz. Ein dünnes Instrument wie NQ verteilt sein Volumen auf viele Preise: Fasse mehrere Ticks pro Zeile zusammen (vier, also ein Punkt, sind ein guter Anfang) und verlange ein Mindestvolumen pro Zelle, sonst geht schon ein 6 zu 1 als Imbalance durch. Ein dickes Instrument wie ES liest du Tick für Tick. Das Diagonalprinzip selbst ändert sich nicht.</p>
+    </div>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Le Footprint s'ouvre avec quatre ticks par rangée, un point sur NQ, et ce réglage se change. Une demi-case encadrée signale une imbalance (3 contre 1, en diagonale). Trois de suite deviennent une zone « IMB », tracée jusqu'à ce que le prix revienne la combler. En orange, le POC de chaque barre.</hub-t><hub-t class="l-en">The Footprint opens with four ticks per row, one point on NQ, and that setting can be changed. A framed half cell signals an imbalance (3 to 1, on the diagonal). Three in a row become an “IMB” zone, drawn until price comes back to fill it. In orange, the POC of each bar.</hub-t><hub-t class="l-es">El Footprint se abre con cuatro ticks por fila, un punto en NQ, y ese ajuste se puede cambiar. Una media celda enmarcada señala un imbalance (3 contra 1, en diagonal). Tres seguidas forman una zona «IMB», dibujada hasta que el precio vuelve a llenarla. En naranja, el POC de cada barra.</hub-t><hub-t class="l-de">Der Footprint öffnet mit vier Ticks pro Zeile, beim NQ ein Punkt, und das lässt sich ändern. Eine umrahmte halbe Zelle zeigt eine Imbalance (3 zu 1, diagonal). Drei in Folge werden zur Zone „IMB“, die stehen bleibt, bis der Preis sie wieder füllt. In Orange der POC jeder Kerze.</hub-t></p></aside></div>
+</section>
+<section id="delta">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Delta &amp; CVD, la version courte</span><span class="l-en">Delta &amp; CVD, the short version</span><span class="l-es">Delta &amp; CVD, la versión corta</span><span class="l-de">Delta &amp; CVD, die Kurzfassung</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Une seule idée à retenir ici : le delta se cumule, et sa courbe raconte une histoire que le prix seul ne raconte pas. Le détail (divergences, pièges, reset) appartient à un module dédié.</p>
+      <p class="ch-sub l-en">One idea to take from this: delta accumulates, and its curve tells a story price alone doesn't. The detail (divergences, traps, resets) belongs to a dedicated module.</p>
+      <p class="ch-sub l-es">Una sola idea que llevarte de aquí: el delta se acumula, y su curva cuenta una historia que el precio solo no cuenta. El detalle (divergencias, trampas, reinicios) pertenece a un módulo dedicado.</p>
+      <p class="ch-sub l-de">Nur eine Idee zum Mitnehmen: Das Delta akkumuliert sich, und seine Kurve erzählt eine Geschichte, die der Preis allein nicht erzählt. Die Details – Divergenzen, Fallen, Resets – gehören in ein eigenes Modul.</p>
+    </div>
+    <div>
+      <p class="l-fr">Additionne le delta de chaque bougie, du début de la session à maintenant, et tu obtiens le <strong>CVD</strong> : le delta cumulé. Sa forme, pas sa valeur absolue, est ce qui compte : une courbe qui monte régulièrement décrit une session où l'agression acheteuse domine ; une courbe qui descend décrit l'inverse ; une courbe plate décrit une session équilibrée, quel que soit ce que fait le prix pendant ce temps.</p>
+      <p class="l-en">Add up the delta of every candle, from the start of the session to now, and you get the <strong>CVD</strong>: cumulative delta. Its shape, not its absolute value, is what matters: a curve climbing steadily describes a session where buying aggression dominates; a falling curve describes the reverse; a flat curve describes a balanced session, whatever price is doing in the meantime.</p>
+      <p class="l-es">Suma el delta de cada vela, desde el inicio de la sesión hasta ahora, y obtienes el <strong>CVD</strong>: el delta acumulado. Lo que importa es su forma, no su valor absoluto: una curva que sube de forma constante describe una sesión donde domina la agresión compradora; una curva que baja describe lo contrario; una curva plana describe una sesión equilibrada, haga lo que haga el precio mientras tanto.</p>
+      <p class="l-de">Addiere das Delta jeder Kerze vom Start der Session bis jetzt, und du erhältst das <strong>CVD</strong> – das kumulierte Delta. Auf seine Form kommt es an, nicht auf den absoluten Wert: Eine stetig steigende Kurve beschreibt eine Session, in der kaufende Aggression dominiert; eine fallende Kurve das Gegenteil; eine flache Kurve eine ausgeglichene Session – egal, was der Preis in der Zwischenzeit tut.</p>
+      <p class="l-fr">C'est ce dernier point qui rend le CVD utile : il peut <strong>diverger</strong> du prix. Un prix qui fait un nouveau plus haut pendant que le CVD ne suit pas dit que la dernière poussée n'était pas portée par de l'agression réelle. Retiens la mécanique ici ; les formes précises de divergence, leurs pièges, et comment les combiner avec le footprint pour trianguler une entrée sont le sujet du module <em>Delta &amp; CVD</em> dédié.</p>
+      <p class="l-en">That last point is what makes CVD useful: it can <strong>diverge</strong> from price. Price making a new high while CVD fails to follow says the last push wasn't carried by real aggression. Hold onto the mechanics here; the precise divergence shapes, their traps, and how to triangulate an entry by combining CVD with the footprint are the subject of the dedicated <em>Delta &amp; CVD</em> module.</p>
+      <p class="l-es">Es este último punto el que hace útil al CVD: puede <strong>divergir</strong> del precio. Un precio que hace un nuevo máximo mientras el CVD no lo acompaña dice que el último empujón no estuvo respaldado por agresión real. Quédate con la mecánica aquí; las formas precisas de divergencia, sus trampas y cómo combinarlas con el footprint para triangular una entrada son el tema del módulo dedicado <em>Delta &amp; CVD</em>.</p>
+      <p class="l-de">Dieser letzte Punkt macht das CVD nützlich: Es kann vom Preis <strong>divergieren</strong>. Macht der Preis ein neues Hoch, während das CVD nicht mitzieht, heißt das: Der letzte Schub wurde nicht von echter Aggression getragen. Merk dir hier die Mechanik; die genauen Divergenzformen, ihre Fallen und wie du sie mit dem Footprint kombinierst, um einen Einstieg zu triangulieren, sind Thema des eigenen Moduls <em>Delta &amp; CVD</em>.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="fp-cvd"></div>
+      <figcaption>
+        <span class="l-fr">Une session, une courbe. Elle monte, se stabilise, puis redescend : trois régimes d'agression dans la même journée. <b>Le CVD ne prédit rien seul</b> : il confirme ou contredit ce que la structure de prix suggère déjà, exactement comme une cellule confirme ou contredit une thèse de niveau.</span>
+        <span class="l-en">One session, one curve. It climbs, stabilises, then falls: three aggression regimes in the same day. <b>CVD predicts nothing on its own</b>: it confirms or contradicts what price structure already suggests, exactly the way one cell confirms or contradicts a level thesis.</span>
+        <span class="l-es">Una sesión, una curva. Sube, se estabiliza y luego vuelve a bajar: tres regímenes de agresión en el mismo día. <b>El CVD no predice nada por sí solo</b>: confirma o contradice lo que la estructura de precio ya sugiere, exactamente como una celda confirma o contradice una tesis de nivel.</span>
+        <span class="l-de">Eine Session, eine Kurve. Sie steigt, stabilisiert sich und fällt dann wieder: drei Aggressionsregime am selben Tag. <b>Das CVD sagt allein nichts voraus</b> – es bestätigt oder widerlegt, was die Preisstruktur bereits andeutet, genau wie eine Zelle eine Level-These bestätigt oder widerlegt.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">ABSPIELEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="formes">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">Les formes de bougie : P, b, D</span><span class="l-en">Candle shapes: P, b, D</span><span class="l-es">Las formas de vela: P, b, D</span><span class="l-de">Die Kerzenformen: P, b, D</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Empile les cellules d'une bougie et regarde où le volume s'est concentré. La silhouette qui en résulte a un nom, et ce nom dit quelque chose de précis sur ce que le marché vient de faire.</p>
+      <p class="ch-sub l-en">Stack a candle's cells and look at where the volume concentrated. The resulting silhouette has a name, and that name says something specific about what the market just did.</p>
+      <p class="ch-sub l-es">Apila las celdas de una vela y mira dónde se concentró el volumen. La silueta resultante tiene un nombre, y ese nombre dice algo preciso sobre lo que el mercado acaba de hacer.</p>
+      <p class="ch-sub l-de">Stapele die Zellen einer Kerze und schau, wo sich das Volumen konzentriert hat. Die entstehende Silhouette hat einen Namen, und dieser Name sagt etwas Konkretes darüber, was der Markt gerade getan hat.</p>
+    </div>
+    <div>
+      <p><hub-t class="l-fr">Quatre silhouettes reviennent sans arrêt.</hub-t><hub-t class="l-en">Four silhouettes come back constantly.</hub-t><hub-t class="l-es">Cuatro siluetas vuelven constantemente.</hub-t><hub-t class="l-de">Vier Silhouetten kehren ständig wieder.</hub-t></p><ul><li><hub-t class="l-fr">La <strong>D</strong> (distribution) a du volume réparti sur toute la fourchette, épais au milieu, fin aux extrémités, une bougie qui a exploré et laissé le marché trader à peu près partout : une enchère saine et à double sens.</hub-t><hub-t class="l-en"><strong>D</strong> (distribution) has volume spread across the whole range, thick in the middle, thin at both ends, a candle that explored and let the market trade more or less everywhere: a healthy, two-sided auction.</hub-t><hub-t class="l-es">La <strong>D</strong> (distribución) tiene el volumen repartido por todo el rango, grueso en el medio y fino en los extremos, una vela que exploró y dejó que el mercado operara más o menos en todas partes: una subasta sana y de doble sentido.</hub-t><hub-t class="l-de">Das <strong>D</strong> (Distribution) hat das Volumen über die gesamte Spanne verteilt, dick in der Mitte, dünn an den Enden – eine Kerze, die erkundet und den Markt mehr oder weniger überall handeln ließ: eine gesunde, zweiseitige Auktion.</hub-t></li><li><hub-t class="l-fr">La <strong>P</strong> a son volume concentré en haut, avec une longue traîne fine en dessous. Le marché a passé le plus clair de son temps près du sommet avant de clôturer dans cette zone : typique d'une acceptation haussière.</hub-t><hub-t class="l-en"><strong>P</strong> has its volume concentrated at the top, with a long thin tail below. The market spent most of its time near the top before closing there: typical of bullish acceptance.</hub-t><hub-t class="l-es">La <strong>P</strong> tiene el volumen concentrado arriba, con una larga cola fina debajo. El mercado pasó la mayor parte del tiempo cerca del máximo antes de cerrar en esa zona: típico de una aceptación alcista.</hub-t><hub-t class="l-de">Das <strong>P</strong> hat sein Volumen oben konzentriert, mit einem langen dünnen Schwanz darunter – der Markt hat die meiste Zeit nahe dem Hoch verbracht, bevor er dort schloss: typisch für bullische Akzeptanz.</hub-t></li><li><hub-t class="l-fr">La <strong>b</strong> est le miroir : volume concentré en bas, traîne fine au-dessus : acceptation baissière.</hub-t><hub-t class="l-en"><strong>b</strong> is the mirror: volume concentrated at the bottom, thin tail above: bearish acceptance.</hub-t><hub-t class="l-es">La <strong>b</strong> es el espejo: volumen concentrado abajo, cola fina arriba: aceptación bajista.</hub-t><hub-t class="l-de">Das <strong>b</strong> ist das Spiegelbild: Volumen unten konzentriert, dünner Schwanz darüber – bärische Akzeptanz.</hub-t></li><li><hub-t class="l-fr">Une bougie <strong>équilibrée</strong> (balance) a un volume proche à chaque niveau, sans concentration marquée nulle part : personne n'a rien décidé.</hub-t><hub-t class="l-en">A <strong>balanced</strong> candle has similar volume at every level, no marked concentration anywhere: nobody decided anything.</hub-t><hub-t class="l-es">Una vela <strong>equilibrada</strong> (balance) tiene un volumen similar en cada nivel, sin concentración marcada en ningún sitio: nadie decidió nada.</hub-t><hub-t class="l-de">Eine <strong>ausgeglichene</strong> Kerze (Balance) hat auf jedem Level ähnliches Volumen, nirgends eine deutliche Konzentration: Niemand hat etwas entschieden.</hub-t></li></ul>
+      <p class="l-fr">Une P inversée (volume massé au sommet, mais la bougie <em>clôture en dessous</em>, dans le rouge) n'est pas une acceptation haussière. C'est le signe que tout le monde a acheté au plus haut et que le prix n'y est pas resté. Ce cas précis mérite une lecture séparée : c'est un des six comportements du chapitre suivant.</p>
+      <p class="l-en">An inverted P (volume packed at the top, but the candle <em>closes below</em> it, in red) isn't bullish acceptance. It's the sign everyone bought at the high and price didn't stay there. That exact case deserves its own read: it's one of the six behaviours in the next chapter.</p>
+      <p class="l-es">Una P invertida (volumen amontonado arriba, pero la vela <em>cierra por debajo</em>, en rojo) no es una aceptación alcista. Es la señal de que todos compraron en el máximo y el precio no se quedó allí. Este caso concreto merece una lectura aparte: es uno de los seis comportamientos del capítulo siguiente.</p>
+      <p class="l-de">Ein umgekehrtes P – Volumen oben zusammengedrängt, aber die Kerze <em>schließt darunter</em>, im Roten – ist keine bullische Akzeptanz. Es ist das Zeichen, dass alle am Hoch gekauft haben und der Preis dort nicht geblieben ist. Genau dieser Fall verdient eine eigene Lesart: Er ist eines der sechs Verhaltensmuster im nächsten Kapitel.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="fp-shapes"></div>
+      <figcaption>
+        <span class="l-fr">Quatre silhouettes, quatre lectures. <b>La forme se lit d'un coup d'œil, avant même de regarder les nombres</b> : c'est souvent la première chose qu'un lecteur expérimenté remarque en ouvrant une bougie, avant de descendre au niveau de la cellule.</span>
+        <span class="l-en">Four silhouettes, four reads. <b>The shape reads at a glance, before you even look at the numbers</b>: it's often the first thing an experienced reader notices on opening a candle, before dropping down to the cell level.</span>
+        <span class="l-es">Cuatro siluetas, cuatro lecturas. <b>La forma se lee de un vistazo, incluso antes de mirar los números</b>: suele ser lo primero que nota un lector experimentado al abrir una vela, antes de bajar al nivel de la celda.</span>
+        <span class="l-de">Vier Silhouetten, vier Lesarten. <b>Die Form liest man auf einen Blick, noch bevor man die Zahlen ansieht</b> – oft ist es das Erste, was ein erfahrener Leser beim Öffnen einer Kerze bemerkt, bevor er auf die Zellenebene hinabsteigt.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">ABSPIELEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="vocabulaire">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">Le vocabulaire des six comportements</span><span class="l-en">The six-behaviour vocabulary</span><span class="l-es">El vocabulario de los seis comportamientos</span><span class="l-de">Das Vokabular der sechs Verhaltensmuster</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Six mots reviennent dans tous les cours qui utilisent le footprint. Voici leur définition générique, une seule fois : <em>Breakout Mastery</em> et <em>Footprint Execution ICT</em> les appliquent chacun à leur propre contexte, sans les redéfinir.</p>
+      <p class="ch-sub l-en">Six words come back in every course that uses the footprint. Here's their generic definition, once: <em>Breakout Mastery</em> and <em>Footprint Execution ICT</em> each apply them to their own context, without redefining them.</p>
+      <p class="ch-sub l-es">Seis palabras vuelven en todos los cursos que usan el footprint. Aquí está su definición genérica, una sola vez: <em>Breakout Mastery</em> y <em>Footprint Execution ICT</em> las aplican cada uno a su propio contexto, sin redefinirlas.</p>
+      <p class="ch-sub l-de">Sechs Wörter kehren in jedem Kurs wieder, der den Footprint nutzt. Hier steht ihre allgemeine Definition, einmalig – <em>Breakout Mastery</em> und <em>Footprint Execution ICT</em> wenden sie jeweils auf ihren eigenen Kontext an, ohne sie neu zu definieren.</p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Comportement</th><th>Ce que la cellule montre</th><th>Ce que ça signifie</th></tr>
+          <tr class="l-en"><th>Behaviour</th><th>What the cell shows</th><th>What it means</th></tr>
+          <tr class="l-es"><th>Comportamiento</th><th>Lo que muestra la celda</th><th>Lo que significa</th></tr>
+          <tr class="l-de"><th>Verhalten</th><th>Was die Zelle zeigt</th><th>Was es bedeutet</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>Imbalance empilée</td><td>3+ imbalances diagonales consécutives, même côté</td><td>Un camp contrôle l'enchère sur une zone entière, pas un accident isolé.</td></tr>
+          <tr class="l-fr"><td>Absorption</td><td>Volume énorme à un prix, le prix ne progresse pas</td><td>Un ordre passif massif (souvent institutionnel) s'oppose au flux et le contient.</td></tr>
+          <tr class="l-fr"><td>Exhaustion</td><td>Volume minuscule à l'extrême, après des cellules bien plus fournies</td><td>Plus personne ne pousse dans ce sens. Le mouvement meurt de lui-même.</td></tr>
+          <tr class="l-fr"><td>Delta flip</td><td>Le delta de bougie change de signe d'une bougie à la suivante</td><td>Les agresseurs ont changé de camp : le rapport de force vient de basculer.</td></tr>
+          <tr class="l-fr"><td>Unfinished auction</td><td>L'extrême de la bougie porte du volume des deux côtés (pas de zéro)</td><td>L'enchère ne s'est pas terminée à ce prix. Le marché a tendance à y revenir la finir.</td></tr>
+          <tr class="l-fr"><td>POC à l'extrême (P/b inversée)</td><td>Le plus gros volume de la bougie est collé au plus haut ou au plus bas</td><td>Tout le monde a tradé à l'extrême et le prix n'y est pas resté : du volume piégé.</td></tr>
+          <tr class="l-en"><td>Stacked imbalance</td><td>3+ consecutive diagonal imbalances, same side</td><td>One side controls the auction across a whole zone, not an isolated accident.</td></tr>
+          <tr class="l-en"><td>Absorption</td><td>Huge volume at one price, price doesn't progress</td><td>A massive passive order (often institutional) opposes and contains the flow.</td></tr>
+          <tr class="l-en"><td>Exhaustion</td><td>Tiny volume at the extreme, after much larger cells</td><td>Nobody's pushing that way anymore. The move dies of its own accord.</td></tr>
+          <tr class="l-en"><td>Delta flip</td><td>The candle delta changes sign from one candle to the next</td><td>Aggressors switched sides: the balance of power just flipped.</td></tr>
+          <tr class="l-en"><td>Unfinished auction</td><td>The candle's extreme carries volume on both sides (no zero)</td><td>The auction didn't finish at that price. The market tends to return to complete it.</td></tr>
+          <tr class="l-en"><td>POC at the extreme (inverted P/b)</td><td>The candle's biggest volume sits right at the high or the low</td><td>Everyone traded at the extreme and price didn't stay there: trapped volume.</td></tr>
+          <tr class="l-es"><td>Imbalance apilado</td><td>3+ imbalances diagonales consecutivos, del mismo lado</td><td>Un bando controla la subasta en toda una zona, no es un accidente aislado.</td></tr>
+          <tr class="l-es"><td>Absorption</td><td>Volumen enorme en un precio, el precio no avanza</td><td>Una orden pasiva masiva (a menudo institucional) se opone al flujo y lo contiene.</td></tr>
+          <tr class="l-es"><td>Exhaustion</td><td>Volumen minúsculo en el extremo, tras celdas mucho más cargadas</td><td>Ya nadie empuja en ese sentido. El movimiento muere por sí solo.</td></tr>
+          <tr class="l-es"><td>Delta flip</td><td>El delta de la vela cambia de signo de una vela a la siguiente</td><td>Los agresores cambiaron de bando: la correlación de fuerzas acaba de dar la vuelta.</td></tr>
+          <tr class="l-es"><td>Unfinished auction</td><td>El extremo de la vela tiene volumen en ambos lados (sin cero)</td><td>La subasta no terminó en ese precio. El mercado tiende a volver a completarla.</td></tr>
+          <tr class="l-es"><td>POC en el extremo (P/b invertida)</td><td>El mayor volumen de la vela está pegado al máximo o al mínimo</td><td>Todos operaron en el extremo y el precio no se quedó allí: volumen atrapado.</td></tr>
+          <tr class="l-de"><td>Stacked Imbalance</td><td>3+ aufeinanderfolgende diagonale Imbalances, dieselbe Seite</td><td>Eine Seite kontrolliert die Auktion über eine ganze Zone, kein isolierter Zufall.</td></tr>
+          <tr class="l-de"><td>Absorption</td><td>Riesiges Volumen auf einem Preis, der Preis kommt nicht voran</td><td>Eine massive passive Order – oft institutionell – stellt sich dem Flow entgegen und hält ihn auf.</td></tr>
+          <tr class="l-de"><td>Exhaustion</td><td>Winziges Volumen am Extrem, nach deutlich volleren Zellen</td><td>Niemand drückt mehr in diese Richtung. Die Bewegung stirbt von selbst.</td></tr>
+          <tr class="l-de"><td>Delta Flip</td><td>Das Kerzen-Delta wechselt von einer Kerze zur nächsten das Vorzeichen</td><td>Die Aggressoren haben die Seite gewechselt – das Kräfteverhältnis ist gerade gekippt.</td></tr>
+          <tr class="l-de"><td>Unfinished Auction</td><td>Das Extrem der Kerze trägt Volumen auf beiden Seiten (keine Null)</td><td>Die Auktion wurde auf diesem Preis nicht beendet. Der Markt neigt dazu, zurückzukehren, um sie abzuschließen.</td></tr>
+          <tr class="l-de"><td>POC am Extrem (umgekehrtes P/b)</td><td>Das größte Volumen der Kerze sitzt direkt am Hoch oder am Tief</td><td>Alle haben am Extrem gehandelt und der Preis ist dort nicht geblieben: eingesperrtes Volumen.</td></tr>
+        </tbody>
+      </table>
+    </div><div data-film="carnet"></div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Où ce vocabulaire travaille vraiment</span><span class="l-en">Where this vocabulary actually works</span><span class="l-es">Dónde trabaja de verdad este vocabulario</span><span class="l-de">Wo dieses Vokabular wirklich arbeitet</span></span>
+      <p class="l-fr">Ces six mots ne sont pas des signaux en eux-mêmes : ils décrivent des <em>observations</em>. Un signal naît quand l'observation rencontre un contexte : une imbalance empilée <strong>à travers un niveau structurel</strong> valide une cassure (<em>Breakout Mastery</em>). Une absorption <strong>au contact d'une zone ICT</strong> dit que la zone est défendue (<em>Footprint Execution ICT</em>). Le vocabulaire est le même ; ce qui change, c'est où tu regardes.</p>
+      <p class="l-en">These six words aren't signals on their own: they describe <em>observations</em>. A signal is born when the observation meets a context: a stacked imbalance <strong>across a structural level</strong> validates a break (<em>Breakout Mastery</em>). Absorption <strong>on contact with an ICT zone</strong> says the zone is being defended (<em>Footprint Execution ICT</em>). The vocabulary is the same; what changes is where you're looking.</p>
+      <p class="l-es">Estas seis palabras no son señales por sí mismas: describen <em>observaciones</em>. Una señal nace cuando la observación encuentra un contexto: un imbalance apilado <strong>a través de un nivel estructural</strong> valida una ruptura (<em>Breakout Mastery</em>). Una absorption <strong>al contacto con una zona ICT</strong> dice que la zona se está defendiendo (<em>Footprint Execution ICT</em>). El vocabulario es el mismo; lo que cambia es dónde miras.</p>
+      <p class="l-de">Diese sechs Wörter sind für sich genommen keine Signale – sie beschreiben <em>Beobachtungen</em>. Ein Signal entsteht, wenn die Beobachtung auf einen Kontext trifft: Ein Stacked Imbalance <strong>über einem strukturellen Level</strong> validiert einen Bruch (<em>Breakout Mastery</em>). Eine Absorption <strong>beim Kontakt mit einer ICT-Zone</strong> zeigt, dass die Zone verteidigt wird (<em>Footprint Execution ICT</em>). Das Vokabular ist dasselbe; was sich ändert, ist, wohin du schaust.</p>
+    </div>
+  </div>
+</section>
+<section id="lecture">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">La lecture, dans l'ordre</span><span class="l-en">The reading, in order</span><span class="l-es">La lectura, en orden</span><span class="l-de">Das Lesen, der Reihe nach</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Un footprint chargé sans raison de le regarder est du bruit décoratif. La séquence qui le rend utile commence toujours ailleurs.</p>
+      <p class="ch-sub l-en">A footprint opened for no reason is decorative noise. The sequence that makes it useful always starts somewhere else.</p>
+      <p class="ch-sub l-es">Un footprint cargado sin motivo para mirarlo es ruido decorativo. La secuencia que lo vuelve útil siempre empieza en otro lugar.</p>
+      <p class="ch-sub l-de">Ein Footprint, der ohne Grund geöffnet wird, ist dekoratives Rauschen. Die Abfolge, die ihn nützlich macht, beginnt immer woanders.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le footprint ne se consulte jamais en premier. Il répond à une question posée avant lui : un niveau, une zone, une thèse issue du chart. Sans cette question, chaque cellule colorée a l'air significative, et tu finis par lire du hasard comme si c'était un message.</p>
+      <p class="l-en">The footprint is never consulted first. It answers a question asked before it: a level, a zone, a thesis coming from the chart. Without that question, every coloured cell looks meaningful, and you end up reading randomness as if it were a message.</p>
+      <p class="l-es">El footprint nunca se consulta primero. Responde a una pregunta planteada antes: un nivel, una zona, una tesis que viene del gráfico. Sin esa pregunta, cada celda coloreada parece significativa y acabas leyendo el azar como si fuera un mensaje.</p>
+      <p class="l-de">Der Footprint wird nie zuerst befragt. Er beantwortet eine Frage, die vorher gestellt wurde – ein Level, eine Zone, eine These aus dem Chart. Ohne diese Frage wirkt jede farbige Zelle bedeutsam, und du liest am Ende Zufall, als wäre es eine Botschaft.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="fp-steps"></div>
+      <figcaption>
+        <span class="l-fr">Quatre étapes, dans cet ordre. <b>L'étape 1 n'appartient pas à ce module</b> : elle vient de la lecture du chart, du niveau structurel, de la zone ICT. Ce module te donne les étapes 2 et 3 : ouvrir au bon endroit, et savoir ce que tu regardes une fois ouvert.</span>
+        <span class="l-en">Four steps, in this order. <b>Step 1 doesn't belong to this module</b>: it comes from the chart read, the structural level, the ICT zone. This module gives you steps 2 and 3: opening at the right place, and knowing what you're looking at once it's open.</span>
+        <span class="l-es">Cuatro pasos, en este orden. <b>El paso 1 no pertenece a este módulo</b>: viene de la lectura del gráfico, del nivel estructural, de la zona ICT. Este módulo te da los pasos 2 y 3: abrir en el lugar correcto y saber qué estás mirando una vez abierto.</span>
+        <span class="l-de">Vier Schritte, in dieser Reihenfolge. <b>Schritt 1 gehört nicht zu diesem Modul</b> – er kommt aus dem Lesen des Charts, dem strukturellen Level, der ICT-Zone. Dieses Modul gibt dir die Schritte 2 und 3: am richtigen Ort öffnen und wissen, was du vor dir hast, sobald er offen ist.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">ABSPIELEN</span></button>
+    </figure>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">Ce que tu sais faire maintenant</span><span class="l-en">What you can do now</span><span class="l-es">Lo que ya sabes hacer</span><span class="l-de">Was du jetzt kannst</span></h5>
+        <ul>
+          <li class="l-fr">Lire une cellule bid×ask et trouver le POC d'une bougie.</li>
+          <li class="l-fr">Repérer une imbalance en diagonale, et distinguer un stack d'un accident isolé.</li>
+          <li class="l-fr">Suivre la forme d'une courbe CVD sur une session.</li>
+          <li class="l-fr">Nommer une silhouette de bougie (D, P, b, équilibrée) au premier coup d'œil.</li>
+          <li class="l-fr">Reconnaître les six comportements sans avoir besoin qu'on te les redéfinisse.</li>
+          <li class="l-en">Read a bid×ask cell and find a candle's POC.</li>
+          <li class="l-en">Spot a diagonal imbalance, and tell a stack from an isolated accident.</li>
+          <li class="l-en">Follow the shape of a session's CVD curve.</li>
+          <li class="l-en">Name a candle silhouette (D, P, b, balanced) at a glance.</li>
+          <li class="l-en">Recognise the six behaviours without needing them redefined.</li>
+          <li class="l-es">Leer una celda bid×ask y encontrar el POC de una vela.</li>
+          <li class="l-es">Detectar un imbalance en diagonal y distinguir un stack de un accidente aislado.</li>
+          <li class="l-es">Seguir la forma de una curva CVD a lo largo de una sesión.</li>
+          <li class="l-es">Nombrar una silueta de vela (D, P, b, equilibrada) de un vistazo.</li>
+          <li class="l-es">Reconocer los seis comportamientos sin necesidad de que te los vuelvan a definir.</li>
+          <li class="l-de">Eine Bid×Ask-Zelle lesen und den POC einer Kerze finden.</li>
+          <li class="l-de">Ein diagonales Imbalance erkennen und einen Stack von einem isolierten Zufall unterscheiden.</li>
+          <li class="l-de">Die Form einer CVD-Kurve über eine Session verfolgen.</li>
+          <li class="l-de">Eine Kerzensilhouette – D, P, b, ausgeglichen – auf einen Blick benennen.</li>
+          <li class="l-de">Die sechs Verhaltensmuster erkennen, ohne dass sie dir noch einmal definiert werden müssen.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h5><span class="l-fr">Où continuer</span><span class="l-en">Where to continue</span><span class="l-es">Dónde continuar</span><span class="l-de">Wie es weitergeht</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Breakout Mastery</strong> : applique ce vocabulaire à la validation d'une cassure de niveau.</li>
+          <li class="l-fr"><strong>Delta &amp; CVD</strong> : le deep-dive sur les divergences, les pièges, et le pont vers l'indicateur de la boîte à outils.</li>
+          <li class="l-fr"><strong>Footprint Execution ICT</strong> : applique ce même vocabulaire à la validation d'une zone ICT (FVG, order block, rejection block).</li>
+          <li class="l-en"><strong>Breakout Mastery</strong>: applies this vocabulary to validating a level break.</li>
+          <li class="l-en"><strong>Delta &amp; CVD</strong>: the deep-dive on divergences, traps, and the bridge to the toolbelt indicator.</li>
+          <li class="l-en"><strong>Footprint Execution ICT</strong>: applies this same vocabulary to validating an ICT zone (FVG, order block, rejection block).</li>
+          <li class="l-es"><strong>Breakout Mastery</strong>: aplica este vocabulario a la validación de la ruptura de un nivel.</li>
+          <li class="l-es"><strong>Delta &amp; CVD</strong>: el análisis a fondo de las divergencias, las trampas y el puente hacia el indicador de la caja de herramientas.</li>
+          <li class="l-es"><strong>Footprint Execution ICT</strong>: aplica este mismo vocabulario a la validación de una zona ICT (FVG, order block, rejection block).</li>
+          <li class="l-de"><strong>Breakout Mastery</strong> – wendet dieses Vokabular auf die Validierung eines Level-Bruchs an.</li>
+          <li class="l-de"><strong>Delta &amp; CVD</strong> – der Deep-Dive zu Divergenzen, Fallen und der Brücke zum Indikator aus der Toolbox.</li>
+          <li class="l-de"><strong>Footprint Execution ICT</strong> – wendet dasselbe Vokabular auf die Validierung einer ICT-Zone an (FVG, Order Block, Rejection Block).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Cinq principes de lecture. Aucun ne dit quand entrer : tous disent comment ne pas se mentir en regardant une cellule.</p>
+      <p class="ch-sub l-en">Five reading principles. None says when to enter: all say how not to lie to yourself while looking at a cell.</p>
+      <p class="ch-sub l-es">Cinco principios de lectura. Ninguno dice cuándo entrar: todos dicen cómo no mentirte al mirar una celda.</p>
+      <p class="ch-sub l-de">Fünf Leseprinzipien. Keines sagt, wann du einsteigen sollst – alle sagen, wie du dir beim Blick auf eine Zelle nichts vormachst.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">La diagonale, jamais l'horizontale</hub-t><hub-t class="l-en">The diagonal, never the horizontal</hub-t><hub-t class="l-es">La diagonal, nunca la horizontal</hub-t><hub-t class="l-de">Die Diagonale, nie die Horizontale</hub-t></h4><p><hub-t class="l-fr">Comparer bid et ask du même niveau ne compare rien de réel : ces deux flux n'ont jamais été en compétition. L'imbalance ne se lit qu'en diagonale : l'ask d'un niveau contre le bid du niveau juste en dessous.</hub-t><hub-t class="l-en">Comparing bid and ask at the same level compares nothing real: those two flows were never actually competing. The imbalance only reads diagonally: one level's ask against the bid of the level just below.</hub-t><hub-t class="l-es">Comparar bid y ask del mismo nivel no compara nada real: esos dos flujos nunca compitieron entre sí. El imbalance solo se lee en diagonal: el ask de un nivel contra el bid del nivel inmediatamente inferior.</hub-t><hub-t class="l-de">Bid und Ask desselben Levels zu vergleichen, vergleicht nichts Reales – diese beiden Flows standen nie im Wettbewerb. Das Imbalance wird nur diagonal gelesen: der Ask eines Levels gegen den Bid des Levels direkt darunter.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Le stack compte, l'imbalance isolée non</hub-t><hub-t class="l-en">The stack counts, the isolated imbalance doesn't</hub-t><hub-t class="l-es">El stack cuenta, el imbalance aislado no</hub-t><hub-t class="l-de">Der Stack zählt, das isolierte Imbalance nicht</hub-t></h4><p><hub-t class="l-fr">Une cellule extrême peut être un accident d'exécution. Trois d'affilée du même côté ne le sont presque jamais. <em>Attends le stack avant de conclure quoi que ce soit.</em></hub-t><hub-t class="l-en">One extreme cell can be an execution accident. Three in a row on the same side almost never are. <em>Wait for the stack before concluding anything.</em></hub-t><hub-t class="l-es">Una celda extrema puede ser un accidente de ejecución. Tres seguidas del mismo lado casi nunca lo son. <em>Espera al stack antes de concluir nada.</em></hub-t><hub-t class="l-de">Eine extreme Zelle kann ein Ausführungszufall sein. Drei hintereinander auf derselben Seite sind es fast nie. <em>Warte auf den Stack, bevor du irgendetwas schlussfolgerst.</em></hub-t></p></li>
+<li><h4><hub-t class="l-fr">La forme se lit avant les nombres</hub-t><hub-t class="l-en">The shape reads before the numbers</hub-t><hub-t class="l-es">La forma se lee antes que los números</hub-t><hub-t class="l-de">Die Form liest man vor den Zahlen</hub-t></h4><p><hub-t class="l-fr">D, P, b, équilibrée : la silhouette d'une bougie donne un premier verdict en une seconde, avant de descendre au niveau de la cellule pour le confirmer ou le nuancer.</hub-t><hub-t class="l-en">D, P, b, balanced: a candle's silhouette gives a first verdict in one second, before dropping to cell level to confirm or qualify it.</hub-t><hub-t class="l-es">D, P, b, equilibrada: la silueta de una vela da un primer veredicto en un segundo, antes de bajar al nivel de la celda para confirmarlo o matizarlo.</hub-t><hub-t class="l-de">D, P, b, ausgeglichen: Die Silhouette einer Kerze liefert in einer Sekunde ein erstes Urteil, bevor du auf Zellenebene hinabsteigst, um es zu bestätigen oder zu relativieren.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un comportement décrit une observation, pas un signal</hub-t><hub-t class="l-en">A behaviour describes an observation, not a signal</hub-t><hub-t class="l-es">Un comportamiento describe una observación, no una señal</hub-t><hub-t class="l-de">Ein Verhaltensmuster beschreibt eine Beobachtung, kein Signal</hub-t></h4><p><hub-t class="l-fr">Absorption, exhaustion, delta flip : ces mots n'ont de valeur que confrontés à un contexte, un niveau structurel, une zone. Sans ce contexte, ce n'est que du vocabulaire récité.</hub-t><hub-t class="l-en">Absorption, exhaustion, delta flip: these words only carry value once tested against a context, a structural level, a zone. Without that context, it's recited vocabulary.</hub-t><hub-t class="l-es">Absorption, exhaustion, delta flip: estas palabras solo tienen valor al confrontarlas con un contexto, un nivel estructural, una zona. Sin ese contexto, es vocabulario recitado.</hub-t><hub-t class="l-de">Absorption, Exhaustion, Delta Flip: Diese Wörter haben nur Wert, wenn man sie an einem Kontext prüft – einem strukturellen Level, einer Zone. Ohne diesen Kontext ist es aufgesagtes Vokabular.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Le footprint répond, il ne pose jamais la question</hub-t><hub-t class="l-en">The footprint answers, it never asks the question</hub-t><hub-t class="l-es">El footprint responde, nunca plantea la pregunta</hub-t><hub-t class="l-de">Der Footprint antwortet, er stellt nie die Frage</hub-t></h4><p><hub-t class="l-fr">Ouvre-le seulement quand une thèse de prix existe déjà. Sans thèse préalable, chaque cellule colorée a l'air d'un signal, et c'est exactement là que la lecture dérape vers la divination.</hub-t><hub-t class="l-en">Open it only once a price thesis already exists. Without a prior thesis, every coloured cell looks like a signal, and that's exactly where the reading slides into divination.</hub-t><hub-t class="l-es">Ábrelo solo cuando ya exista una tesis de precio. Sin tesis previa, cada celda coloreada parece una señal, y es justo ahí donde la lectura se desliza hacia la adivinación.</hub-t><hub-t class="l-de">Öffne ihn erst, wenn bereits eine Preis-These existiert. Ohne vorherige These wirkt jede farbige Zelle wie ein Signal – und genau dort driftet das Lesen in Wahrsagerei ab.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Ce module enseigne un <strong>vocabulaire de lecture, pas un système de trading</strong>. Les seuils cités (ratio 3:1, regroupement de ticks) sont des ordres de grandeur à recalibrer sur l'instrument que tu trades réellement. Savoir nommer une imbalance ne garantit ni de savoir quand agir, ni combien risquer : c'est le rôle des modules qui appliquent ce vocabulaire à un contexte précis.</p>
+      <p class="l-en">This module teaches a <strong>reading vocabulary, not a trading system</strong>. The thresholds quoted (3:1 ratio, tick grouping) are orders of magnitude to recalibrate against the instrument you actually trade. Knowing how to name an imbalance guarantees neither knowing when to act nor how much to risk: that's the job of the modules that apply this vocabulary to a specific context.</p>
+      <p class="l-es">Este módulo enseña un <strong>vocabulario de lectura, no un sistema de trading</strong>. Los umbrales citados (proporción 3:1, agrupación de ticks) son órdenes de magnitud que debes recalibrar según el instrumento que realmente operas. Saber nombrar un imbalance no garantiza saber cuándo actuar ni cuánto arriesgar: ese es el papel de los módulos que aplican este vocabulario a un contexto concreto.</p>
+      <p class="l-de">Dieses Modul lehrt ein <strong>Lesevokabular, kein Trading-System</strong>. Die genannten Schwellen (Verhältnis 3:1, Tick-Gruppierung) sind Größenordnungen, die du auf das Instrument, das du tatsächlich handelst, neu kalibrieren musst. Ein Imbalance benennen zu können garantiert weder zu wissen, wann du handeln sollst, noch wie viel du riskieren darfst – das ist die Aufgabe der Module, die dieses Vokabular auf einen konkreten Kontext anwenden.</p>
+    </div>
+  </div>
+</section>
+</body></html>

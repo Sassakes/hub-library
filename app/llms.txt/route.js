@@ -12,7 +12,7 @@ export async function GET() {
   const body = [
     "# The Hub, by GexDash",
     "",
-    `> ${lessons.length} illustrated lessons on reading a futures chart (NQ, ES): order flow, footprint, ICT, options and dealer gamma. Open to everyone, no account needed.`,
+    `> ${lessons.length} illustrated lessons on reading a futures chart (NQ, ES): the contract and risk, order flow, footprint, ICT, options and dealer gamma. Each lesson opens with a short film. Open to everyone, no account needed.`,
     "",
     "Every lesson exists in English (/en), French (/fr), Spanish (/es) and German (/de), at the same address after the language. The charts in the lessons use sample data. Educational content, not financial advice.",
     "",

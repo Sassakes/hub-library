@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Market structure : BOS &amp; CHOCH" data-title-en="Market structure: BOS &amp; CHOCH" data-title-es="Estructura de mercado: BOS &amp; CHOCH" data-title-de="Marktstruktur: BOS &amp; CHOCH"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market structure : BOS &amp; CHOCH</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--gold)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.gold{border-color:rgba(240,185,11,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.gold h5{color:var(--gold)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.gold li::before{background:var(--gold)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.glhint{font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;margin:22px 0 0;max-width:none}
+.glhint u{text-decoration:none;border-bottom:1px dotted rgba(240,185,11,.85);color:var(--txt-2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">ICT · Structure de marché · tous instruments</span><span class="l-en">ICT · Market structure · all instruments</span><span class="l-es">ICT · Estructura de mercado · todos los instrumentos</span><span class="l-de">ICT · Marktstruktur · alle Instrumente</span></div>
+    <h1 class="l-fr">Avant les organes, <span class="t">le squelette</span>.</h1>
+    <h1 class="l-en">Before the organs, <span class="t">the skeleton</span>.</h1>
+    <h1 class="l-es">Antes de los órganos, <span class="t">el esqueleto</span>.</h1>
+    <h1 class="l-de">Vor den Organen kommt <span class="t">das Skelett</span>.</h1>
+    <p class="lead l-fr">FVG, order block, rejection block : tous ces concepts se posent <em>sur</em> une structure. Ce module construit cette ossature : ce qui fait un swing valide, ce qu'une cassure confirme, ce qu'un changement de caractère avertit, et à quelle échelle regarder selon ce que tu décides. Tu liras cet avertissement sous deux noms, <strong>MSS</strong> et <strong>CHOCH</strong> : c'est le même événement. Le <strong>CISD</strong>, lui, arrive souvent juste avant, et le chapitre 3 montre la différence.</p>
+    <p class="lead l-en">FVG, order block, rejection block: every one of these concepts sits <em>on top of</em> structure. This module builds that skeleton: what makes a swing valid, what a break confirms, what a change of character warns you about, and which scale to watch depending on what you're deciding. You will meet that warning under two names, <strong>MSS</strong> and <strong>CHOCH</strong>: they are the same event. <strong>CISD</strong> often comes just before it, and chapter 3 shows the difference.</p>
+    <p class="lead l-es">FVG, order block, rejection block: todos estos conceptos se apoyan <em>sobre</em> una estructura. Este módulo construye ese armazón: qué hace válido a un swing, qué confirma una ruptura, de qué advierte un cambio de carácter y a qué escala mirar según lo que vayas a decidir. Encontrarás esa advertencia con dos nombres, <strong>MSS</strong> y <strong>CHOCH</strong>: es el mismo evento. El <strong>CISD</strong> suele llegar justo antes, y el capítulo 3 muestra la diferencia.</p>
+    <p class="lead l-de">FVG, Order Block, Rejection Block: Alle diese Konzepte sitzen <em>auf</em> einer Struktur. Dieses Modul baut dieses Gerüst auf: was einen Swing gültig macht, was ein Bruch bestätigt, wovor ein Change of Character warnt und welche Skala du je nach Entscheidung beobachtest. Diese Warnung begegnet dir unter zwei Namen, <strong>MSS</strong> und <strong>CHOCH</strong>: Es ist dasselbe Ereignis. Der <strong>CISD</strong> kommt oft kurz davor, und Kapitel 3 zeigt den Unterschied.</p>
+    <div class="hero-tags">
+      <span class="tag">SWING HIGH / LOW</span>
+      <span class="tag">BOS</span>
+      <span class="tag">CHOCH · MSS · CISD</span>
+      <span class="tag">INTERNE / EXTERNE</span>
+      <span class="tag">MULTI-TIMEFRAME</span>
+      <span class="tag">DISPLACEMENT</span>
+    </div>
+      <p class="glhint l-fr">Les sigles en <u>pointillé doré</u> livrent leur définition au survol, ou au tap sur mobile.</p>
+      <p class="glhint l-en">Acronyms with a <u>dotted gold underline</u> reveal their meaning on hover, or tap on mobile.</p>
+      <p class="glhint l-es">Las siglas con <u>subrayado dorado punteado</u> muestran su definición al pasar el cursor, o al tocar en el móvil.</p>
+      <p class="glhint l-de">Kürzel mit <u>gepunkteter goldener Unterstreichung</u> zeigen ihre Definition beim Darüberfahren – oder per Tipp auf dem Handy.</p>
+  </div>
+</header>
+<section id="swing">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Le swing, l'unité de base</span><span class="l-en">The swing, the basic unit</span><span class="l-es">El swing, la unidad básica</span><span class="l-de">Der Swing, die Grundeinheit</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Toute la structure se construit à partir d'un seul objet : le point de swing. Mal le définir, et tout ce qui s'appuie dessus (BOS, CHOCH, PD array) hérite de l'erreur.</p>
+      <p class="ch-sub l-en">All of structure is built from one object: the swing point. Get that wrong, and everything built on top of it (BOS, CHOCH, the PD array) inherits the error.</p>
+      <p class="ch-sub l-es">Toda la estructura se construye a partir de un único objeto: el punto de swing. Si lo defines mal, todo lo que se apoya en él —BOS, CHOCH, PD array— hereda el error.</p>
+      <p class="ch-sub l-de">Die gesamte Struktur wird aus einem einzigen Objekt aufgebaut: dem Swing-Punkt. Definierst du ihn falsch, erbt alles, was darauf aufbaut – BOS, CHOCH, PD Array – den Fehler.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un <strong>swing high</strong> n'est pas « le point le plus haut sur le graphique ». C'est une bougie dont le high est supérieur au high de la bougie précédente <em>et</em> de la bougie suivante : un pivot local, confirmé seulement après coup, quand la bougie suivante s'est terminée avec un high moins haut. Le <strong>swing low</strong> est le miroir exact. La confirmation <em>a posteriori</em> est le point que la plupart des débutants ratent : au moment où le pivot se forme, tu ne sais pas encore que c'en est un.</p>
+      <p class="l-en"><strong>Swing high</strong> doesn't mean "the highest point on the chart". It's a candle whose high is greater than the high of the candle before it <em>and</em> the candle after it: a local pivot, confirmed only in hindsight, once the following candle has finished with a lower high. <strong>Swing low</strong> is the exact mirror. That after-the-fact confirmation is the point most beginners miss: at the moment the pivot forms, you don't yet know it is one.</p>
+      <p class="l-es">Un <strong>swing high</strong> no es «el punto más alto del gráfico». Es una vela cuyo máximo (high) es superior al de la vela anterior <em>y</em> al de la siguiente: un pivote local, confirmado solo a posteriori, cuando la vela siguiente ha terminado con un máximo más bajo. El <strong>swing low</strong> es el reflejo exacto. La confirmación <em>a posteriori</em> es lo que la mayoría de los principiantes pasa por alto: en el momento en que se forma el pivote, todavía no sabes que lo es.</p>
+      <p class="l-de">Ein <strong>Swing High</strong> ist nicht „der höchste Punkt im Chart“. Es ist eine Kerze, deren High über dem High der vorherigen <em>und</em> der nächsten Kerze liegt – ein lokaler Pivot, der erst im Nachhinein bestätigt wird, wenn die folgende Kerze mit einem tieferen High beendet ist. Das <strong>Swing Low</strong> ist das exakte Spiegelbild. Die Bestätigung <em>im Nachhinein</em> übersehen die meisten Anfänger: In dem Moment, in dem sich der Pivot bildet, weißt du noch nicht, dass es einer ist.</p>
+      <p class="l-fr">Tous les swings ne se valent pas. Un swing formé par une seule mèche isolée, sans respect (aucune bougie n'a retesté ce niveau avant de repartir) et sans volume notable, est du bruit : le marché n'a pas vraiment « décidé » à ce prix. Un swing <strong>pertinent</strong> est un niveau que le prix a respecté au moins une fois, ou qui a précédé un déplacement franc. C'est cette pertinence, pas la hauteur du pivot, qui détermine si un swing mérite d'entrer dans ta lecture de structure.</p>
+      <p class="l-en">Not all swings are equal. A swing formed by a single isolated wick, with no respect (no candle retested that level before moving on) and no notable volume, is noise: the market didn't really "decide" at that price. A <strong>relevant</strong> swing is a level price has respected at least once, or that preceded a clean move. It's that relevance, not the pivot's height, that decides whether a swing earns a place in your structure read.</p>
+      <p class="l-es">No todos los swings valen lo mismo. Un swing formado por una sola mecha aislada, sin respeto (ninguna vela retestó ese nivel antes de seguir) y sin volumen notable, es ruido: el mercado no «decidió» realmente a ese precio. Un swing <strong>relevante</strong> es un nivel que el precio ha respetado al menos una vez, o que precedió a un movimiento claro. Esa relevancia, y no la altura del pivote, decide si un swing merece entrar en tu lectura de estructura.</p>
+      <p class="l-de">Nicht alle Swings sind gleich viel wert. Ein Swing, der aus einem einzelnen, isolierten Docht entsteht, ohne Respekt (keine Kerze hat dieses Level retestet, bevor es weiterging) und ohne nennenswertes Volumen, ist Rauschen – der Markt hat bei diesem Preis nicht wirklich „entschieden“. Ein <strong>relevanter</strong> Swing ist ein Level, das der Preis mindestens einmal respektiert hat oder das einer klaren Bewegung vorausging. Diese Relevanz, nicht die Höhe des Pivots, entscheidet, ob ein Swing in deine Strukturanalyse gehört.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ms-swing"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, un swing high que le prix revient respecter avant de reprendre sa route : il mérite d'être marqué. À droite, une mèche isolée que rien ne vient jamais retester. <b>La confirmation ne vient jamais de la hauteur du pivot : elle vient de ce que le prix en fait ensuite.</b></span>
+        <span class="l-en">On the left, a swing high price returns to respect before continuing on: it earns a mark. On the right, an isolated wick nothing ever comes back to retest. <b>Confirmation never comes from the pivot's height: it comes from what price does with it afterward.</b></span>
+        <span class="l-es">A la izquierda, un swing high que el precio vuelve a respetar antes de retomar su camino: merece ser marcado. A la derecha, una mecha aislada que nada vuelve a retestear jamás. <b>La confirmación nunca viene de la altura del pivote: viene de lo que el precio hace con él después.</b></span>
+        <span class="l-de">Links ein Swing High, das der Preis respektiert, bevor er seinen Weg fortsetzt: Es verdient eine Markierung. Rechts ein isolierter Docht, den nichts je wieder retestet. <b>Die Bestätigung kommt nie aus der Höhe des Pivots – sie kommt daraus, was der Preis danach damit macht.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="bos">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">BOS : la continuation confirmée</span><span class="l-en">BOS: confirmed continuation</span><span class="l-es">BOS: la continuación confirmada</span><span class="l-de">BOS – die bestätigte Fortsetzung</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Un Break of Structure dit une chose précise : la structure qui existait vient d'être prolongée. Ce n'est pas un signal d'entrée : c'est une confirmation que la tendance en cours tient toujours.</p>
+      <p class="ch-sub l-en">A Break of Structure says one precise thing: the structure that existed has just been extended. It isn't an entry signal: it's confirmation the current trend still holds.</p>
+      <p class="ch-sub l-es">Un Break of Structure dice algo muy preciso: la estructura que existía acaba de prolongarse. No es una señal de entrada: es la confirmación de que la tendencia en curso sigue en pie.</p>
+      <p class="ch-sub l-de">Ein Break of Structure sagt etwas ganz Präzises: Die bestehende Struktur wurde gerade fortgeführt. Es ist kein Einstiegssignal – es ist die Bestätigung, dass der laufende Trend weiter hält.</p>
+    </div>
+    <div>
+      <p class="l-fr">En tendance haussière, un <strong>BOS</strong> se produit quand le prix <strong>clôture</strong> au-dessus du dernier swing high pertinent. La condition qui compte est le <em>close</em>, pas la mèche : une mèche qui dépasse le niveau puis revient en dessous n'a rien cassé, elle a testé et échoué. En tendance baissière, c'est le miroir : clôture sous le dernier swing low. Un BOS confirme que la structure de plus hauts et de plus bas (ou l'inverse) continue de s'écrire dans le même sens.</p>
+      <p class="l-en">In an uptrend, a <strong>BOS</strong> happens when price <strong>closes</strong> above the last relevant swing high. The condition that counts is the close, not the wick: a wick that pokes through the level and comes back below broke nothing. It tested and failed. In a downtrend, it's the mirror: a close below the last swing low. A BOS confirms the sequence of higher highs and higher lows (or the reverse) is still being written in the same direction.</p>
+      <p class="l-es">En tendencia alcista, un <strong>BOS</strong> se produce cuando el precio <strong>cierra</strong> por encima del último swing high relevante. Lo que cuenta es el <em>cierre</em>, no la mecha: una mecha que supera el nivel y vuelve por debajo no ha roto nada, ha testeado y ha fallado. En tendencia bajista es el reflejo: cierre por debajo del último swing low. Un BOS confirma que la secuencia de máximos y mínimos más altos (o la inversa) sigue escribiéndose en la misma dirección.</p>
+      <p class="l-de">Im Aufwärtstrend entsteht ein <strong>BOS</strong>, wenn der Preis über dem letzten relevanten Swing High <strong>schließt</strong>. Entscheidend ist der <em>Schlusskurs</em>, nicht der Docht: Ein Docht, der das Level überschreitet und wieder darunter zurückkehrt, hat nichts gebrochen – er hat getestet und ist gescheitert. Im Abwärtstrend ist es das Spiegelbild – Schlusskurs unter dem letzten Swing Low. Ein BOS bestätigt, dass die Folge höherer Hochs und höherer Tiefs (oder umgekehrt) weiter in dieselbe Richtung geschrieben wird.</p>
+      <p class="l-fr">Un BOS de qualité s'accompagne presque toujours de <strong>displacement</strong> : ce mouvement rapide et directionnel, bougies longues et peu de mèches, qui traverse des prix entiers sans les négocier (le module <em>FVG &amp; iFVG</em> en fait la matière première). Un BOS qui rampe, bougie après bougie, sans jamais accélérer, prolonge la structure sur le papier mais ne porte pas la même conviction qu'un BOS qui la fracasse d'un coup.</p>
+      <p class="l-en">A quality BOS is almost always accompanied by <strong>displacement</strong>: that fast, directional move, long bodies and few wicks, that runs through whole prices without negotiating them (the <em>FVG &amp; iFVG</em> module builds directly on this). A BOS that crawls, candle after candle, never accelerating, extends the structure on paper but doesn't carry the same conviction as one that shatters through in one move.</p>
+      <p class="l-es">Un BOS de calidad casi siempre viene acompañado de <strong>displacement</strong>: ese movimiento rápido y direccional, de velas largas y pocas mechas, que atraviesa precios enteros sin negociarlos (el módulo <em>FVG &amp; iFVG</em> lo toma como materia prima). Un BOS que se arrastra, vela tras vela, sin acelerar nunca, prolonga la estructura sobre el papel, pero no transmite la misma convicción que uno que la revienta de golpe.</p>
+      <p class="l-de">Ein hochwertiger BOS wird fast immer von <strong>Displacement</strong> begleitet – dieser schnellen, gerichteten Bewegung mit langen Körpern und wenigen Dochten, die ganze Preise durchläuft, ohne sie zu verhandeln (das Modul <em>FVG &amp; iFVG</em> baut direkt darauf auf). Ein BOS, der Kerze für Kerze dahinkriecht und nie beschleunigt, verlängert die Struktur auf dem Papier, trägt aber nicht dieselbe Überzeugung wie einer, der sie mit einem Schlag durchbricht.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ms-close"></div>
+      <figcaption>
+        <span class="l-fr">La ligne dorée est le niveau. À gauche, le corps de la bougie clôture au-dessus : la structure vient d'être prolongée. À droite, seule la mèche dépasse : <b>rien n'a été cassé, le niveau vient d'être testé et a tenu.</b> Confondre les deux fait annoncer des BOS qui n'existent pas.</span>
+        <span class="l-en">The gold line is the level. On the left, the candle body closes above it: structure has just been extended. On the right, only the wick pokes through: <b>nothing broke, the level was just tested and held.</b> Confusing the two makes you call BOS that don't exist.</span>
+        <span class="l-es">La línea dorada es el nivel. A la izquierda, el cuerpo de la vela cierra por encima: la estructura acaba de prolongarse. A la derecha, solo la mecha sobresale: <b>no se ha roto nada, el nivel acaba de ser testeado y ha aguantado.</b> Confundir ambos casos te lleva a anunciar BOS que no existen.</span>
+        <span class="l-de">Die goldene Linie ist das Level. Links schließt der Kerzenkörper darüber: Die Struktur wurde gerade fortgeführt. Rechts ragt nur der Docht hinaus – <b>nichts wurde gebrochen, das Level wurde nur getestet und hat gehalten.</b> Wer beides verwechselt, ruft BOS aus, die es nicht gibt.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="choch">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">CHOCH : le premier avertissement</span><span class="l-en">CHOCH: the first warning</span><span class="l-es">CHOCH: la primera advertencia</span><span class="l-de">CHOCH – die erste Warnung</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Là où un BOS confirme que la structure continue, un CHOCH dit qu'elle vient de céder. Et avant d'aller plus loin : trois mots circulent, CHOCH, MSS et CISD. Voici lesquels disent la même chose.</p>
+      <p class="ch-sub l-en">Where a BOS confirms structure is continuing, a CHOCH says it just gave way. And before going further: three words circulate, CHOCH, MSS and CISD. Here is which of them mean the same thing.</p>
+      <p class="ch-sub l-es">Donde un BOS confirma que la estructura continúa, un CHOCH dice que acaba de ceder. Y antes de seguir: circulan tres palabras, CHOCH, MSS y CISD. Estas son las que dicen lo mismo.</p>
+      <p class="ch-sub l-de">Wo ein BOS bestätigt, dass die Struktur weiterläuft, sagt ein CHOCH, dass sie gerade nachgegeben hat. Und bevor wir weitergehen: Drei Wörter sind im Umlauf, CHOCH, MSS und CISD. Hier steht, welche davon dasselbe meinen.</p>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Deux noms, et un premier indice</span><span class="l-en">Two names, and an early clue</span><span class="l-es">Dos nombres y un primer indicio</span><span class="l-de">Zwei Namen und ein früher Hinweis</span></span>
+      <p class="l-fr"><strong>CHOCH</strong> (Change of Character) et <strong>MSS</strong> (Market Structure Shift) disent la même chose : <em>la dernière structure pertinente vient de céder, à l'opposé de la tendance qui tenait jusque-là.</em> Ce cours emploie CHOCH, le mot le plus courant ailleurs. Le <strong>CISD</strong> (Change in State of Delivery) est plus précoce : une clôture à travers l'ouverture de la dernière série de bougies qui poussait dans l'autre sens. Il arrive souvent une ou deux bougies avant le CHOCH, alors qu'aucun swing n'a encore cédé. C'est un premier indice, pas une confirmation.</p>
+      <p class="l-en"><strong>CHOCH</strong> (Change of Character) and <strong>MSS</strong> (Market Structure Shift) say the same thing: <em>the last relevant structure just gave way, against the trend that had been holding.</em> This course uses CHOCH, the most common word elsewhere. <strong>CISD</strong> (Change in State of Delivery) comes earlier: a close through the open of the last run of candles that was pushing the other way. It often shows up one or two candles before the CHOCH, while no swing has given way yet. It is a first clue, not a confirmation.</p>
+      <p class="l-es"><strong>CHOCH</strong> (Change of Character) y <strong>MSS</strong> (Market Structure Shift) dicen lo mismo: <em>la última estructura relevante acaba de ceder, en contra de la tendencia que se venía sosteniendo.</em> Este curso usa CHOCH, la palabra más común en otros sitios. El <strong>CISD</strong> (Change in State of Delivery) es más temprano: un cierre a través de la apertura de la última serie de velas que empujaba en el otro sentido. Suele llegar una o dos velas antes del CHOCH, cuando todavía no ha cedido ningún swing. Es un primer indicio, no una confirmación.</p>
+      <p class="l-de"><strong>CHOCH</strong> (Change of Character) und <strong>MSS</strong> (Market Structure Shift) sagen dasselbe: <em>Die letzte relevante Struktur hat gerade nachgegeben, gegen den bis dahin intakten Trend.</em> Dieser Kurs verwendet CHOCH, das anderswo gebräuchlichste Wort. Der <strong>CISD</strong> (Change in State of Delivery) kommt früher: ein Schlusskurs durch die Eröffnung der letzten Kerzenserie, die in die andere Richtung geschoben hat. Er erscheint oft ein bis zwei Kerzen vor dem CHOCH, wenn noch kein Swing nachgegeben hat. Das ist ein erster Hinweis, keine Bestätigung.</p>
+    </div>
+    <div>
+      <p class="l-fr">Mécaniquement : en tendance haussière, la structure s'écrit en plus hauts et plus bas croissants. Un CHOCH survient quand le prix clôture <strong>sous le dernier plus bas</strong>, pas sous le sommet, sous le <em>creux</em> qui le précédait. C'est ce détail qui distingue un CHOCH d'un simple BOS baissier : le premier casse le motif qui définissait la tendance haussière elle-même, le second ne fait que continuer une tendance déjà baissière.</p>
+      <p class="l-en">Mechanically: in an uptrend, structure is written in rising higher highs and higher lows. A CHOCH happens when price closes <strong>below the last higher low</strong>, not below the peak, below the <em>trough</em> that preceded it. That detail is what separates a CHOCH from a plain bearish BOS: the first breaks the very pattern that defined the uptrend, the second simply continues a trend that was already bearish.</p>
+      <p class="l-es">Mecánicamente: en tendencia alcista, la estructura se escribe con máximos y mínimos cada vez más altos. Un CHOCH ocurre cuando el precio cierra <strong>por debajo del último mínimo</strong> —no por debajo del techo, sino del <em>valle</em> que lo precedía—. Ese detalle distingue un CHOCH de un simple BOS bajista: el primero rompe el patrón que definía la propia tendencia alcista; el segundo solo continúa una tendencia que ya era bajista.</p>
+      <p class="l-de">Mechanisch: Im Aufwärtstrend schreibt sich die Struktur in steigenden höheren Hochs und höheren Tiefs. Ein CHOCH entsteht, wenn der Preis <strong>unter dem letzten Higher Low</strong> schließt – nicht unter dem Hoch, sondern unter dem <em>Tal</em>, das ihm vorausging. Dieses Detail trennt einen CHOCH von einem einfachen bärischen BOS: Der erste bricht genau das Muster, das den Aufwärtstrend definierte, der zweite setzt nur einen bereits bärischen Trend fort.</p>
+      <p class="l-fr">Un CHOCH est un <strong>avertissement</strong>, pas une confirmation de retournement. Sa fiabilité brute, sans rien d'autre, est modeste : beaucoup échouent et redeviennent une simple pause dans la tendance d'origine. Ce qui le renforce : un CHOCH porté par du displacement, accompagné d'un FVG dans le sens du shift, après un sweep de liquidité qui vient de piéger le camp opposé. C'est exactement la séquence que <em>PO3 / AMD</em> encode déjà (<code>sweep → CISD/MSS → FVG → entry</code>) et que ce module te donne enfin le vocabulaire structurel pour reconnaître par toi-même.</p>
+      <p class="l-en">A CHOCH is a <strong>warning</strong>, not confirmation of a reversal. Its raw reliability, on its own, is modest: many fail and turn back into a simple pause within the original trend. What strengthens it: a CHOCH carried by displacement, accompanied by an FVG in the direction of the shift, after a liquidity sweep that just trapped the opposite side. That's exactly the sequence <em>PO3 / AMD</em> already encodes (<code>sweep → CISD/MSS → FVG → entry</code>) and this module finally gives you the structural vocabulary to recognise it yourself.</p>
+      <p class="l-es">Un CHOCH es una <strong>advertencia</strong>, no la confirmación de un giro. Su fiabilidad bruta, por sí solo, es modesta: muchos fallan y se quedan en una simple pausa de la tendencia original. Lo que lo refuerza: un CHOCH impulsado por displacement, acompañado de un FVG en el sentido del shift, tras un sweep de liquidez que acaba de atrapar al bando contrario. Es exactamente la secuencia que <em>PO3 / AMD</em> ya codifica —<code>sweep → CISD/MSS → FVG → entry</code>— y para la que este módulo por fin te da el vocabulario estructural para reconocerla por tu cuenta.</p>
+      <p class="l-de">Ein CHOCH ist eine <strong>Warnung</strong>, keine Bestätigung einer Umkehr. Seine reine Zuverlässigkeit ist für sich allein bescheiden – viele scheitern und werden wieder zu einer simplen Pause im ursprünglichen Trend. Was ihn stärkt: ein CHOCH mit Displacement, begleitet von einem FVG in Richtung des Shifts, nach einem Liquiditäts-Sweep, der gerade die Gegenseite in die Falle gelockt hat. Genau diese Sequenz kodiert <em>PO3 / AMD</em> bereits – <code>sweep → CISD/MSS → FVG → entry</code> – und dieses Modul gibt dir endlich das strukturelle Vokabular, sie selbst zu erkennen.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ms-choch"></div>
+      <figcaption>
+        <span class="l-fr">Trois plus hauts, trois plus bas croissants : une tendance haussière classique. La cassure qui compte n'est pas au sommet : <b>elle est au niveau du dernier creux.</b> Une fois ce niveau clôturé en dessous, la définition même de la tendance haussière n'est plus respectée : c'est un CHOCH, quel que soit le nom qu'un autre cours lui donne.</span>
+        <span class="l-en">Three higher highs, three higher lows: a textbook uptrend. The break that matters isn't at the peak: <b>it's at the level of the last trough.</b> Once that level closes below, the very definition of the uptrend is no longer being met: that's a CHOCH, whatever name another course gives it.</span>
+        <span class="l-es">Tres máximos crecientes, tres mínimos crecientes: una tendencia alcista de manual. La ruptura que importa no está en el techo: <b>está en el nivel del último valle.</b> Cuando ese nivel cierra por debajo, la propia definición de tendencia alcista deja de cumplirse: eso es un CHOCH, le ponga el nombre que le ponga otro curso.</span>
+        <span class="l-de">Drei höhere Hochs, drei höhere Tiefs: ein Lehrbuch-Aufwärtstrend. Der Bruch, der zählt, liegt nicht am Hoch – <b>er liegt auf dem Level des letzten Tals.</b> Schließt der Preis unter diesem Level, ist die Definition des Aufwärtstrends selbst nicht mehr erfüllt: Das ist ein CHOCH, egal wie ein anderer Kurs es nennt.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Le taux d'échec</span><span class="l-en">The failure rate</span><span class="l-es">La tasa de fallo</span><span class="l-de">Die Fehlerquote</span></span>
+      <p class="l-fr">Un CHOCH nu (sans displacement, sans FVG, sans sweep préalable) échoue souvent et n'est qu'une pause. C'est un signal à <strong>vérifier</strong>, jamais à trader seul. Le chapitre 6 revient sur ce qui distingue un CHOCH qui tient d'un CHOCH qui n'était qu'un accident de range.</p>
+      <p class="l-en">A bare CHOCH (no displacement, no FVG, no prior sweep) often fails and is only a pause. It's a signal to <strong>verify</strong>, never to trade alone. Chapter 6 comes back to what separates a CHOCH that holds from one that was only a range accident.</p>
+      <p class="l-es">Un CHOCH a secas —sin displacement, sin FVG, sin sweep previo— suele fallar y no es más que una pausa. Es una señal que hay que <strong>verificar</strong>, nunca operar sola. El capítulo 6 vuelve sobre lo que distingue un CHOCH que se sostiene de uno que solo fue un accidente de rango.</p>
+      <p class="l-de">Ein nackter CHOCH – ohne Displacement, ohne FVG, ohne vorherigen Sweep – scheitert oft und ist nur eine Pause. Es ist ein Signal zum <strong>Überprüfen</strong>, nie zum alleinigen Traden. Kapitel 6 kommt darauf zurück, was einen CHOCH, der hält, von einem unterscheidet, der nur ein Range-Zufall war.</p>
+    </div>
+  </div>
+</section>
+<section id="echelles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Structure interne vs externe</span><span class="l-en">Internal vs external structure</span><span class="l-es">Estructura interna vs. externa</span><span class="l-de">Interne vs. externe Struktur</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">La même paire de bougies peut être un BOS sur un timeframe et du bruit sans intérêt sur un autre. La structure ne vit jamais à une seule échelle.</p>
+      <p class="ch-sub l-en">The same pair of candles can be a BOS on one timeframe and uninteresting noise on another. Structure never lives at a single scale.</p>
+      <p class="ch-sub l-es">El mismo par de velas puede ser un BOS en un timeframe y ruido sin interés en otro. La estructura nunca vive en una sola escala.</p>
+      <p class="ch-sub l-de">Dasselbe Kerzenpaar kann in einem Timeframe ein BOS sein und in einem anderen uninteressantes Rauschen. Struktur lebt nie auf nur einer Skala.</p>
+    </div>
+    <div>
+      <p class="l-fr">La <strong>structure externe</strong> est celle des swings majeurs : les pivots qui définissent la tendance de fond, ceux qu'on marquerait en zoomant très large. La <strong>structure interne</strong> vit à l'intérieur d'une seule jambe de cette structure externe : chaque impulsion et chaque retracement du mouvement de fond contiennent leurs propres petits plus hauts et plus bas, invisibles à l'échelle externe mais parfaitement réels à l'intérieur de cette jambe.</p>
+      <p class="l-en"><strong>External structure</strong> is the major swings: the pivots that define the underlying trend, the ones you'd mark zoomed way out. <strong>Internal structure</strong> lives inside a single leg of that external structure: every impulse and every retracement of the underlying move carries its own small higher highs and lows, invisible at the external scale but perfectly real inside that leg.</p>
+      <p class="l-es">La <strong>estructura externa</strong> es la de los swings mayores: los pivotes que definen la tendencia de fondo, los que marcarías con el gráfico muy alejado. La <strong>estructura interna</strong> vive dentro de un solo tramo de esa estructura externa: cada impulso y cada retroceso del movimiento de fondo contiene sus propios máximos y mínimos pequeños, invisibles a escala externa pero perfectamente reales dentro de ese tramo.</p>
+      <p class="l-de">Die <strong>externe Struktur</strong> besteht aus den großen Swings – den Pivots, die den übergeordneten Trend definieren, jene, die du markierst, wenn du weit herauszoomst. Die <strong>interne Struktur</strong> lebt innerhalb eines einzelnen Beins dieser externen Struktur: Jeder Impuls und jeder Rücklauf der übergeordneten Bewegung trägt seine eigenen kleinen Hochs und Tiefs, auf der externen Skala unsichtbar, aber innerhalb dieses Beins völlig real.</p>
+      <p class="l-fr">La distinction a une conséquence directe : un CHOCH sur la structure interne (à l'intérieur d'un seul retracement) ne remet pas en cause la tendance externe. C'est une information locale, utile pour timer une entrée dans le sens du mouvement de fond, mais qui ne dit rien sur la direction du marché à l'échelle supérieure. Un CHOCH sur la structure <em>externe</em> est une autre affaire : c'est lui qui remet en cause la tendance elle-même.</p>
+      <p class="l-en">The distinction has a direct consequence: a CHOCH on internal structure (inside a single retracement) doesn't call the external trend into question. It's local information, useful for timing an entry with the underlying move, but it says nothing about the market's direction at the higher scale. A CHOCH on <em>external</em> structure is a different matter: that's the one that calls the trend itself into question.</p>
+      <p class="l-es">La distinción tiene una consecuencia directa: un CHOCH en la estructura interna —dentro de un solo retroceso— no pone en duda la tendencia externa. Es información local, útil para cronometrar una entrada a favor del movimiento de fondo, pero no dice nada sobre la dirección del mercado a escala superior. Un CHOCH en la estructura <em>externa</em> es otra cosa: ese sí pone en duda la propia tendencia.</p>
+      <p class="l-de">Die Unterscheidung hat eine direkte Konsequenz: Ein CHOCH in der internen Struktur – innerhalb eines einzelnen Rücklaufs – stellt den externen Trend nicht in Frage. Es ist eine lokale Information, nützlich, um einen Einstieg mit der übergeordneten Bewegung zu timen, die aber nichts über die Marktrichtung auf der höheren Skala aussagt. Ein CHOCH in der <em>externen</em> Struktur ist etwas anderes: Er stellt den Trend selbst in Frage.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ms-scales"></div>
+      <figcaption>
+        <span class="l-fr">La ligne pointillée grise trace la structure externe. La zone teal zoome sur une seule de ses jambes, où une structure interne complète se déroule. <b>Un CHOCH dans le cadre teal n'invalide rien de la ligne grise</b> : les deux échelles répondent à des questions différentes.</span>
+        <span class="l-en">The dashed grey line traces external structure. The teal box zooms into a single one of its legs, where a complete internal structure unfolds. <b>A CHOCH inside the teal frame invalidates nothing on the grey line</b>: the two scales answer different questions.</span>
+        <span class="l-es">La línea gris discontinua traza la estructura externa. La zona teal hace zoom sobre uno solo de sus tramos, donde se desarrolla una estructura interna completa. <b>Un CHOCH dentro del marco teal no invalida nada de la línea gris</b>: las dos escalas responden a preguntas distintas.</span>
+        <span class="l-de">Die gestrichelte graue Linie zeichnet die externe Struktur nach. Der Teal-Kasten zoomt in eines ihrer Beine, in dem sich eine vollständige interne Struktur entfaltet. <b>Ein CHOCH im Teal-Rahmen entwertet nichts an der grauen Linie</b> – die beiden Skalen beantworten unterschiedliche Fragen.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="mtf">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">Le multi-timeframe : quelle structure commande</span><span class="l-en">Multi-timeframe: which structure commands</span><span class="l-es">Multi-timeframe: qué estructura manda</span><span class="l-de">Multi-Timeframe: welche Struktur das Sagen hat</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Interne et externe sont une affaire d'échelle sur un même graphique. Le multi-timeframe est la même idée appliquée à plusieurs graphiques, et elle répond à une question précise, pas à un vague « regarde plusieurs timeframes ».</p>
+      <p class="ch-sub l-en">Internal and external are a matter of scale on one chart. Multi-timeframe is the same idea applied across several charts, and it answers one specific question, not a vague "check multiple timeframes".</p>
+      <p class="ch-sub l-es">Interna y externa son cuestión de escala en un mismo gráfico. El multi-timeframe es la misma idea aplicada a varios gráficos, y responde a una pregunta concreta, no a un vago «mira varios timeframes».</p>
+      <p class="ch-sub l-de">Intern und extern sind eine Frage der Skala in einem Chart. Multi-Timeframe ist dieselbe Idee über mehrere Charts hinweg – und sie beantwortet eine konkrete Frage, nicht ein vages „schau auf mehrere Timeframes“.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le <strong>timeframe supérieur</strong> (H4, H1) donne le biais : dans quel sens la structure externe s'écrit-elle en ce moment. Le <strong>timeframe inférieur</strong> (M5, M1) donne le timing : où, précisément, entrer dans le sens de ce biais. Ce n'est pas symétrique : un CHOCH sur M1 ne remet jamais en cause un biais H1, il donne simplement une occasion d'y entrer plus finement. Un CHOCH sur H1, en revanche, change le biais que le M1 est censé servir.</p>
+      <p class="l-en">The <strong>higher timeframe</strong> (H4, H1) gives the bias: which way external structure is currently being written. The <strong>lower timeframe</strong> (M5, M1) gives the timing: precisely where to enter in the direction of that bias. It isn't symmetric: a CHOCH on M1 never calls an H1 bias into question, it simply offers a finer opportunity to enter it. A CHOCH on H1, on the other hand, changes the bias the M1 is supposed to serve.</p>
+      <p class="l-es">El <strong>timeframe superior</strong> (H4, H1) da el sesgo: en qué sentido se está escribiendo ahora la estructura externa. El <strong>timeframe inferior</strong> (M5, M1) da el timing: dónde exactamente entrar en el sentido de ese sesgo. No es simétrico: un CHOCH en M1 nunca pone en duda un sesgo de H1, solo ofrece una ocasión de entrar con más precisión. Un CHOCH en H1, en cambio, cambia el sesgo al que el M1 debe servir.</p>
+      <p class="l-de">Der <strong>höhere Timeframe</strong> (H4, H1) liefert den Bias: in welche Richtung sich die externe Struktur gerade schreibt. Der <strong>niedrigere Timeframe</strong> (M5, M1) liefert das Timing: wo genau du in Richtung dieses Bias einsteigst. Das ist nicht symmetrisch – ein CHOCH im M1 stellt einen H1-Bias nie in Frage, er bietet nur eine feinere Gelegenheit, dort einzusteigen. Ein CHOCH im H1 dagegen ändert den Bias, dem der M1 dienen soll.</p>
+      <p class="l-fr">La règle opérationnelle : <strong>ne trade jamais un CHOCH bas timeframe contre un biais haut timeframe intact.</strong> Un CHOCH M1 dans le sens du H1 est une entrée. Le même CHOCH M1 contre le H1 est, au mieux, une tentative de retournement à haut risque, et le plus souvent, une structure interne normale à l'intérieur d'une jambe qui continue.</p>
+      <p class="l-en">The operating rule: <strong>never trade a low-timeframe CHOCH against an intact higher-timeframe bias.</strong> An M1 CHOCH in the direction of H1 is an entry. That same M1 CHOCH against H1 is, at best, a high-risk reversal attempt, and most often, just normal internal structure inside a leg that's still continuing.</p>
+      <p class="l-es">La regla operativa: <strong>nunca operes un CHOCH de timeframe bajo contra un sesgo de timeframe alto intacto.</strong> Un CHOCH de M1 en el sentido del H1 es una entrada. El mismo CHOCH de M1 contra el H1 es, en el mejor de los casos, un intento de giro de alto riesgo, y casi siempre una estructura interna normal dentro de un tramo que sigue.</p>
+      <p class="l-de">Die Handlungsregel: <strong>Trade nie einen CHOCH im niedrigen Timeframe gegen einen intakten Bias im höheren Timeframe.</strong> Ein M1-CHOCH in Richtung des H1 ist ein Einstieg. Derselbe M1-CHOCH gegen den H1 ist bestenfalls ein riskanter Umkehrversuch – und meist nur normale interne Struktur innerhalb eines Beins, das weiterläuft.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ms-roles"></div>
+      <figcaption>
+        <span class="l-fr">Trois échelles, trois rôles. Le H1 décide de la direction ; le M1 décide du moment. <b>Aucun timeframe inférieur ne peut annuler ce que le supérieur a décidé</b> : il peut seulement affiner où, à l'intérieur de cette décision, entrer.</span>
+        <span class="l-en">Three scales, three roles. H1 decides direction; M1 decides moment. <b>No lower timeframe can undo what the higher one decided</b>: it can only refine where, inside that decision, to enter.</span>
+        <span class="l-es">Tres escalas, tres papeles. El H1 decide la dirección; el M1 decide el momento. <b>Ningún timeframe inferior puede anular lo que decidió el superior</b>: solo puede afinar dónde, dentro de esa decisión, entrar.</span>
+        <span class="l-de">Drei Skalen, drei Rollen. Der H1 entscheidet die Richtung; der M1 entscheidet den Moment. <b>Kein niedrigerer Timeframe kann aufheben, was der höhere entschieden hat</b> – er kann nur verfeinern, wo innerhalb dieser Entscheidung du einsteigst.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="liquidite">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">Structure × liquidité</span><span class="l-en">Structure × liquidity</span><span class="l-es">Estructura × liquidez</span><span class="l-de">Struktur × Liquidität</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Toutes les cassures ne portent pas la même conviction. Celle qui vient de prélever de la liquidité n'a pas le même poids que celle qui traverse un vide.</p>
+      <p class="ch-sub l-en">Not every break carries the same conviction. One that just harvested liquidity doesn't carry the same weight as one crossing an empty stretch.</p>
+      <p class="ch-sub l-es">No todas las rupturas llevan la misma convicción. La que acaba de retirar liquidez no pesa lo mismo que la que atraviesa un vacío.</p>
+      <p class="ch-sub l-de">Nicht jeder Bruch trägt dieselbe Überzeugung. Einer, der gerade Liquidität abgeholt hat, wiegt nicht so viel wie einer, der eine leere Strecke durchquert.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un BOS ou un CHOCH qui suit immédiatement un <strong>sweep</strong> (le prélèvement des stops accumulés au-delà d'un swing, d'un equal high/low) a une origine claire : la liquidité qui vient d'être prise fournit le carburant du mouvement qui casse la structure. C'est exactement la séquence que <em>PO3 / AMD</em> encode : sweep, puis CISD/MSS, puis FVG. Le module <em>Liquidity Pools</em> détaille où se trouvent ces gisements ; ici, retiens seulement que <strong>la cassure qui suit un sweep se lit différemment de la cassure qui n'en suit aucun.</strong></p>
+      <p class="l-en">A BOS or CHOCH that immediately follows a <strong>sweep</strong> (the stops accumulated beyond a swing, an equal high/low, being taken) has a clear origin: the liquidity just taken supplies the fuel for the move that breaks structure. That's exactly the sequence <em>PO3 / AMD</em> encodes: sweep, then CISD/MSS, then FVG. The <em>Liquidity Pools</em> module details where these deposits sit; for now, hold onto this: <strong>a break that follows a sweep reads differently from one that follows none.</strong></p>
+      <p class="l-es">Un BOS o un CHOCH que sigue inmediatamente a un <strong>sweep</strong> —la retirada de los stops acumulados más allá de un swing, de un equal high/low— tiene un origen claro: la liquidez recién tomada aporta el combustible del movimiento que rompe la estructura. Es exactamente la secuencia que codifica <em>PO3 / AMD</em>: sweep, luego CISD/MSS, luego FVG. El módulo <em>Liquidity Pools</em> detalla dónde están esos yacimientos; aquí quédate solo con esto: <strong>la ruptura que sigue a un sweep se lee distinto de la que no sigue a ninguno.</strong></p>
+      <p class="l-de">Ein BOS oder CHOCH, der direkt auf einen <strong>Sweep</strong> folgt – das Abholen der Stops, die jenseits eines Swings oder eines Equal High/Low angesammelt waren —, hat einen klaren Ursprung: Die gerade genommene Liquidität liefert den Treibstoff für die Bewegung, die die Struktur bricht. Das ist genau die Sequenz, die <em>PO3 / AMD</em> kodiert: Sweep, dann CISD/MSS, dann FVG. Das Modul <em>Liquidity Pools</em> beschreibt, wo diese Vorkommen liegen; merk dir hier nur: <strong>Ein Bruch, der auf einen Sweep folgt, liest sich anders als einer ohne Sweep.</strong></p>
+      <p class="l-fr">Une cassure sans sweep préalable (le prix casse simplement parce qu'il avançait déjà, sans avoir prélevé de liquidité identifiable juste avant) n'est pas nulle, mais elle n'a pas la même origine mécanique. Elle mérite une confirmation supplémentaire (displacement franc, confluence d'un autre timeframe) avant d'être traitée avec la même confiance qu'une cassure née d'un sweep.</p>
+      <p class="l-en">A break with no prior sweep (price simply breaks because it was already advancing, without having harvested any identifiable liquidity right before) isn't worthless, but it doesn't share the same mechanical origin. It deserves extra confirmation (clean displacement, another timeframe's confluence) before being treated with the same confidence as a break born from a sweep.</p>
+      <p class="l-es">Una ruptura sin sweep previo —el precio rompe simplemente porque ya avanzaba, sin haber retirado liquidez identificable justo antes— no carece de valor, pero no tiene el mismo origen mecánico. Merece una confirmación adicional (displacement claro, confluencia de otro timeframe) antes de tratarla con la misma confianza que una ruptura nacida de un sweep.</p>
+      <p class="l-de">Ein Bruch ohne vorherigen Sweep – der Preis bricht einfach, weil er ohnehin schon vorankam, ohne unmittelbar davor erkennbare Liquidität abgeholt zu haben – ist nicht wertlos, hat aber nicht denselben mechanischen Ursprung. Er verdient eine zusätzliche Bestätigung (klares Displacement, Konfluenz eines anderen Timeframes), bevor du ihm dasselbe Vertrauen schenkst wie einem Bruch, der aus einem Sweep entstand.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="ms-sweep"></div>
+      <figcaption>
+        <span class="l-fr">Même issue (une structure cassée), deux origines mécaniques différentes. <b>Ce n'est pas la cassure elle-même qui porte l'information la plus utile, c'est ce qui l'a précédée.</b></span>
+        <span class="l-en">Same outcome (a broken structure), two different mechanical origins. <b>It isn't the break itself that carries the most useful information, it's what came before it.</b></span>
+        <span class="l-es">Mismo resultado —una estructura rota—, dos orígenes mecánicos distintos. <b>No es la ruptura en sí la que lleva la información más útil, sino lo que la precedió.</b></span>
+        <span class="l-de">Gleiches Ergebnis – eine gebrochene Struktur —, zwei verschiedene mechanische Ursprünge. <b>Nicht der Bruch selbst trägt die nützlichste Information, sondern das, was ihm vorausging.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">La structure se lit à l'œil : GexDash ne la trace pas à ta place. Marque le dernier creux ou le dernier sommet qui compte avec une ligne horizontale (le crayon du Chart, puis la touche H), et garde les niveaux affichés. Un CHOCH qui se produit au contact d'un mur, du Flip ou d'une zone Ultimate a une raison de plus d'être pris au sérieux.</hub-t><hub-t class="l-en">Structure is read by eye: GexDash does not draw it for you. Mark the last low or high that matters with a horizontal line (the Chart's pencil, then the H key), and keep the levels displayed. A CHOCH that happens on contact with a wall, the Flip or an Ultimate zone has one more reason to be taken seriously.</hub-t><hub-t class="l-es">La estructura se lee a ojo: GexDash no la traza por ti. Marca el último mínimo o máximo que importa con una línea horizontal (el lápiz del Chart y luego la tecla H) y deja los niveles visibles. Un CHOCH que ocurre al contacto con un muro, el Flip o una zona Ultimate tiene una razón más para tomarse en serio.</hub-t><hub-t class="l-de">Struktur liest du mit dem Auge: GexDash zeichnet sie nicht für dich ein. Markiere das letzte relevante Tief oder Hoch mit einer horizontalen Linie (der Stift des Charts, dann die Taste H) und lass die Level eingeblendet. Ein CHOCH, der im Kontakt mit einer Wall, dem Flip oder einer Ultimate-Zone entsteht, hat einen Grund mehr, ernst genommen zu werden.</hub-t></p></aside></div>
+</section>
+<section id="playbook">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">Playbook : trois scénarios</span><span class="l-en">Playbook: three scenarios</span><span class="l-es">Playbook: tres escenarios</span><span class="l-de">Playbook – drei Szenarien</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">La théorie devient utile quand elle se reconnaît en temps réel. Trois lectures de structure, décortiquées.</p>
+      <p class="ch-sub l-en">Theory becomes useful once it's recognised in real time. Three structure reads, taken apart.</p>
+      <p class="ch-sub l-es">La teoría se vuelve útil cuando se reconoce en tiempo real. Tres lecturas de estructura, desmenuzadas.</p>
+      <p class="ch-sub l-de">Theorie wird nützlich, wenn du sie in Echtzeit erkennst. Drei Strukturlesungen, auseinandergenommen.</p>
+    </div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">1 · BOS de continuation</span><span class="l-en">1 · Continuation BOS</span><span class="l-es">1 · BOS de continuación</span><span class="l-de">1 · Fortsetzungs-BOS</span></h5>
+        <ul>
+          <li class="l-fr">H1 en tendance haussière propre, plus hauts et plus bas croissants intacts.</li>
+          <li class="l-fr">M5 forme un retracement interne, puis clôture au-dessus du dernier swing interne : BOS interne, dans le sens du H1.</li>
+          <li class="l-fr">Entrée sur le retest du niveau cassé, stop sous le swing qui vient de se former.</li>
+          <li class="l-fr"><strong>Lecture</strong> : aucun CHOCH nécessaire ici. La structure ne fait que continuer, à deux échelles alignées.</li>
+          <li class="l-en">H1 in a clean uptrend, higher highs and higher lows still intact.</li>
+          <li class="l-en">M5 forms an internal retracement, then closes above the last internal swing: internal BOS, with H1.</li>
+          <li class="l-en">Entry on the retest of the broken level, stop below the swing that just formed.</li>
+          <li class="l-en"><strong>Read</strong>: no CHOCH needed here. Structure is simply continuing, two aligned scales.</li>
+          <li class="l-es">H1 en tendencia alcista limpia, con máximos y mínimos crecientes intactos.</li>
+          <li class="l-es">M5 forma un retroceso interno y luego cierra por encima del último swing interno: BOS interno, a favor del H1.</li>
+          <li class="l-es">Entrada en el retest del nivel roto, stop bajo el swing que acaba de formarse.</li>
+          <li class="l-es"><strong>Lectura</strong>: aquí no hace falta ningún CHOCH: la estructura simplemente continúa, con dos escalas alineadas.</li>
+          <li class="l-de">H1 in sauberem Aufwärtstrend, höhere Hochs und höhere Tiefs noch intakt.</li>
+          <li class="l-de">M5 bildet einen internen Rücklauf und schließt dann über dem letzten internen Swing – interner BOS, mit dem H1.</li>
+          <li class="l-de">Einstieg auf dem Retest des gebrochenen Levels, Stop unter dem Swing, der sich gerade gebildet hat.</li>
+          <li class="l-de"><strong>Lesart</strong>: Hier braucht es keinen CHOCH – die Struktur läuft einfach weiter, in zwei gleichgerichteten Skalen.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h5><span class="l-fr">2 · CHOCH de retournement</span><span class="l-en">2 · Reversal CHOCH</span><span class="l-es">2 · CHOCH de giro</span><span class="l-de">2 · Umkehr-CHOCH</span></h5>
+        <ul>
+          <li class="l-fr">H1 en range étroit, sweep net du côté haut (BSL) dans la killzone.</li>
+          <li class="l-fr">M5 clôture sous le dernier higher low en displacement, laisse un FVG dans le sens baissier : CHOCH confirmé, pas un simple test.</li>
+          <li class="l-fr">Entrée au retest du FVG, stop au-dessus de l'extrême du sweep.</li>
+          <li class="l-fr"><strong>Lecture</strong> : sweep + CHOCH + FVG réunis, la séquence complète, pas un fragment isolé.</li>
+          <li class="l-en">H1 in a tight range, clean sweep of the top side (BSL) inside the killzone.</li>
+          <li class="l-en">M5 closes below the last higher low with displacement, leaves a bearish FVG: confirmed CHOCH, not a simple test.</li>
+          <li class="l-en">Entry on the FVG retest, stop above the sweep's extreme.</li>
+          <li class="l-en"><strong>Read</strong>: sweep + CHOCH + FVG together, the full sequence, not an isolated fragment.</li>
+          <li class="l-es">H1 en rango estrecho, sweep limpio del lado superior (BSL) dentro de la killzone.</li>
+          <li class="l-es">M5 cierra por debajo del último higher low con displacement y deja un FVG bajista: CHOCH confirmado, no un simple test.</li>
+          <li class="l-es">Entrada en el retest del FVG, stop por encima del extremo del sweep.</li>
+          <li class="l-es"><strong>Lectura</strong>: sweep + CHOCH + FVG juntos: la secuencia completa, no un fragmento aislado.</li>
+          <li class="l-de">H1 in enger Range, sauberer Sweep der Oberseite (BSL) innerhalb der Killzone.</li>
+          <li class="l-de">M5 schließt mit Displacement unter dem letzten Higher Low und hinterlässt ein bärisches FVG – CHOCH bestätigt, kein einfacher Test.</li>
+          <li class="l-de">Einstieg beim Retest des FVG, Stop über dem Extrem des Sweeps.</li>
+          <li class="l-de"><strong>Lesart</strong>: Sweep + CHOCH + FVG zusammen – die komplette Sequenz, kein isoliertes Fragment.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">3 · Le piège de structure</span><span class="l-en">3 · The structure trap</span><span class="l-es">3 · La trampa de estructura</span><span class="l-de">3 · Die Strukturfalle</span></span>
+      <p class="l-fr">M1 clôture sous un plus bas (l'air d'un CHOCH), mais sans sweep préalable, sans displacement, sans FVG, et à contre-sens d'un H1 clairement haussier. C'est de la structure interne normale à l'intérieur d'un retracement, pas un retournement. Le traiter comme un CHOCH revient à shorter le milieu d'une tendance haussière intacte : l'erreur la plus fréquente de ce chapitre.</p>
+      <p class="l-en">M1 closes below a low (looks like a CHOCH), but with no prior sweep, no displacement, no FVG, and against a clearly bullish H1. That's normal internal structure inside a retracement, not a reversal. Treating it as a CHOCH means shorting the middle of an intact uptrend: the most common mistake in this chapter.</p>
+      <p class="l-es">M1 cierra por debajo de un mínimo —parece un CHOCH—, pero sin sweep previo, sin displacement, sin FVG y a contracorriente de un H1 claramente alcista. Es estructura interna normal dentro de un retroceso, no un giro. Tratarlo como un CHOCH equivale a operar en corto en mitad de una tendencia alcista intacta: el error más frecuente de este capítulo.</p>
+      <p class="l-de">M1 schließt unter einem Tief – sieht aus wie ein CHOCH —, aber ohne vorherigen Sweep, ohne Displacement, ohne FVG und gegen einen klar bullischen H1. Das ist normale interne Struktur innerhalb eines Rücklaufs, keine Umkehr. Ihn als CHOCH zu behandeln, heißt, mitten in einem intakten Aufwärtstrend zu shorten – der häufigste Fehler dieses Kapitels.</p>
+    </div>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Cinq principes de lecture. Aucun ne trade : tous protègent contre le fait de voir une cassure là où il n'y en a pas.</p>
+      <p class="ch-sub l-en">Five reading principles. None of them trades: all of them guard against seeing a break where there isn't one.</p>
+      <p class="ch-sub l-es">Cinco principios de lectura. Ninguno opera: todos protegen contra ver una ruptura donde no la hay.</p>
+      <p class="ch-sub l-de">Fünf Leseprinzipien. Keines tradet – alle schützen davor, einen Bruch zu sehen, wo keiner ist.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">Le close décide, jamais la mèche</hub-t><hub-t class="l-en">The close decides, never the wick</hub-t><hub-t class="l-es">Decide el cierre, nunca la mecha</hub-t><hub-t class="l-de">Der Schlusskurs entscheidet, nie der Docht</hub-t></h4><p><hub-t class="l-fr">Une mèche qui dépasse un niveau puis revient n'a rien cassé : elle a testé et échoué. Confondre les deux invente des BOS et des CHOCH qui n'existent pas.</hub-t><hub-t class="l-en">A wick that pokes past a level and comes back broke nothing: it tested and failed. Confusing the two invents BOS and CHOCH that don't exist.</hub-t><hub-t class="l-es">Una mecha que supera un nivel y vuelve no ha roto nada: ha testeado y ha fallado. Confundir ambos casos inventa BOS y CHOCH que no existen.</hub-t><hub-t class="l-de">Ein Docht, der über ein Level hinausragt und zurückkommt, hat nichts gebrochen – er hat getestet und ist gescheitert. Beides zu verwechseln erfindet BOS und CHOCH, die es nicht gibt.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">CHOCH et MSS : un événement, deux noms</hub-t><hub-t class="l-en">CHOCH and MSS: one event, two names</hub-t><hub-t class="l-es">CHOCH y MSS: un evento, dos nombres</hub-t><hub-t class="l-de">CHOCH und MSS: ein Ereignis, zwei Namen</hub-t></h4><p><hub-t class="l-fr">Le CISD les précède souvent. Quand une autre source emploie un mot différent, vérifie le mécanisme, pas l'étiquette.</hub-t><hub-t class="l-en">CISD often comes before them. When another source uses a different word, check the mechanism, not the label.</hub-t><hub-t class="l-es">El CISD suele precederlos. Cuando otra fuente use una palabra distinta, verifica el mecanismo, no la etiqueta.</hub-t><hub-t class="l-de">Der CISD geht ihnen oft voraus. Verwendet eine andere Quelle ein anderes Wort, prüfe den Mechanismus, nicht das Etikett.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un CHOCH bas timeframe ne casse jamais un biais haut timeframe</hub-t><hub-t class="l-en">A low-timeframe CHOCH never breaks a higher-timeframe bias</hub-t><hub-t class="l-es">Un CHOCH de timeframe bajo nunca rompe un sesgo de timeframe alto</hub-t><hub-t class="l-de">Ein CHOCH im niedrigen Timeframe bricht nie einen Bias im höheren Timeframe</hub-t></h4><p><hub-t class="l-fr">S'il va contre le H1, c'est de la structure interne normale, pas un retournement. Le sens du trade se décide en haut ; le moment se décide en bas.</hub-t><hub-t class="l-en">If it goes against H1, it's normal internal structure, not a reversal. Direction is decided up top; timing is decided down below.</hub-t><hub-t class="l-es">Si va contra el H1, es estructura interna normal, no un giro. El sentido del trade se decide arriba; el momento se decide abajo.</hub-t><hub-t class="l-de">Läuft er gegen den H1, ist es normale interne Struktur – keine Umkehr. Die Richtung des Trades wird oben entschieden; der Zeitpunkt unten.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Une cassure née d'un sweep pèse plus qu'une cassure née de rien</hub-t><hub-t class="l-en">A break born from a sweep outweighs a break born from nothing</hub-t><hub-t class="l-es">Una ruptura nacida de un sweep pesa más que una nacida de la nada</hub-t><hub-t class="l-de">Ein Bruch nach einem Sweep wiegt mehr als ein Bruch aus dem Nichts</hub-t></h4><p><hub-t class="l-fr">Sweep → CHOCH/MSS → FVG est la séquence à chercher en priorité. Sans le sweep, exige une confirmation supplémentaire avant d'agir.</hub-t><hub-t class="l-en">Sweep → CHOCH/MSS → FVG is the sequence to look for first. Without the sweep, demand extra confirmation before acting.</hub-t><hub-t class="l-es">Sweep → CHOCH/MSS → FVG es la secuencia que hay que buscar primero. Sin el sweep, exige una confirmación adicional antes de actuar.</hub-t><hub-t class="l-de">Sweep → CHOCH/MSS → FVG ist die Sequenz, nach der du zuerst suchst. Ohne den Sweep verlange eine zusätzliche Bestätigung, bevor du handelst.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un swing n'existe que confirmé, jamais en formation</hub-t><hub-t class="l-en">A swing only exists confirmed, never while forming</hub-t><hub-t class="l-es">Un swing solo existe confirmado, nunca mientras se forma</hub-t><hub-t class="l-de">Ein Swing existiert nur bestätigt, nie während er sich bildet</hub-t></h4><p><hub-t class="l-fr">Au moment où un pivot se dessine, tu ne sais pas encore que c'en est un. Attendre cette confirmation coûte quelques bougies ; l'anticiper coûte des trades entiers.</hub-t><hub-t class="l-en">At the moment a pivot is taking shape, you don't yet know it is one. Waiting for that confirmation costs a few candles; anticipating it costs whole trades.</hub-t><hub-t class="l-es">En el momento en que se dibuja un pivote, todavía no sabes que lo es. Esperar esa confirmación cuesta unas pocas velas; anticiparla cuesta trades enteros.</hub-t><hub-t class="l-de">In dem Moment, in dem sich ein Pivot abzeichnet, weißt du noch nicht, dass es einer ist. Das Warten auf diese Bestätigung kostet ein paar Kerzen; sie vorwegzunehmen kostet ganze Trades.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Ce module enseigne un <strong>vocabulaire de structure, pas un système de trading</strong>. Reconnaître un BOS ou un CHOCH ne dit ni combien risquer, ni où placer un stop précis : c'est le rôle des modules qui appliquent cette lecture à un contexte d'exécution (<em>FVG &amp; iFVG</em>, <em>Rejection Blocks</em>, <em>Footprint Execution ICT</em>). Un cadre correct produit quand même des séries perdantes.</p>
+      <p class="l-en">This module teaches a <strong>structure vocabulary, not a trading system</strong>. Recognising a BOS or a CHOCH tells you neither how much to risk nor precisely where to place a stop: that's the job of the modules that apply this read to an execution context (<em>FVG &amp; iFVG</em>, <em>Rejection Blocks</em>, <em>Footprint Execution ICT</em>). A sound framework still produces losing streaks.</p>
+      <p class="l-es">Este módulo enseña un <strong>vocabulario de estructura, no un sistema de trading</strong>. Reconocer un BOS o un CHOCH no te dice cuánto arriesgar ni dónde colocar un stop concreto: ese es el papel de los módulos que aplican esta lectura a un contexto de ejecución (<em>FVG &amp; iFVG</em>, <em>Rejection Blocks</em>, <em>Footprint Execution ICT</em>). Un marco correcto produce igualmente rachas perdedoras.</p>
+      <p class="l-de">Dieses Modul lehrt ein <strong>Strukturvokabular, kein Trading-System</strong>. Einen BOS oder CHOCH zu erkennen sagt dir weder, wie viel du riskieren, noch, wo genau du einen Stop setzen sollst – das ist Aufgabe der Module, die diese Lesart auf einen Ausführungskontext anwenden (<em>FVG &amp; iFVG</em>, <em>Rejection Blocks</em>, <em>Footprint Execution ICT</em>). Ein solider Rahmen produziert trotzdem Verlustserien.</p>
+    </div>
+  </div>
+</section>
+</body></html>

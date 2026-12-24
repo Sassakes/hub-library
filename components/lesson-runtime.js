@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { mountFilm } from "@/lib/film-player";
 import { fitFigure } from "@/lib/fit-text";
 import { glossaryTips } from "@/lib/tips";
 
@@ -31,16 +32,24 @@ export function LessonRuntime({ slug, chapters }) {
       },
       { threshold: 0.2 }
     );
-    scenes.forEach((s) => io.observe(s));
+    // Plus bas que l'écran : la figure attend, vide, qu'on y arrive. Déjà visible : elle reste.
+    for (const s of scenes) {
+      if (s.getBoundingClientRect().top > window.innerHeight) s.classList.add("arm");
+      io.observe(s);
+    }
     off.push(() => io.disconnect());
     on(root, "click", (e) => {
       const b = e.target.closest?.(".replay");
       const scene = b?.closest(".anim-scene") || b?.closest(".figure");
       if (!scene) return;
+      scene.classList.add("arm");
       scene.classList.remove("play");
       void scene.offsetWidth;
       scene.classList.add("play");
     });
+
+    // ── Les films de chapitre ──
+    for (const el of root.querySelectorAll(".film-in")) off.push(mountFilm(el, JSON.parse(el.dataset.mount)));
 
     // ── Figures et tableaux : réglés à la largeur de l'écran, puis à chaque rotation ──
     // Ce qui déborde défile de côté : un fondu le dit, et le clavier y accède.
@@ -226,7 +235,7 @@ export function GlossaryFilter({ t }) {
   const [q, setQ] = useState("");
   const [none, setNone] = useState(false);
   useEffect(() => {
-    const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f\u2060]/g, "").toLowerCase();
     const w = fold(q.trim());
     let shown = 0;
     document.querySelectorAll(".lesson .chapter").forEach((sec) => {

@@ -1,0 +1,344 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Le film qui ouvre une leçon : le module sort du noir de la page, sans cadre.
+   Ses étapes se lisent dessous ; un filet se remplit pendant que chacune passe.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.film {
+  position: relative;
+  max-width: calc(var(--w) + 2 * var(--gut));
+  margin: 0 auto clamp(40px, 5vw, 64px);
+  padding-inline: max(var(--gut), env(safe-area-inset-left)) max(var(--gut), env(safe-area-inset-right));
+}
+/* Le film et ses quatre étapes tiennent ensemble dans la fenêtre. */
+.film-view {
+  position: relative;
+  --fw: max(min(100% + 2 * var(--gut), (100svh - 236px) * 16 / 9), min(100% + 2 * var(--gut), 720px));
+  width: var(--fw);
+  /* centré par la marge : un `transform` isolerait le mélange ci-dessous */
+  margin-left: calc((100% - var(--fw)) / 2);
+}
+.film-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  /* le noir du film rejoint celui de la page, et laisse passer sa lueur */
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.film-box :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-box video {
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.film.live .film-box video {
+  opacity: 1;
+}
+.film-btn {
+  position: absolute;
+  right: var(--gut);
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.72);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.2s var(--ease),
+    background-color 0.18s var(--ease);
+}
+.film-btn svg,
+.lesson .film-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.film-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.film-btn .i-pause,
+.film.playing .film-btn .i-play {
+  display: none;
+}
+.film.playing .film-btn .i-pause {
+  display: block;
+}
+.film:not(.playing) .film-btn,
+.film-btn:focus-visible {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .film-view:hover .film-btn {
+    opacity: 1;
+  }
+  .film-btn:hover {
+    background: rgba(60, 54, 92, 0.9);
+  }
+}
+@media (hover: none) {
+  .film-btn {
+    opacity: 0.8;
+  }
+}
+
+.film-steps {
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.film-steps button {
+  counter-increment: s;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 16px 0 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+.film-steps button::before,
+.film-steps button::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.film-steps button::after {
+  background: var(--light);
+  transform: scaleX(var(--k, 0));
+  transform-origin: 0 0;
+}
+.film.live .film-steps li:not(.on) button {
+  color: var(--text-3);
+}
+.film-steps .on button {
+  color: var(--text);
+}
+@media (hover: hover) {
+  .film.live .film-steps li:not(.on) button:hover {
+    color: var(--text-2);
+  }
+}
+
+@media (max-width: 860px) {
+  .film-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+  }
+}
+@media (max-width: 620px) {
+  .film {
+    margin-bottom: 32px;
+  }
+  .film-view {
+    --fw: calc(100% + 2 * var(--gut));
+  }
+  .film-box {
+    aspect-ratio: 4 / 5;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 92%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 92%, transparent);
+    -webkit-mask-composite: initial;
+    mask-composite: initial;
+  }
+  .film-btn {
+    right: calc(var(--gut) - 8px);
+    bottom: 2px;
+    width: 40px;
+    height: 40px;
+  }
+  .film-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .film-steps button {
+    min-height: 44px;
+    padding: 12px 0 12px 16px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  /* sur une colonne, le filet passe à gauche et se remplit vers le bas */
+  .film-steps button::before,
+  .film-steps button::after {
+    inset: 12px auto 12px 0;
+    width: 2px;
+    height: auto;
+  }
+  .film-steps button::after {
+    transform: scaleY(var(--k, 0));
+  }
+}
+/* téléphone couché : le film tient dans l'écran */
+@media (max-height: 500px) and (min-width: 621px) {
+  .film-view {
+    --fw: min(100% + 2 * var(--gut), 86svh * 16 / 9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-box video {
+    transition: none;
+  }
+}
+
+/* ── Un film dans un chapitre ───────────────────────────────────────────── */
+
+.lesson .film-in {
+  max-width: none;
+  margin: 30px 0 0;
+  padding: 0;
+}
+.film-in .film-view {
+  --fw: 100%;
+}
+.lesson .film-more {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--text-3);
+}
+.lesson .film-more a {
+  margin-left: 10px;
+}
+@media (max-width: 620px) {
+  .film-in .film-view {
+    --fw: calc(100% + 2 * var(--gut));
+  }
+}
+
+/* ── L'aperçu : un parcours sur l'accueil, la leçon suivante en fin de page ── */
+
+.tf {
+  position: relative;
+  isolation: isolate;
+  margin: 18px -10px 0;
+  /* le noir du film se fond dans celui de la page */
+  background: var(--bg);
+}
+.tf-view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.tf-view :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tf-view video {
+  opacity: 0;
+}
+.tf.live .tf-view video {
+  opacity: 1;
+  transition: opacity 0.35s var(--ease);
+}
+.tf-view img.in {
+  z-index: 1;
+}
+.tf > a {
+  position: absolute;
+  inset: 0;
+}
+.tf .film-btn {
+  right: 14px;
+  bottom: 12px;
+  width: 32px;
+  height: 32px;
+}
+.tf .film-btn::after {
+  inset: -8px;
+}
+.tf.playing .film-btn .i-play {
+  display: none;
+}
+.tf.playing .film-btn .i-pause {
+  display: block;
+}
+.tf:not(.playing) .film-btn {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .tf:hover .film-btn {
+    opacity: 1;
+  }
+}
+/* En fin de leçon : la suivante à gauche, son film à droite. */
+.fin-in:has(.tf) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: center;
+  gap: 32px 48px;
+}
+.fin-in .tf {
+  margin-block: -12px;
+  /* ici la page a sa lueur : c'est avec elle que le film se mélange */
+  isolation: auto;
+  background: none;
+}
+/* Tablette debout : le parcours à gauche, son film à droite. */
+@media (min-width: 621px) and (max-width: 860px) {
+  .track > header:has(.tf) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    align-items: center;
+    gap: 32px;
+  }
+  .tf {
+    margin-block: 0;
+  }
+  .fin-in:has(.tf) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 24px 32px;
+  }
+}
+@media (max-width: 620px) {
+  .tf {
+    margin: 14px calc(-1 * var(--gut)) -8px;
+  }
+  .tf .film-btn {
+    right: 10px;
+    bottom: 6px;
+  }
+  .fin-in:has(.tf) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* sur un téléphone, le film ouvre la suite */
+  .fin-in .tf {
+    order: -1;
+    margin: -20px calc(-1 * var(--gut)) 12px;
+  }
+}

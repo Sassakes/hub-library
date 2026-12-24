@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Liquidity Pools : buyside &amp; sellside" data-title-en="Liquidity Pools: buyside &amp; sellside" data-title-es="Liquidity Pools: buyside &amp; sellside" data-title-de="Liquidity Pools: Buyside &amp; Sellside"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidity Pools : buyside &amp; sellside</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--gold)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.red{border-color:rgba(239,83,80,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.red h5{color:var(--red)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.red li::before{background:var(--red)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.glhint{font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;margin:22px 0 0;max-width:none}
+.glhint u{text-decoration:none;border-bottom:1px dotted rgba(240,185,11,.85);color:var(--txt-2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">ICT · Liquidité · tous instruments</span><span class="l-en">ICT · Liquidity · all instruments</span><span class="l-es">ICT · Liquidez · todos los instrumentos</span><span class="l-de">ICT · Liquidität · alle Instrumente</span></div>
+    <h1 class="l-fr">Le marché ne vise pas des niveaux.<br>Il vise <span class="t">du carburant</span>.</h1>
+    <h1 class="l-en">The market doesn't aim at levels.<br>It aims at <span class="t">fuel</span>.</h1>
+    <h1 class="l-es">El mercado no apunta a niveles.<br>Apunta a <span class="t">combustible</span>.</h1>
+    <h1 class="l-de">Der Markt zielt nicht auf Level.<br>Er zielt auf <span class="t">Treibstoff</span>.</h1>
+    <p class="lead l-fr">PO3 / AMD, Rejection Blocks, FVG &amp; iFVG, Footprint Execution ICT : tous emploient <strong>BSL</strong> et <strong>SSL</strong> comme si tu les connaissais déjà. Aucun ne les définit. Ce module pose ce vocabulaire (buyside, sellside, gisements, sweep, draw on liquidity) et referme la boucle que <em>Market Structure : BOS &amp; CHOCH</em> avait laissée ouverte sur la cassure née d'un sweep. <em>Breakout Mastery 2</em> applique déjà tout ceci au footprint, niveau par niveau ; ce module ne le refait pas, il donne les fondations qu'il utilise en silence.</p>
+    <p class="lead l-en">PO3 / AMD, Rejection Blocks, FVG &amp; iFVG, Footprint Execution ICT: all of them use <strong>BSL</strong> and <strong>SSL</strong> as if you already knew them. None defines them. This module lays down that vocabulary (buyside, sellside, deposits, sweep, draw on liquidity) and closes the loop <em>Market Structure: BOS &amp; CHOCH</em> left open on breaks born from a sweep. <em>Breakout Mastery 2</em> already applies all of this at the footprint level, level by level; this module doesn't redo that work, it gives the foundations it quietly assumes.</p>
+    <p class="lead l-es">PO3 / AMD, Rejection Blocks, FVG &amp; iFVG, Footprint Execution ICT: todos usan <strong>BSL</strong> y <strong>SSL</strong> como si ya los conocieras. Ninguno los define. Este módulo fija ese vocabulario —buyside, sellside, yacimientos, sweep, draw on liquidity— y cierra el círculo que <em>Market Structure: BOS &amp; CHOCH</em> dejó abierto sobre la ruptura nacida de un sweep. <em>Breakout Mastery 2</em> ya aplica todo esto al footprint, nivel por nivel; este módulo no lo repite, aporta los cimientos que ese usa en silencio.</p>
+    <p class="lead l-de">PO3 / AMD, Rejection Blocks, FVG &amp; iFVG, Footprint Execution ICT – alle verwenden <strong>BSL</strong> und <strong>SSL</strong>, als kenntest du sie schon. Keines definiert sie. Dieses Modul legt dieses Vokabular fest – Buyside, Sellside, Vorkommen, Sweep, Draw on Liquidity – und schließt den Kreis, den <em>Market Structure: BOS &amp; CHOCH</em> beim Bruch nach einem Sweep offen gelassen hat. <em>Breakout Mastery 2</em> wendet all das bereits auf das Footprint an, Level für Level; dieses Modul wiederholt das nicht, es liefert die Grundlagen, die jenes stillschweigend voraussetzt.</p>
+    <div class="hero-tags">
+      <span class="tag">BSL / SSL</span>
+      <span class="tag">EQUAL HIGHS/LOWS</span>
+      <span class="tag">TRENDLINE LIQUIDITY</span>
+      <span class="tag">SWEEP</span>
+      <span class="tag">DRAW ON LIQUIDITY</span>
+    </div>
+      <p class="glhint l-fr">Les sigles en <u>pointillé doré</u> livrent leur définition au survol, ou au tap sur mobile.</p>
+      <p class="glhint l-en">Acronyms with a <u>dotted gold underline</u> reveal their meaning on hover, or tap on mobile.</p>
+      <p class="glhint l-es">Las siglas con <u>subrayado dorado punteado</u> muestran su definición al pasar el cursor, o al tocar en el móvil.</p>
+      <p class="glhint l-de">Kürzel mit <u>gepunkteter goldener Unterstreichung</u> zeigen ihre Definition beim Darüberfahren – oder per Tipp auf dem Handy.</p>
+  </div>
+</header>
+<section id="aimant">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Pourquoi la liquidité est la destination</span><span class="l-en">Why liquidity is the destination</span><span class="l-es">Por qué la liquidez es el destino</span><span class="l-de">Warum Liquidität das Ziel ist</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le prix ne va pas vers une zone parce qu'elle est jolie sur un graphique. Il y va parce que des ordres y attendent.</p>
+      <p class="ch-sub l-en">Price doesn't go toward a zone because it looks clean on a chart. It goes there because orders are waiting.</p>
+      <p class="ch-sub l-es">El precio no va hacia una zona porque se vea bonita en el gráfico. Va porque allí hay órdenes esperando.</p>
+      <p class="ch-sub l-de">Der Preis läuft nicht in eine Zone, weil sie im Chart schön aussieht. Er läuft dorthin, weil dort Orders warten.</p>
+    </div>
+    <div>
+      <p class="l-fr">Chaque swing high, chaque swing low, chaque plus haut de la veille héberge des ordres <strong>au repos</strong> : des stops de breakout qui attendent une cassure, des stops de protection posés par ceux qui ont pris position dans l'autre sens. Ce ne sont pas des lignes : ce sont des piles d'ordres réels, exécutables, qui grossissent tant que le niveau n'est pas touché. Le prix va volontiers vers les piles les plus grosses et les plus visibles, parce qu'un participant de taille (celui qui doit remplir une position importante) trouve là la contrepartie dont il a besoin.</p>
+      <p class="l-en">Every swing high, every swing low, every prior day's high hosts <strong>resting</strong> orders: breakout stops waiting for a break, protective stops placed by whoever is positioned the other way. These aren't lines: they're real, fillable order stacks that keep growing as long as the level goes untouched. Price readily goes for the biggest, most visible stacks, because a size participant (one who needs to fill a large position) finds the counterparty they need right there.</p>
+      <p class="l-es">Cada swing high, cada swing low, cada máximo del día anterior alberga órdenes <strong>en reposo</strong>: stops de breakout que esperan una ruptura, stops de protección colocados por quienes están posicionados en el otro sentido. No son líneas: son pilas de órdenes reales, ejecutables, que crecen mientras el nivel no se toque. El precio va con facilidad hacia las pilas más grandes y visibles, porque un participante de tamaño —el que necesita llenar una posición grande— encuentra ahí la contrapartida que necesita.</p>
+      <p class="l-de">Jedes Swing High, jedes Swing Low, jedes Hoch des Vortags beherbergt <strong>ruhende</strong> Orders: Breakout-Stops, die auf einen Bruch warten, und Schutz-Stops derer, die in die Gegenrichtung positioniert sind. Das sind keine Linien – es sind Stapel echter, ausführbarer Orders, die wachsen, solange das Level unberührt bleibt. Der Preis läuft gern die größten, sichtbarsten Stapel an, weil ein großer Marktteilnehmer – einer, der eine große Position füllen muss – dort die Gegenpartei findet, die er braucht.</p>
+      <p class="l-fr">C'est le renversement mental que ce module demande : un support ne « tient » pas parce que c'est un joli chiffre rond ou un ancien plus bas. Il tient (ou casse) selon qu'il reste ou non de la liquidité à défendre à cet endroit, et selon qui a intérêt à la consommer maintenant.</p>
+      <p class="l-en">That's the mental flip this module asks for: support doesn't "hold" because it's a clean round number or an old low. It holds (or breaks) depending on whether there's still liquidity worth defending there, and on who benefits from consuming it right now.</p>
+      <p class="l-es">Ese es el giro mental que pide este módulo: un soporte no «aguanta» porque sea un número redondo bonito o un mínimo antiguo. Aguanta —o se rompe— según quede o no liquidez que defender en ese punto, y según a quién le convenga consumirla ahora mismo.</p>
+      <p class="l-de">Das ist die mentale Umkehr, die dieses Modul verlangt: Ein Support „hält“ nicht, weil er eine schöne runde Zahl oder ein altes Tief ist. Er hält – oder bricht —, je nachdem, ob dort noch Liquidität zu verteidigen ist und wem es jetzt nützt, sie zu verbrauchen.</p>
+    </div>
+  </div>
+</section>
+<section id="bsl-ssl">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2>BSL / SSL</h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Deux abréviations que tu croiseras partout.</p>
+      <p class="ch-sub l-en">Two abbreviations you will meet everywhere.</p>
+      <p class="ch-sub l-es">Dos abreviaturas que encontrarás por todas partes.</p>
+      <p class="ch-sub l-de">Zwei Abkürzungen, die dir überall begegnen.</p>
+    </div>
+    <div>
+      <p class="l-fr">Au-dessus de tout swing high pertinent repose la <strong>BSL</strong>, <em>buyside liquidity</em> : les stops d'achat des breakout traders qui espèrent une cassure haussière, plus les stops de protection des vendeurs short positionnés en dessous. Tous ces ordres sont des <strong>ordres d'achat</strong>, posés au-dessus du prix actuel. Sous tout swing low pertinent repose la <strong>SSL</strong>, <em>sellside liquidity</em> : le miroir exact, des ordres de vente, posés en dessous.</p>
+      <p class="l-en">Above every relevant swing high sits <strong>BSL</strong>, <em>buyside liquidity</em>: the buy-stops of breakout traders hoping for an upside break, plus the protective stops of short sellers positioned below. Every one of these is a <strong>buy order</strong>, resting above current price. Below every relevant swing low sits <strong>SSL</strong>, <em>sellside liquidity</em>: the exact mirror, sell orders, resting below.</p>
+      <p class="l-es">Por encima de todo swing high relevante reposa la <strong>BSL</strong>, <em>buyside liquidity</em>: los stops de compra de los breakout traders que esperan una ruptura alcista, más los stops de protección de los vendedores en corto posicionados por debajo. Todas esas órdenes son <strong>órdenes de compra</strong>, colocadas por encima del precio actual. Por debajo de todo swing low relevante reposa la <strong>SSL</strong>, <em>sellside liquidity</em>: el reflejo exacto, órdenes de venta, colocadas por debajo.</p>
+      <p class="l-de">Über jedem relevanten Swing High liegt die <strong>BSL</strong> – <em>Buyside Liquidity</em>: die Buy-Stops der Breakout-Trader, die auf einen Bruch nach oben hoffen, plus die Schutz-Stops der Short-Verkäufer, die darunter positioniert sind. Alle diese Orders sind <strong>Kauforders</strong>, platziert über dem aktuellen Preis. Unter jedem relevanten Swing Low liegt die <strong>SSL</strong> – <em>Sellside Liquidity</em>: das exakte Spiegelbild, Verkaufsorders, platziert darunter.</p>
+      <p class="l-fr">Le nom piège tout le monde au moins une fois : « buyside » ne veut pas dire « là où les acheteurs veulent acheter ». Ça veut dire « la liquidité que des ordres d'achat fournissent une fois déclenchés », et elle se trouve <em>au-dessus</em> du prix, pas en dessous. Retiens la position, pas l'intuition du mot.</p>
+      <p class="l-en">The name trips almost everyone up once: "buyside" doesn't mean "where buyers want to buy". It means "the liquidity buy orders supply once triggered", and it sits <em>above</em> price, not below. Remember the position, not the word's intuition.</p>
+      <p class="l-es">El nombre confunde a todo el mundo al menos una vez: «buyside» no significa «donde los compradores quieren comprar». Significa «la liquidez que aportan las órdenes de compra una vez activadas», y está <em>por encima</em> del precio, no por debajo. Quédate con la posición, no con la intuición de la palabra.</p>
+      <p class="l-de">Der Name führt fast jeden einmal in die Irre: „Buyside“ heißt nicht „dort, wo Käufer kaufen wollen“. Es heißt „die Liquidität, die Kauforders liefern, sobald sie ausgelöst werden“ – und sie liegt <em>über</em> dem Preis, nicht darunter. Merk dir die Position, nicht die Intuition des Wortes.</p>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Où tu as déjà vu ces mots</span><span class="l-en">Where you've already seen these words</span><span class="l-es">Dónde ya has visto estas palabras</span><span class="l-de">Wo du diese Wörter schon gesehen hast</span></span>
+      <p class="l-fr"><em>PO3 / AMD</em> les pose comme les deux bornes du range de manipulation. <em>Rejection Blocks</em> les cite comme la cible du sweep de la phase 1. <em>FVG &amp; iFVG</em>, <em>Footprint Execution ICT</em>, <em>Orderflow Fondamentaux</em> et <em>Orderflow US Open</em> les emploient tous en passant, sans les redéfinir. Ce module est la référence vers laquelle ils pointaient tous silencieusement.</p>
+      <p class="l-en"><em>PO3 / AMD</em> sets them as the two bounds of the manipulation range. <em>Rejection Blocks</em> cites them as phase-1's sweep target. <em>FVG &amp; iFVG</em>, <em>Footprint Execution ICT</em>, <em>Orderflow Fondamentaux</em> and <em>Orderflow US Open</em> all use them in passing, without redefining them. This module is the reference all of them were silently pointing back to.</p>
+      <p class="l-es"><em>PO3 / AMD</em> las plantea como los dos límites del rango de manipulación. <em>Rejection Blocks</em> las cita como el objetivo del sweep de la fase 1. <em>FVG &amp; iFVG</em>, <em>Footprint Execution ICT</em>, <em>Orderflow Fondamentaux</em> y <em>Orderflow US Open</em> las usan de pasada, sin redefinirlas. Este módulo es la referencia a la que todos apuntaban en silencio.</p>
+      <p class="l-de"><em>PO3 / AMD</em> setzt sie als die beiden Grenzen der Manipulations-Range. <em>Rejection Blocks</em> nennt sie als Ziel des Sweeps in Phase 1. <em>FVG &amp; iFVG</em>, <em>Footprint Execution ICT</em>, <em>Orderflow Fondamentaux</em> und <em>Orderflow US Open</em> verwenden sie alle nebenbei, ohne sie neu zu definieren. Dieses Modul ist die Referenz, auf die sie alle stillschweigend verwiesen haben.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="lp-range"></div>
+      <figcaption>
+        <span class="l-fr">Un range n'est jamais neutre : au-dessus, la BSL attend ; en dessous, la SSL attend. <b>Ni support ni résistance : deux réservoirs de carburant, et un seul sera consommé en premier.</b></span>
+        <span class="l-en">A range is never neutral: above, BSL waits; below, SSL waits. <b>Neither support nor resistance: two fuel reservoirs, and only one gets consumed first.</b></span>
+        <span class="l-es">Un rango nunca es neutral: arriba espera la BSL; abajo espera la SSL. <b>Ni soporte ni resistencia: dos depósitos de combustible, y solo uno se consumirá primero.</b></span>
+        <span class="l-de">Eine Range ist nie neutral: Oben wartet die BSL, unten wartet die SSL. <b>Weder Support noch Resistance – zwei Treibstoffreservoirs, und nur eines wird zuerst verbraucht.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="gisements">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">Les gisements</span><span class="l-en">The deposits</span><span class="l-es">Los yacimientos</span><span class="l-de">Die Vorkommen</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Toute la liquidité ne se vaut pas. Trois familles, trois façons de se former.</p>
+      <p class="ch-sub l-en">Not all liquidity is equal. Three families, three ways of forming.</p>
+      <p class="ch-sub l-es">No toda la liquidez vale lo mismo. Tres familias, tres formas de formarse.</p>
+      <p class="ch-sub l-de">Nicht jede Liquidität ist gleich viel wert. Drei Familien, drei Arten der Entstehung.</p>
+    </div>
+    <div>
+      <p class="l-fr">Les <strong>equal highs / equal lows</strong> sont la liquidité la plus <em>engineered</em> qui soit : deux sommets au tick près ne sont pas un hasard statistique, c'est un stock de stops qu'on a laissé grossir visiblement. Chaque trader qui voit le double top place son stop au même endroit. <em>Breakout Mastery 2</em> en fait la cartographie complète (dix familles de niveaux, leur fenêtre horaire, leur comportement) ; retiens seulement ici le principe : plus deux highs sont égaux et visibles, plus la probabilité de sweep dépasse celle d'un rejet propre.</p>
+      <p class="l-en"><strong>Equal highs / equal lows</strong> are the most <em>engineered</em> liquidity there is: two tops matching to the tick aren't a statistical accident. It's a stop stack left to grow in plain sight, because every trader who sees the double top parks their stop in the same place. <em>Breakout Mastery 2</em> maps this in full (ten level families, their time window, their behaviour); here, keep only the principle: the more equal and visible two highs are, the more the odds favour a sweep over a clean rejection.</p>
+      <p class="l-es">Los <strong>equal highs / equal lows</strong> son la liquidez más <em>engineered</em> que existe: dos máximos idénticos al tick no son una casualidad estadística, son un depósito de stops al que se ha dejado crecer a la vista de todos: cada trader que ve el doble techo coloca su stop en el mismo sitio. <em>Breakout Mastery 2</em> hace el mapa completo (diez familias de niveles, su ventana horaria, su comportamiento); aquí quédate solo con el principio: cuanto más iguales y visibles son dos highs, más probable es un sweep que un rechazo limpio.</p>
+      <p class="l-de"><strong>Equal Highs / Equal Lows</strong> sind die am meisten <em>engineerte</em> Liquidität überhaupt: Zwei Hochs, die auf den Tick übereinstimmen, sind kein statistischer Zufall – es ist ein Stop-Depot, das sichtbar wachsen durfte, denn jeder Trader, der das Double Top sieht, setzt seinen Stop an dieselbe Stelle. <em>Breakout Mastery 2</em> kartiert das vollständig (zehn Level-Familien, ihr Zeitfenster, ihr Verhalten); behalte hier nur das Prinzip: Je gleicher und sichtbarer zwei Highs sind, desto mehr spricht für einen Sweep statt für eine saubere Rejection.</p>
+      <p class="l-fr">La <strong>trendline liquidity</strong> est la version diagonale du même principe, et elle passe souvent inaperçue : une série de plus bas croissants tracés à la règle est tout aussi visible pour un algo qu'un niveau horizontal. Les stops s'alignent le long de la pente, pas seulement sur une ligne plate. Un swing low qui « respecte » une trendline depuis trois touches n'est pas plus solide pour autant : c'est un gisement en pente, prêt à être balayé d'un seul mouvement diagonal.</p>
+      <p class="l-en"><strong>Trendline liquidity</strong> is the diagonal version of the same principle, and it's easy to miss: a ruler-straight series of rising lows is just as visible to an algorithm as a flat level. Stops line up along the slope, not just on a flat line. A swing low that has "respected" a trendline for three touches isn't any sturdier for it: it's a sloped deposit, ready to be swept in a single diagonal move.</p>
+      <p class="l-es">La <strong>trendline liquidity</strong> es la versión diagonal del mismo principio, y suele pasar desapercibida: una serie de mínimos crecientes trazada con regla es tan visible para un algoritmo como un nivel horizontal: los stops se alinean a lo largo de la pendiente, no solo sobre una línea plana. Un swing low que «respeta» una trendline desde hace tres toques no es por ello más sólido: es un yacimiento en pendiente, listo para ser barrido de un solo movimiento diagonal.</p>
+      <p class="l-de">Die <strong>Trendline Liquidity</strong> ist die diagonale Version desselben Prinzips und wird oft übersehen: Eine mit dem Lineal gezogene Reihe steigender Tiefs ist für einen Algo genauso sichtbar wie ein horizontales Level – die Stops reihen sich entlang der Steigung auf, nicht nur auf einer flachen Linie. Ein Swing Low, das eine Trendlinie seit drei Berührungen „respektiert“, ist dadurch nicht stabiler: Es ist ein schräges Vorkommen, bereit, in einer einzigen diagonalen Bewegung abgeräumt zu werden.</p>
+      <p class="l-fr">Les <strong>niveaux de session et daily</strong> (PDH/PDL, Asia H/L, London H/L, ONH/ONL) forment la troisième famille : les plus gros réservoirs parce que tout le monde les regarde. <em>Breakout Mastery 2</em> chapitre 2 en donne la fiche complète (ce qu'ils hébergent, leur fenêtre de convocation, leur biais break/sweep) ; ce module ne la répète pas.</p>
+      <p class="l-en"><strong>Session and daily levels</strong> (PDH/PDL, Asia H/L, London H/L, ONH/ONL) form the third family: the biggest reservoirs precisely because everyone watches them. <em>Breakout Mastery 2</em> chapter 2 gives the full profile (what they host, their calling window, their break/sweep bias); this module doesn't repeat it.</p>
+      <p class="l-es">Los <strong>niveles de sesión y diarios</strong> (PDH/PDL, Asia H/L, London H/L, ONH/ONL) forman la tercera familia: los mayores depósitos, precisamente porque todo el mundo los mira. <em>Breakout Mastery 2</em>, capítulo 2, da la ficha completa (qué albergan, su ventana de convocatoria, su sesgo break/sweep); este módulo no la repite.</p>
+      <p class="l-de">Die <strong>Session- und Daily-Level</strong> (PDH/PDL, Asia H/L, London H/L, ONH/ONL) bilden die dritte Familie – die größten Reservoirs, gerade weil alle sie beobachten. <em>Breakout Mastery 2</em>, Kapitel 2, liefert das vollständige Profil (was sie beherbergen, ihr Zeitfenster, ihr Break/Sweep-Bias); dieses Modul wiederholt es nicht.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="lp-eqh"></div>
+      <figcaption>
+        <span class="l-fr">Deux sommets qui se ressemblent au tick près ne sont pas une résistance : c'est une pile de stops qui a eu le temps de grossir. <b>Le sweep qui suit n'est pas une surprise, c'est le scénario par défaut.</b></span>
+        <span class="l-en">Two tops matching to the tick aren't resistance: it's a stop pile that had time to grow. <b>The sweep that follows isn't a surprise, it's the default scenario.</b></span>
+        <span class="l-es">Dos máximos que se parecen al tick no son una resistencia: son una pila de stops que ha tenido tiempo de crecer. <b>El sweep que sigue no es una sorpresa, es el escenario por defecto.</b></span>
+        <span class="l-de">Zwei Hochs, die sich auf den Tick gleichen, sind keine Resistance: Es ist ein Stop-Stapel, der Zeit hatte zu wachsen. <b>Der Sweep, der folgt, ist keine Überraschung, sondern das Standardszenario.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="sweep">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Le sweep : anatomie</span><span class="l-en">The sweep: anatomy</span><span class="l-es">El sweep: anatomía</span><span class="l-de">Der Sweep – Anatomie</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Même test que dans <em>Market Structure</em>, appliqué à un gisement plutôt qu'à un swing.</p>
+      <p class="ch-sub l-en">The same test as in <em>Market Structure</em>, applied to a deposit instead of a swing.</p>
+      <p class="ch-sub l-es">La misma prueba que en <em>Market Structure</em>, aplicada a un yacimiento en lugar de a un swing.</p>
+      <p class="ch-sub l-de">Derselbe Test wie in <em>Market Structure</em>, angewendet auf ein Vorkommen statt auf einen Swing.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un <strong>sweep</strong> se définit structurellement comme une mèche qui dépasse un gisement de liquidité pendant que le corps de la bougie (et le plus souvent celui d'une ou deux bougies suivantes) reste de l'autre côté. Le carburant a été prélevé, mais la structure n'a pas cédé : c'est exactement le principe déjà posé dans <em>Market Structure : BOS &amp; CHOCH</em> (<em>le close décide, jamais la mèche</em>) réappliqué à un pool de liquidité plutôt qu'à un swing high ou low.</p>
+      <p class="l-en">Structurally, a <strong>sweep</strong> is a wick that pokes past a liquidity deposit while the candle's body (and most often the body of one or two candles that follow) stays on the other side. The fuel got taken, but structure didn't give way: it's exactly the <em>close decides, never the wick</em> principle already laid down in <em>Market Structure: BOS &amp; CHOCH</em>, reapplied to a liquidity pool instead of a swing high or low.</p>
+      <p class="l-es">Un <strong>sweep</strong> se define estructuralmente como una mecha que sobrepasa un yacimiento de liquidez mientras el cuerpo de la vela —y casi siempre el de una o dos velas siguientes— permanece del otro lado. El combustible se ha retirado, pero la estructura no ha cedido: es exactamente el principio ya expuesto en <em>Market Structure: BOS &amp; CHOCH</em> —<em>decide el cierre, nunca la mecha</em>— reaplicado a un pool de liquidez en lugar de a un swing high o low.</p>
+      <p class="l-de">Ein <strong>Sweep</strong> ist strukturell definiert als ein Docht, der über ein Liquiditätsvorkommen hinausragt, während der Körper der Kerze – und meist auch der Körper von ein oder zwei folgenden Kerzen – auf der anderen Seite bleibt. Der Treibstoff wurde abgeholt, aber die Struktur hat nicht nachgegeben: Es ist genau das Prinzip aus <em>Market Structure: BOS &amp; CHOCH</em> – <em>der Schlusskurs entscheidet, nie der Docht</em> —, neu angewandt auf einen Liquiditäts-Pool statt auf ein Swing High oder Low.</p>
+      <p><hub-t class="l-fr">Deux tells séparent un vrai sweep d'un vrai break avant même de regarder la clôture.</hub-t><hub-t class="l-en">Two tells separate a real sweep from a real break before you even check the close.</hub-t><hub-t class="l-es">Dos señales distinguen un sweep real de una ruptura real incluso antes de mirar el cierre.</hub-t><hub-t class="l-de">Zwei Erkennungszeichen trennen einen echten Sweep von einem echten Bruch, noch bevor du den Schlusskurs prüfst.</hub-t></p><ul><li><hub-t class="l-fr">La <strong>vitesse</strong> : un sweep est presque toujours une mèche rapide, une pointe unique, pas une avancée méthodique. Le prix va chercher le carburant et repart aussitôt.</hub-t><hub-t class="l-en"><strong>Speed</strong>: a sweep is almost always a fast wick, a single spike, not a methodical advance. Price goes to grab the fuel and leaves right away.</hub-t><hub-t class="l-es">La <strong>velocidad</strong>: un sweep es casi siempre una mecha rápida, un único pico, no un avance metódico: el precio va a por el combustible y se marcha enseguida.</hub-t><hub-t class="l-de">Die <strong>Geschwindigkeit</strong>: Ein Sweep ist fast immer ein schneller Docht, eine einzelne Spitze, kein methodischer Vorstoß – der Preis holt sich den Treibstoff und verschwindet sofort wieder.</hub-t></li><li><hub-t class="l-fr">La <strong>réaction</strong> : après un sweep, le retournement est net et rapide, parce que les stops qui viennent d'être déclenchés fournissent eux-mêmes le carburant du mouvement inverse.</hub-t><hub-t class="l-en"><strong>Reaction</strong>: after a sweep, the turn is sharp and quick, because the stops that just triggered supply the fuel for the reverse move themselves.</hub-t><hub-t class="l-es">La <strong>reacción</strong>: tras un sweep, el giro es nítido y rápido, porque los stops que acaban de dispararse aportan ellos mismos el combustible del movimiento contrario.</hub-t><hub-t class="l-de">Die <strong>Reaktion</strong>: Nach einem Sweep ist die Umkehr scharf und schnell, weil die gerade ausgelösten Stops selbst den Treibstoff für die Gegenbewegung liefern.</hub-t></li></ul><p><hub-t class="l-fr">On en reste ici à la version <em>structurelle</em> de la lecture : <em>Breakout Mastery 2</em> chapitre 4 donne la version footprint (profondeur du poke, absorption, exhaustion, bougie de verdict) pour qui veut confirmer au niveau de la cellule.</hub-t><hub-t class="l-en">This stays the <em>structural</em> read: <em>Breakout Mastery 2</em> chapter 4 gives the footprint version (poke depth, absorption, exhaustion, verdict candle) for confirming at the cell level.</hub-t><hub-t class="l-es">Aquí nos quedamos en la lectura <em>estructural</em>; <em>Breakout Mastery 2</em>, capítulo 4, da la versión footprint (profundidad del poke, absorption, exhaustion, vela de veredicto) para quien quiera confirmar a nivel de celda.</hub-t><hub-t class="l-de">Hier bleibt es bei der <em>strukturellen</em> Lesart – <em>Breakout Mastery 2</em>, Kapitel 4, liefert die Footprint-Version (Poke-Tiefe, Absorption, Exhaustion, Verdict-Kerze) für alle, die auf Zellebene bestätigen wollen.</hub-t></p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="lp-sweep"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, la mèche prélève la SSL mais le corps reclôture dedans : le niveau tient, c'est un sweep. À droite, le corps clôture sous le niveau et enchaîne : <b>la structure a cédé, ce n'est plus un test.</b></span>
+        <span class="l-en">On the left, the wick takes SSL but the body closes back inside: the level holds, it's a sweep. On the right, the body closes below and keeps going: <b>structure has given way, this is no longer a test.</b></span>
+        <span class="l-es">A la izquierda, la mecha retira la SSL pero el cuerpo vuelve a cerrar dentro: el nivel aguanta, es un sweep. A la derecha, el cuerpo cierra por debajo del nivel y continúa: <b>la estructura ha cedido, ya no es un test.</b></span>
+        <span class="l-de">Links nimmt der Docht die SSL mit, doch der Körper schließt wieder innerhalb: Das Level hält, es ist ein Sweep. Rechts schließt der Körper unter dem Level und läuft weiter: <b>Die Struktur hat nachgegeben, das ist kein Test mehr.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Les gisements les plus suivis (veille, nuit, Asie, Londres) se posent sur le Chart en un clic : Réglages chart, Niveaux de séance. Et le Footprint repère le sweep lui-même : « Stops chassés » signale une grappe de gros ordres qui balaye le plus haut ou le plus bas des quinze dernières minutes, puis un prix reparti en moins de trois minutes.</hub-t><hub-t class="l-en">The most watched deposits (prior day, night, Asia, London) go on the Chart in one click: Chart settings, Session levels. And the Footprint spots the sweep itself: “Stops run” flags a cluster of large orders that sweeps the high or low of the last fifteen minutes, followed by price turning back in under three minutes.</hub-t><hub-t class="l-es">Los yacimientos más seguidos (día anterior, noche, Asia, Londres) se colocan en el Chart con un clic: Ajustes del Chart, Niveles de sesión. Y el Footprint detecta el propio sweep: «Stops barridos» señala un grupo de órdenes grandes que barre el máximo o el mínimo de los últimos quince minutos y un precio que se da la vuelta en menos de tres.</hub-t><hub-t class="l-de">Die meistbeachteten Vorkommen (Vortag, Nacht, Asien, London) liegen mit einem Klick auf dem Chart: Chart-Einstellungen, Session-Levels. Und der Footprint erkennt den Sweep selbst: „Stops abgeräumt“ markiert ein Cluster großer Orders, das Hoch oder Tief der letzten fünfzehn Minuten abräumt, bevor der Preis in unter drei Minuten dreht.</hub-t></p></aside></div>
+</section>
+<section id="dol">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">Draw on liquidity : le concept</span><span class="l-en">Draw on liquidity: the concept</span><span class="l-es">Draw on liquidity: el concepto</span><span class="l-de">Draw on Liquidity – das Konzept</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le Glossaire l'a déjà défini. Ce module explique pourquoi ça marche.</p>
+      <p class="ch-sub l-en">The Glossary already defined it. This module explains why it works.</p>
+      <p class="ch-sub l-es">El Glosario ya lo definió. Este módulo explica por qué funciona.</p>
+      <p class="ch-sub l-de">Das Glossar hat es bereits definiert. Dieses Modul erklärt, warum es funktioniert.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le <strong>DOL</strong> (<em>Draw On Liquidity</em>) est la prochaine cible que le prix va probablement chercher : un gisement de liquidité, mais aussi, plus largement, un high/low externe, un order block non mitigé, un FVG HTF. Toute destination probable compte, pas seulement les pools. Entre deux candidats, le plus gros, le plus visible et encore intact part favori : c'est là qu'un gros intervenant trouve sa contrepartie.</p>
+      <p class="l-en"><strong>DOL</strong> (<em>Draw On Liquidity</em>) is the next target price will probably go get: a liquidity deposit, but also, more broadly, an external high/low, an unmitigated order block, an HTF FVG. Any probable destination counts, not only pools. Between two candidates, the one that is bigger, more visible and still untouched is the favourite: that is where a large player finds the other side.</p>
+      <p class="l-es">El <strong>DOL</strong> (<em>Draw On Liquidity</em>) es el próximo objetivo al que el precio probablemente irá a buscar: un yacimiento de liquidez, pero también, en sentido más amplio, un high/low externo, un order block sin mitigar, un FVG de HTF. Cuenta cualquier destino probable, no solo los pools. Entre dos candidatos, el más grande, el más visible y todavía intacto parte como favorito: ahí encuentra su contrapartida un participante de tamaño.</p>
+      <p class="l-de">Der <strong>DOL</strong> (<em>Draw On Liquidity</em>) ist das nächste Ziel, das der Preis wahrscheinlich holen geht – ein Liquiditätsvorkommen, aber auch, weiter gefasst, ein externes High/Low, ein nicht mitigierter Order Block, ein HTF-FVG. Jedes wahrscheinliche Ziel zählt, nicht nur Pools. Von zwei Kandidaten ist der größere, sichtbarere und noch unberührte der Favorit: Dort findet ein großer Teilnehmer seine Gegenpartei.</p>
+      <p class="l-fr">La logique est directe : plus un gisement est gros et ancien, plus il représente d'ordres exécutables au même endroit, et plus il est rentable pour un participant de taille d'aller le chercher plutôt que de traverser un vide où il ne trouvera aucune contrepartie. Entre deux cibles candidates, le prix va très souvent chercher la petite d'abord : elle finance le trajet vers la grosse. <em>Breakout Mastery 2</em> chapitre 6 donne la méthode opérationnelle à trois critères (taille, dette, alignement) pour désigner LA cible du jour ; ici, retiens seulement le principe qui la rend vraie.</p>
+      <p class="l-en">The logic is direct: the bigger and older a deposit, the more executable orders it represents in one place, and the more profitable it is for a size participant to go get it rather than cross empty space where no counterparty waits. Between two candidate targets, price very often goes for the small one first: it funds the trip to the big one. <em>Breakout Mastery 2</em> chapter 6 gives the operational three-criteria method (size, debt, alignment) for naming THE target of the day; here, keep only the principle that makes it true.</p>
+      <p class="l-es">La lógica es directa: cuanto más grande y antiguo es un yacimiento, más órdenes ejecutables representa en un mismo lugar, y más rentable le resulta a un participante de tamaño ir a buscarlo en vez de atravesar un vacío donde no encontrará ninguna contrapartida. Entre dos objetivos candidatos, el precio muy a menudo va primero a por el pequeño: financia el viaje hacia el grande. <em>Breakout Mastery 2</em>, capítulo 6, da el método operativo de tres criterios (tamaño, deuda, alineación) para señalar EL objetivo del día; aquí quédate solo con el principio que lo hace cierto.</p>
+      <p class="l-de">Die Logik ist direkt: Je größer und älter ein Vorkommen, desto mehr ausführbare Orders stehen an einer Stelle – und desto lohnender ist es für einen großen Marktteilnehmer, es sich zu holen, statt eine Leerstrecke zu durchqueren, in der keine Gegenpartei wartet. Zwischen zwei Zielkandidaten holt der Preis sehr oft zuerst das kleine – es finanziert den Weg zum großen. <em>Breakout Mastery 2</em>, Kapitel 6, liefert die operative Methode mit drei Kriterien (Größe, Schuld, Ausrichtung), um DAS Ziel des Tages zu benennen; behalte hier nur das Prinzip, das sie wahr macht.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="lp-rank"></div>
+      <figcaption>
+        <span class="l-fr">Deux pools candidats, trois critères qui les départagent. <b>Le DOL n'est jamais « le pool le plus proche » : c'est le plus gros, le plus dû et le mieux aligné.</b></span>
+        <span class="l-en">Two candidate pools, three criteria that decide between them. <b>The DOL is never "the nearest pool": it's the biggest, most owed, and best aligned.</b></span>
+        <span class="l-es">Dos pools candidatos, tres criterios que los desempatan. <b>El DOL nunca es «el pool más cercano»: es el más grande, el más pendiente y el mejor alineado.</b></span>
+        <span class="l-de">Zwei Kandidaten-Pools, drei Kriterien, die zwischen ihnen entscheiden. <b>Der DOL ist nie „der nächstgelegene Pool“ – es ist der größte, der am meisten offene und der am besten ausgerichtete.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="structure">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">Liquidité × structure</span><span class="l-en">Liquidity × structure</span><span class="l-es">Liquidez × estructura</span><span class="l-de">Liquidität × Struktur</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">C'est ici que <em>Market Structure : BOS &amp; CHOCH</em> renvoyait. La boucle se referme.</p>
+      <p class="ch-sub l-en">This is what <em>Market Structure: BOS &amp; CHOCH</em> pointed to. The loop closes here.</p>
+      <p class="ch-sub l-es">A esto remitía <em>Market Structure: BOS &amp; CHOCH</em>. Aquí se cierra el círculo.</p>
+      <p class="ch-sub l-de">Darauf verwies <em>Market Structure: BOS &amp; CHOCH</em>. Hier schließt sich der Kreis.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un sweep seul ne dit rien : le prix a prélevé du carburant, point. Ce qui transforme un sweep en signal, c'est ce qui vient <em>après</em> : un CHOCH qui suit immédiatement. <em>PO3 / AMD</em> encode déjà cette séquence : <code>sweep → CISD/MSS → FVG → entry</code>. Reformulée avec le vocabulaire de ce cours : <strong>sweep de la SSL → CHOCH haussier → déplacement vers la BSL</strong> (ou l'inverse). Le sweep fournit le carburant ; le CHOCH confirme que la structure a réellement cédé, pas seulement été testée.</p>
+      <p class="l-en">A sweep alone says nothing: price took some fuel, that's it. What turns a sweep into a signal is what comes <em>after</em>: a CHOCH that immediately follows. <em>PO3 / AMD</em> already encodes this sequence: <code>sweep → CISD/MSS → FVG → entry</code>. Restated in this course's vocabulary: <strong>SSL sweep → bullish CHOCH → move toward BSL</strong> (or the mirror). The sweep supplies the fuel; the CHOCH confirms structure actually gave way, rather than merely being tested.</p>
+      <p class="l-es">Un sweep solo no dice nada: el precio ha tomado combustible, y punto. Lo que convierte un sweep en señal es lo que viene <em>después</em>: un CHOCH que lo sigue de inmediato. <em>PO3 / AMD</em> ya codifica esta secuencia: <code>sweep → CISD/MSS → FVG → entry</code>. Reformulada con el vocabulario de este curso: <strong>sweep de la SSL → CHOCH alcista → desplazamiento hacia la BSL</strong> (o a la inversa). El sweep aporta el combustible; el CHOCH confirma que la estructura realmente cedió, y no solo fue testeada.</p>
+      <p class="l-de">Ein Sweep allein sagt nichts: Der Preis hat sich Treibstoff geholt, mehr nicht. Was einen Sweep zum Signal macht, ist das, was <em>danach</em> kommt – ein CHOCH, der unmittelbar folgt. <em>PO3 / AMD</em> kodiert diese Sequenz bereits: <code>sweep → CISD/MSS → FVG → entry</code>. Im Vokabular dieses Kurses neu formuliert: <strong>SSL-Sweep → bullischer CHOCH → Bewegung Richtung BSL</strong> (oder umgekehrt). Der Sweep liefert den Treibstoff; der CHOCH bestätigt, dass die Struktur tatsächlich nachgegeben hat und nicht nur getestet wurde.</p>
+      <p class="l-fr">C'est exactement la mécanique que <em>Market Structure : BOS &amp; CHOCH</em> laissait en suspens à sa règle d'or n°&nbsp;4 (<em>« une cassure née d'un sweep pèse plus qu'une cassure née de rien »</em>), sans détailler où se trouve ce sweep. La réponse est ici : dans les gisements de ce chapitre. Une cassure qui suit un sweep identifié de BSL ou de SSL a une origine mécanique claire ; une cassure qui traverse un vide sans avoir consommé de carburant identifiable en a une plus faible, et mérite la confirmation supplémentaire que cette même règle réclamait déjà.</p>
+      <p class="l-en">This is exactly the mechanic <em>Market Structure: BOS &amp; CHOCH</em> left open at its golden rule #04 (<em>"a break born from a sweep outweighs a break born from nothing"</em>), without detailing where that sweep sits. The answer is here: in this chapter's deposits. A break that follows an identified BSL or SSL sweep has a clear mechanical origin; a break that crosses empty space without having consumed identifiable fuel has a weaker one, and deserves the extra confirmation that same rule already demanded.</p>
+      <p class="l-es">Es exactamente la mecánica que <em>Market Structure: BOS &amp; CHOCH</em> dejaba en suspenso en su regla de oro n.º&nbsp;4 —<em>«una ruptura nacida de un sweep pesa más que una nacida de la nada»</em>— sin detallar dónde se encuentra ese sweep. La respuesta está aquí: en los yacimientos de este capítulo. Una ruptura que sigue a un sweep identificado de BSL o de SSL tiene un origen mecánico claro; una ruptura que atraviesa un vacío sin haber consumido combustible identificable tiene uno más débil, y merece la confirmación adicional que esa misma regla ya exigía.</p>
+      <p class="l-de">Das ist genau die Mechanik, die <em>Market Structure: BOS &amp; CHOCH</em> bei seiner goldenen Regel Nr. 4 offen ließ – <em>„ein Bruch nach einem Sweep wiegt mehr als ein Bruch aus dem Nichts“</em> —, ohne zu erklären, wo dieser Sweep liegt. Die Antwort steht hier: in den Vorkommen dieses Kapitels. Ein Bruch, der auf einen identifizierten BSL- oder SSL-Sweep folgt, hat einen klaren mechanischen Ursprung; ein Bruch, der eine Leerstrecke durchquert, ohne erkennbaren Treibstoff verbraucht zu haben, hat einen schwächeren und verdient die zusätzliche Bestätigung, die dieselbe Regel schon verlangte.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="lp-cycle"></div>
+      <figcaption>
+        <span class="l-fr">Le sweep prélève le carburant, le CHOCH confirme que la structure a cédé, le trajet consomme le DOL opposé. <b>Trois chapitres de ce module, une seule séquence.</b></span>
+        <span class="l-en">The sweep takes the fuel, the CHOCH confirms structure gave way, the trip consumes the opposite DOL. <b>Three chapters of this module, one sequence.</b></span>
+        <span class="l-es">El sweep toma el combustible, el CHOCH confirma que la estructura cedió, el recorrido consume el DOL opuesto. <b>Tres capítulos de este módulo, una sola secuencia.</b></span>
+        <span class="l-de">Der Sweep holt den Treibstoff, der CHOCH bestätigt, dass die Struktur nachgegeben hat, der Weg verbraucht den gegenüberliegenden DOL. <b>Drei Kapitel dieses Moduls, eine einzige Sequenz.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="playbook">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">Playbook : deux scénarios</span><span class="l-en">Playbook: two scenarios</span><span class="l-es">Playbook: dos escenarios</span><span class="l-de">Playbook – zwei Szenarien</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Deux miroirs, pas deux systèmes. <em>Breakout Mastery 2</em> décortique des sessions complètes au footprint ; ici, seulement le squelette.</p>
+      <p class="ch-sub l-en">Two mirrors, not two systems. <em>Breakout Mastery 2</em> dissects full sessions at the footprint level; here, only the skeleton.</p>
+      <p class="ch-sub l-es">Dos espejos, no dos sistemas. <em>Breakout Mastery 2</em> desmenuza sesiones completas a nivel de footprint; aquí, solo el esqueleto.</p>
+      <p class="ch-sub l-de">Zwei Spiegelbilder, nicht zwei Systeme. <em>Breakout Mastery 2</em> seziert komplette Sessions auf Footprint-Ebene; hier nur das Skelett.</p>
+    </div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">1 · Sweep SSL → biais long</span><span class="l-en">1 · SSL sweep → long bias</span><span class="l-es">1 · Sweep SSL → sesgo long</span><span class="l-de">1 · SSL-Sweep → Long-Bias</span></h5>
+        <ul>
+          <li class="l-fr">La killzone balaie la SSL d'un range récent : mèche nette, réaction rapide.</li>
+          <li class="l-fr">Le prix clôture au-dessus du dernier sommet interne, avec du displacement : CHOCH confirmé.</li>
+          <li class="l-fr">Le DOL naturel est la BSL du même range, ou le PDH s'il est plus gros et non purgé.</li>
+          <li class="l-fr"><strong>Lecture</strong> : sweep + CHOCH avant d'y croire, jamais l'un sans l'autre.</li>
+          <li class="l-en">The killzone sweeps a recent range's SSL, clean wick, fast reaction.</li>
+          <li class="l-en">Price closes above the last internal high, with displacement: CHOCH confirmed.</li>
+          <li class="l-en">The natural DOL is the same range's BSL, or the PDH if it's bigger and unpurged.</li>
+          <li class="l-en"><strong>Read</strong>: sweep + CHOCH before believing it, never one without the other.</li>
+          <li class="l-es">La killzone barre la SSL de un rango reciente: mecha limpia, reacción rápida.</li>
+          <li class="l-es">El precio cierra por encima del último máximo interno, con displacement: CHOCH confirmado.</li>
+          <li class="l-es">El DOL natural es la BSL del mismo rango, o el PDH si es más grande y no ha sido purgado.</li>
+          <li class="l-es"><strong>Lectura</strong>: sweep + CHOCH antes de creérselo: nunca uno sin el otro.</li>
+          <li class="l-de">Die Killzone sweept die SSL einer jüngeren Range – sauberer Docht, schnelle Reaktion.</li>
+          <li class="l-de">Der Preis schließt mit Displacement über dem letzten internen Hoch: CHOCH bestätigt.</li>
+          <li class="l-de">Der natürliche DOL ist die BSL derselben Range oder das PDH, wenn es größer und nicht geleert ist.</li>
+          <li class="l-de"><strong>Lesart</strong>: Sweep + CHOCH, bevor du daran glaubst – nie das eine ohne das andere.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">2 · Sweep BSL → biais short</span><span class="l-en">2 · BSL sweep → short bias</span><span class="l-es">2 · Sweep BSL → sesgo short</span><span class="l-de">2 · BSL-Sweep → Short-Bias</span></h5>
+        <ul>
+          <li class="l-fr">Le prix balaie des equal highs propres : la liquidité la plus engineered qui soit.</li>
+          <li class="l-fr">Clôture sous le dernier creux interne, avec du displacement : CHOCH confirmé, pas un simple test.</li>
+          <li class="l-fr">Le DOL naturel est la SSL du même range, ou le PDL s'il est plus dû.</li>
+          <li class="l-fr"><strong>Lecture</strong> : le sweep d'un EQH propre rend ce scénario plus probable, pas garanti.</li>
+          <li class="l-en">Price sweeps clean equal highs: about the most engineered liquidity there is.</li>
+          <li class="l-en">Close below the last internal low, with displacement: CHOCH confirmed, not a simple test.</li>
+          <li class="l-en">The natural DOL is the same range's SSL, or the PDL if it's more owed.</li>
+          <li class="l-en"><strong>Read</strong>: sweeping a clean EQH makes this scenario more likely, not guaranteed.</li>
+          <li class="l-es">El precio barre unos equal highs limpios: la liquidez más engineered que existe.</li>
+          <li class="l-es">Cierre por debajo del último mínimo interno, con displacement: CHOCH confirmado, no un simple test.</li>
+          <li class="l-es">El DOL natural es la SSL del mismo rango, o el PDL si está más pendiente.</li>
+          <li class="l-es"><strong>Lectura</strong>: el sweep de un EQH limpio hace este escenario más probable, no garantizado.</li>
+          <li class="l-de">Der Preis sweept saubere Equal Highs – die wohl am meisten engineerte Liquidität überhaupt.</li>
+          <li class="l-de">Schluss mit Displacement unter dem letzten internen Tief: CHOCH bestätigt, kein einfacher Test.</li>
+          <li class="l-de">Der natürliche DOL ist die SSL derselben Range oder das PDL, wenn es mehr offen ist.</li>
+          <li class="l-de"><strong>Lesart</strong>: Der Sweep eines sauberen EQH macht dieses Szenario wahrscheinlicher, nicht garantiert.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Le piège du sweep isolé</span><span class="l-en">The isolated-sweep trap</span><span class="l-es">La trampa del sweep aislado</span><span class="l-de">Die Falle des isolierten Sweeps</span></span>
+      <p class="l-fr">Le prix balaie une SSL évidente, tu es déjà long, mais aucun CHOCH ne suit, le prix redescend sous le point de sweep en clôture. C'est de la liquidité prélevée sans structure cédée : exactement ce sweep sans confirmation contre lequel la règle d'or n°&nbsp;4 de <em>Market Structure</em> mettait déjà en garde.</p>
+      <p class="l-en">Price sweeps an obvious SSL, you're already long, but no CHOCH follows, price closes back below the sweep point. That's fuel taken without structure giving way: exactly the unconfirmed sweep <em>Market Structure</em>'s golden rule #04 already warned against trading alone.</p>
+      <p class="l-es">El precio barre una SSL evidente, tú ya estás long, pero no sigue ningún CHOCH y el precio vuelve a cerrar por debajo del punto del sweep. Es liquidez retirada sin estructura cedida: exactamente el sweep sin confirmación contra el que ya advertía la regla de oro n.º&nbsp;4 de <em>Market Structure</em>.</p>
+      <p class="l-de">Der Preis sweept eine offensichtliche SSL, du bist bereits long – aber es folgt kein CHOCH, und der Preis schließt wieder unter dem Sweep-Punkt. Das ist abgeholte Liquidität ohne nachgegebene Struktur: genau der unbestätigte Sweep, vor dem die goldene Regel Nr. 4 von <em>Market Structure</em> schon gewarnt hat.</p>
+    </div>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Cinq principes. Aucun ne trade : tous protègent contre le fait de confondre un réservoir avec une barrière.</p>
+      <p class="ch-sub l-en">Five principles. None of them trades: all of them guard against mistaking a reservoir for a barrier.</p>
+      <p class="ch-sub l-es">Cinco principios. Ninguno opera: todos protegen contra confundir un depósito con una barrera.</p>
+      <p class="ch-sub l-de">Fünf Prinzipien. Keines tradet – alle schützen davor, ein Reservoir mit einer Barriere zu verwechseln.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">BSL au-dessus, SSL en dessous, jamais l'inverse</hub-t><hub-t class="l-en">BSL above, SSL below, never the reverse</hub-t><hub-t class="l-es">BSL arriba, SSL abajo: nunca al revés</hub-t><hub-t class="l-de">BSL oben, SSL unten – nie umgekehrt</hub-t></h4><p><hub-t class="l-fr">Le nom ne décrit pas où les acheteurs veulent acheter, il décrit la liquidité que des ordres d'achat fournissent une fois déclenchés. Retiens la position.</hub-t><hub-t class="l-en">The name doesn't describe where buyers want to buy: it describes the liquidity buy orders supply once triggered. Remember the position.</hub-t><hub-t class="l-es">El nombre no describe dónde quieren comprar los compradores, describe la liquidez que aportan las órdenes de compra una vez activadas. Quédate con la posición.</hub-t><hub-t class="l-de">Der Name beschreibt nicht, wo Käufer kaufen wollen, sondern die Liquidität, die Kauforders liefern, sobald sie ausgelöst werden. Merk dir die Position.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un sweep seul n'est pas un signal</hub-t><hub-t class="l-en">A sweep alone isn't a signal</hub-t><hub-t class="l-es">Un sweep solo no es una señal</hub-t><hub-t class="l-de">Ein Sweep allein ist kein Signal</hub-t></h4><p><hub-t class="l-fr">Il ne le devient qu'accompagné d'un CHOCH qui confirme que la structure a réellement cédé. Sans lui, c'est du carburant prélevé et rien de plus.</hub-t><hub-t class="l-en">It only becomes one paired with a CHOCH confirming structure actually gave way. Without it, it's just fuel taken, nothing more.</hub-t><hub-t class="l-es">Solo lo es acompañado de un CHOCH que confirme que la estructura realmente cedió. Sin él, es combustible retirado y nada más.</hub-t><hub-t class="l-de">Er wird erst eins, wenn ein CHOCH bestätigt, dass die Struktur tatsächlich nachgegeben hat. Ohne ihn ist es nur abgeholter Treibstoff und nichts weiter.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Les equal highs/lows sont des aimants, pas des murs</hub-t><hub-t class="l-en">Equal highs/lows are magnets, not walls</hub-t><hub-t class="l-es">Los equal highs/lows son imanes, no muros</hub-t><hub-t class="l-de">Equal Highs/Lows sind Magnete, keine Mauern</hub-t></h4><p><hub-t class="l-fr">Plus deux sommets se ressemblent, plus le sweep est probable : un double top parfait se lit d'abord comme une cible.</hub-t><hub-t class="l-en">The more two tops resemble each other, the more likely the sweep: a perfect double top reads first as a target.</hub-t><hub-t class="l-es">Cuanto más se parecen dos máximos, más probable es el sweep: un doble techo perfecto se lee primero como un objetivo.</hub-t><hub-t class="l-de">Je mehr sich zwei Hochs gleichen, desto wahrscheinlicher der Sweep: Ein perfektes Double Top liest du zuerst als Ziel.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">La taille et l'ancienneté d'un gisement décident de la cible, pas sa seule existence</hub-t><hub-t class="l-en">A deposit's size and age decide the target, not its mere existence</hub-t><hub-t class="l-es">El tamaño y la antigüedad de un yacimiento deciden el objetivo, no su mera existencia</hub-t><hub-t class="l-de">Größe und Alter eines Vorkommens entscheiden über das Ziel, nicht seine bloße Existenz</hub-t></h4><p><hub-t class="l-fr">Entre deux pools, le prix va souvent chercher le petit d'abord : il finance le trajet vers le gros.</hub-t><hub-t class="l-en">Between two pools, price often goes for the small one first: it funds the trip to the big one.</hub-t><hub-t class="l-es">Entre dos pools, el precio suele ir primero a por el pequeño: financia el viaje hacia el grande.</hub-t><hub-t class="l-de">Zwischen zwei Pools holt der Preis oft zuerst den kleinen – er finanziert den Weg zum großen.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Mèche sous un pool sans clôture au-delà = sweep, pas cassure</hub-t><hub-t class="l-en">A wick past a pool with no close beyond it = a sweep, not a break</hub-t><hub-t class="l-es">Mecha más allá de un pool sin cierre más allá = sweep, no ruptura</hub-t><hub-t class="l-de">Docht über einen Pool hinaus ohne Schluss dahinter = Sweep, kein Bruch</hub-t></h4><p><hub-t class="l-fr">Même test que pour un swing high ou low : c'est le corps qui décide, jamais la mèche.</hub-t><hub-t class="l-en">Same test as for a swing high or low: the body decides, never the wick.</hub-t><hub-t class="l-es">Misma prueba que para un swing high o low: decide el cuerpo, nunca la mecha.</hub-t><hub-t class="l-de">Derselbe Test wie bei einem Swing High oder Low: Der Körper entscheidet, nie der Docht.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Ce module enseigne un <strong>vocabulaire de liquidité, pas un système de trading</strong>. Savoir nommer une BSL ou reconnaître un sweep ne dit ni quand entrer ni combien risquer : c'est le rôle des modules qui appliquent cette lecture (<em>Breakout Mastery 2</em>, <em>PO3 / AMD</em>, <em>Rejection Blocks</em>). Un vocabulaire correct produit quand même des séries perdantes.</p>
+      <p class="l-en">This module teaches a <strong>liquidity vocabulary, not a trading system</strong>. Being able to name a BSL or recognise a sweep tells you neither when to enter nor how much to risk: that's the job of the modules that apply this read (<em>Breakout Mastery 2</em>, <em>PO3 / AMD</em>, <em>Rejection Blocks</em>). Correct vocabulary still produces losing streaks.</p>
+      <p class="l-es">Este módulo enseña un <strong>vocabulario de liquidez, no un sistema de trading</strong>. Saber nombrar una BSL o reconocer un sweep no dice ni cuándo entrar ni cuánto arriesgar: ese es el papel de los módulos que aplican esta lectura (<em>Breakout Mastery 2</em>, <em>PO3 / AMD</em>, <em>Rejection Blocks</em>). Un vocabulario correcto produce igualmente rachas perdedoras.</p>
+      <p class="l-de">Dieses Modul lehrt ein <strong>Liquiditätsvokabular, kein Trading-System</strong>. Eine BSL benennen oder einen Sweep erkennen zu können, sagt dir weder, wann du einsteigen, noch, wie viel du riskieren sollst – das ist Aufgabe der Module, die diese Lesart anwenden (<em>Breakout Mastery 2</em>, <em>PO3 / AMD</em>, <em>Rejection Blocks</em>). Korrektes Vokabular produziert trotzdem Verlustserien.</p>
+    </div>
+  </div>
+</section>
+</body></html>

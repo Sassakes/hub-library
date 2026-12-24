@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Volume Profile &amp; VWAP" data-title-en="Volume Profile &amp; VWAP" data-title-es="Volume Profile &amp; VWAP" data-title-de="Volume Profile &amp; VWAP"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume Profile &amp; VWAP</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--gold)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.glhint{font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;margin:22px 0 0;max-width:none}
+.glhint u{text-decoration:none;border-bottom:1px dotted rgba(240,185,11,.85);color:var(--txt-2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">Order Flow · Volume Profile &amp; VWAP · tous instruments</span><span class="l-en">Order Flow · Volume Profile &amp; VWAP · all instruments</span><span class="l-es">Order Flow · Volume Profile &amp; VWAP · todos los instrumentos</span><span class="l-de">Order Flow · Volume Profile &amp; VWAP · alle Instrumente</span></div>
+    <h1 class="l-fr">Le carnet montre l'instant.<br><span class="t">Le profil montre la mémoire</span>.</h1>
+    <h1 class="l-en">The book shows the instant.<br><span class="t">The profile shows the memory</span>.</h1>
+    <h1 class="l-es">El libro muestra el instante.<br><span class="t">El perfil muestra la memoria</span>.</h1>
+    <h1 class="l-de">Das Book zeigt den Augenblick.<br><span class="t">Das Profil zeigt das Gedächtnis</span>.</h1>
+    <p class="lead l-fr">Un profil de volume répond à une question simple : à quels prix le marché a-t-il vraiment travaillé ? On le construit ici pas à pas, on apprend à lire sa forme, puis on fait la même chose avec le VWAP. <em>Breakout Mastery 2</em> reprendra ces niveaux pour dresser la carte du jour.</p>
+    <p class="lead l-en">A volume profile answers a simple question: at which prices did the market really do its work? Here you build one step by step, learn to read its shape, then do the same with VWAP. <em>Breakout Mastery 2</em> will use these levels to draw the map of the day.</p>
+    <p class="lead l-es">Un perfil de volumen responde a una pregunta sencilla: ¿a qué precios trabajó de verdad el mercado? Aquí lo construimos paso a paso, aprendemos a leer su forma y hacemos lo mismo con el VWAP. <em>Breakout Mastery 2</em> retomará estos niveles para dibujar el mapa del día.</p>
+    <p class="lead l-de">Ein Volumenprofil beantwortet eine einfache Frage: Zu welchen Preisen hat der Markt wirklich gearbeitet? Hier baust du es Schritt für Schritt auf, lernst seine Form zu lesen und machst dann dasselbe mit dem VWAP. <em>Breakout Mastery 2</em> nutzt diese Level später für die Karte des Tages.</p>
+    <div class="hero-tags">
+      <span class="tag">VAH / VAL / POC</span>
+      <span class="tag">NAKED POC</span>
+      <span class="tag">FORMES DE PROFIL</span>
+      <span class="tag">VWAP</span>
+      <span class="tag">INVENTAIRE</span>
+    </div>
+      <p class="glhint l-fr">Les sigles en <u>pointillé doré</u> livrent leur définition au survol, ou au tap sur mobile.</p>
+      <p class="glhint l-en">Acronyms with a <u>dotted gold underline</u> reveal their meaning on hover, or tap on mobile.</p>
+      <p class="glhint l-es">Las siglas con <u>subrayado punteado dorado</u> muestran su definición al pasar el cursor, o al tocarlas en el móvil.</p>
+      <p class="glhint l-de">Kürzel mit <u>goldener Punktlinie</u> zeigen ihre Definition beim Darüberfahren – oder per Tipp auf dem Handy.</p>
+  </div>
+</header>
+<section id="enchere">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">De l'enchère au profil</span><span class="l-en">From the auction to the profile</span><span class="l-es">De la subasta al perfil</span><span class="l-de">Von der Auktion zum Profil</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le profil n'est pas un indicateur qu'on ajoute au graphique. C'est ce que le graphique a fait, redessiné par prix plutôt que par temps.</p>
+      <p class="ch-sub l-en">The profile isn't an indicator you add to the chart. It's what the chart already did, redrawn by price instead of by time.</p>
+      <p class="ch-sub l-es">El perfil no es un indicador que se añade al gráfico. Es lo que el gráfico ya hizo, redibujado por precio en lugar de por tiempo.</p>
+      <p class="ch-sub l-de">Das Profil ist kein Indikator, den man dem Chart hinzufügt. Es ist das, was der Chart bereits getan hat – neu gezeichnet nach Preis statt nach Zeit.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un chandelier organise le volume par <strong>temps</strong> : une bougie, une tranche de minutes. Un <strong>volume profile</strong> réorganise exactement le même volume par <strong>prix</strong> : chaque exécution, quel que soit son horodatage, s'empile sur la ligne de son propre niveau.</p><p class="l-en">A candlestick organises volume by <strong>time</strong>: one candle, one slice of minutes. A <strong>volume profile</strong> reorganises that exact same volume by <strong>price</strong>: every execution, whatever its timestamp, stacks onto the line of its own level.</p><p class="l-es">Una vela organiza el volumen por <strong>tiempo</strong>: una vela, un tramo de minutos. Un <strong>volume profile</strong> reorganiza exactamente el mismo volumen por <strong>precio</strong>: cada ejecución, sea cual sea su marca de tiempo, se apila en la línea de su propio nivel.</p><p class="l-de">Eine Kerze ordnet das Volumen nach <strong>Zeit</strong>: eine Kerze, ein Zeitabschnitt von Minuten. Ein <strong>Volume Profile</strong> ordnet exakt dasselbe Volumen nach <strong>Preis</strong>: Jede Ausführung stapelt sich, egal zu welchem Zeitpunkt, auf der Linie ihres eigenen Levels.</p><p class="l-fr">Le résultat est un histogramme horizontal dont chaque barre s'étire à proportion du volume traité à ce prix : très large là où le marché a beaucoup échangé, réduite à un trait là où il n'a fait que passer. Rien de nouveau n'est mesuré ; c'est le même flux d'exécutions que le footprint (<em>Footprint Anatomie</em>) montre bougie par bougie, simplement cumulé sur toute une session et projeté sur l'axe des prix plutôt que sur celui du temps.</p><p class="l-en">The result is a horizontal histogram: long where the market traded a price heavily, short where it barely touched it. Nothing new is being measured; it's the same execution flow the footprint (<em>Footprint Anatomie</em>) shows candle by candle, simply accumulated across a whole session and projected onto the price axis instead of the time one.</p><p class="l-es">El resultado es un histograma horizontal en el que cada barra se estira en proporción al volumen negociado a ese precio: muy ancha donde el mercado ha negociado mucho, reducida a una raya donde solo ha pasado de largo. No se mide nada nuevo; es el mismo flujo de ejecuciones que el footprint (<em>Footprint Anatomie</em>) muestra vela a vela, simplemente acumulado a lo largo de toda una sesión y proyectado sobre el eje de precios en lugar del eje del tiempo.</p><p class="l-de">Das Ergebnis ist ein horizontales Histogramm, dessen Balken im Verhältnis zum gehandelten Volumen bei diesem Preis lang werden: sehr breit dort, wo der Markt viel gehandelt hat, zu einem Strich geschrumpft dort, wo er nur durchgelaufen ist. Es wird nichts Neues gemessen; es ist derselbe Strom an Ausführungen, den der Footprint (<em>Footprint Anatomie</em>) Kerze für Kerze zeigt – lediglich über eine ganze Session kumuliert und auf die Preisachse statt auf die Zeitachse projiziert.</p>
+      <p class="l-fr">La théorie de l'enchère derrière ça : un marché cherche en permanence le prix qui maximise le volume échangé, celui qui satisfait le plus d'acheteurs et de vendeurs à la fois. Le profil rend cette recherche visible directement : sa forme <em>est</em> la trace de l'enchère.</p>
+      <p class="l-en">The auction theory behind this: a market is constantly searching for the price that maximises traded volume, the one that satisfies the most buyers and sellers at once. The profile makes that search directly visible: its shape <em>is</em> the trace of the auction.</p>
+      <p class="l-es">La teoría de la subasta detrás de esto: un mercado busca permanentemente el precio que maximiza el volumen negociado, el que satisface a más compradores y vendedores a la vez. El perfil hace visible esa búsqueda de forma directa: su forma <em>es</em> el rastro de la subasta.</p>
+      <p class="l-de">Die Auktionstheorie dahinter: Ein Markt sucht ständig den Preis, der das gehandelte Volumen maximiert – den, der die meisten Käufer und Verkäufer gleichzeitig zufriedenstellt. Das Profil macht diese Suche direkt sichtbar: Seine Form <em>ist</em> die Spur der Auktion.</p>
+    </div>
+  </div>
+</section>
+<section id="anatomie">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">VAH / VAL / POC</span><span class="l-en">VAH / VAL / POC</span><span class="l-es">VAH / VAL / POC</span><span class="l-de">VAH / VAL / POC</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Trois repères, un seul histogramme.</p>
+      <p class="ch-sub l-en">Three markers, one histogram.</p>
+      <p class="ch-sub l-es">Tres referencias, un solo histograma.</p>
+      <p class="ch-sub l-de">Drei Marken, ein einziges Histogramm.</p>
+    </div>
+    <div>
+      <ul><li><hub-t class="l-fr">Le <strong>POC</strong> (<em>Point of Control</em>) est le prix unique qui a échangé le plus de volume sur la session : le sommet de l'histogramme.</hub-t><hub-t class="l-en">The <strong>POC</strong> (<em>Point of Control</em>) is the single price that traded the most volume in the session: the histogram's peak.</hub-t><hub-t class="l-es">El <strong>POC</strong> (<em>Point of Control</em>) es el precio único que negoció más volumen en la sesión: el pico del histograma.</hub-t><hub-t class="l-de">Der <strong>POC</strong> (<em>Point of Control</em>) ist der einzelne Preis, bei dem in der Session das meiste Volumen gehandelt wurde – die Spitze des Histogramms.</hub-t></li><li><hub-t class="l-fr">La <strong>Value Area</strong> est la plage de prix contenant environ 70 % du volume total, construite en s'étendant depuis le POC vers le haut et le bas jusqu'à atteindre ce seuil. Ses deux bornes ont un nom : <strong>VAH</strong> (<em>Value Area High</em>) au-dessus, <strong>VAL</strong> (<em>Value Area Low</em>) en dessous.</hub-t><hub-t class="l-en">The <strong>Value Area</strong> is the price range holding roughly 70% of total volume, built by expanding out from the POC, up and down, until that threshold is reached. Its two edges have names: <strong>VAH</strong> (<em>Value Area High</em>) above, <strong>VAL</strong> (<em>Value Area Low</em>) below.</hub-t><hub-t class="l-es">La <strong>Value Area</strong> es el rango de precios que contiene aproximadamente el 70 % del volumen total, construido expandiéndose desde el POC hacia arriba y hacia abajo hasta alcanzar ese umbral. Sus dos límites tienen nombre: <strong>VAH</strong> (<em>Value Area High</em>) arriba, <strong>VAL</strong> (<em>Value Area Low</em>) abajo.</hub-t><hub-t class="l-de">Die <strong>Value Area</strong> ist die Preisspanne, die etwa 70 % des Gesamtvolumens enthält; sie wird vom POC aus nach oben und unten erweitert, bis diese Schwelle erreicht ist. Ihre beiden Grenzen haben Namen: <strong>VAH</strong> (<em>Value Area High</em>) oben, <strong>VAL</strong> (<em>Value Area Low</em>) unten.</hub-t></li></ul><p><hub-t class="l-fr">Tout ce qui est dans la Value Area est un prix que le marché a jugé « juste » pendant la session ; tout ce qui est en dehors est un prix qu'il a exploré puis rejeté.</hub-t><hub-t class="l-en">Everything inside the Value Area is a price the market judged "fair" during the session; everything outside is a price it explored and then rejected.</hub-t><hub-t class="l-es">Todo lo que está dentro de la Value Area es un precio que el mercado juzgó «justo» durante la sesión; todo lo que está fuera es un precio que exploró y luego rechazó.</hub-t><hub-t class="l-de">Alles innerhalb der Value Area ist ein Preis, den der Markt während der Session als „fair“ beurteilt hat; alles außerhalb ist ein Preis, den er erkundet und dann abgelehnt hat.</hub-t></p>
+      <p class="l-fr">Ces bornes servent surtout quand le prix les franchit. S'il ouvre <strong>hors</strong> de la value de la veille, y rentre et s'y maintient (deux périodes de 30 minutes d'affilée à l'intérieur), la traversée jusqu'à la borne opposée devient le scénario à surveiller. C'est la règle dite « des 80 % », héritée du Market Profile : le chiffre fait partie de son nom, il ne garantit rien.</p>
+      <p class="l-en">These edges matter most when price crosses them. If it opens <strong>outside</strong> the prior day's value, re-enters it and stays there (two consecutive 30-minute periods inside), a move across to the opposite edge becomes the scenario to watch. This is the so-called “80% rule”, inherited from Market Profile: the number is part of its name, it guarantees nothing.</p>
+      <p class="l-es">Estos límites importan sobre todo cuando el precio los cruza. Si abre <strong>fuera</strong> de la value del día anterior, vuelve a entrar y se mantiene dentro (dos periodos seguidos de 30 minutos), el recorrido hasta el límite opuesto pasa a ser el escenario a vigilar. Es la llamada «regla del 80 %», heredada del Market Profile: la cifra forma parte de su nombre, no garantiza nada.</p>
+      <p class="l-de">Diese Grenzen zählen vor allem, wenn der Preis sie überquert. Eröffnet er <strong>außerhalb</strong> der Value des Vortags, kehrt zurück und hält sich darin (zwei 30-Minuten-Perioden in Folge), wird der Weg bis zur gegenüberliegenden Grenze zum Szenario, das du beobachtest. Das ist die sogenannte „80-%-Regel“ aus dem Market Profile: Die Zahl gehört zum Namen, sie garantiert nichts.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="vp-build"></div>
+      <figcaption>
+        <span class="l-fr">Le même volume, deux vues. À gauche, les bougies de la session. À droite, le même volume réparti par prix : <b>le POC est le pic, VAH et VAL bornent la zone qui contient l'essentiel de l'activité.</b></span>
+        <span class="l-en">The same volume, two views. On the left, the session's candles. On the right, that same volume sorted by price: <b>the POC is the peak, VAH and VAL bound the zone holding most of the activity.</b></span>
+        <span class="l-es">El mismo volumen, dos vistas. A la izquierda, las velas de la sesión. A la derecha, el mismo volumen repartido por precio: <b>el POC es el pico, VAH y VAL delimitan la zona que concentra la mayor parte de la actividad.</b></span>
+        <span class="l-de">Dasselbe Volumen, zwei Ansichten. Links die Kerzen der Session. Rechts dasselbe Volumen nach Preis verteilt: <b>Der POC ist der Gipfel, VAH und VAL begrenzen die Zone, die den Großteil der Aktivität enthält.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="naked">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">Naked POC &amp; niveaux hérités</span><span class="l-en">Naked POC &amp; inherited levels</span><span class="l-es">Naked POC &amp; niveles heredados</span><span class="l-de">Naked POC &amp; geerbte Level</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">La mémoire ne s'efface pas à la cloche de clôture.</p>
+      <p class="ch-sub l-en">Memory doesn't erase at the closing bell.</p>
+      <p class="ch-sub l-es">La memoria no se borra con la campana de cierre.</p>
+      <p class="ch-sub l-de">Das Gedächtnis löscht sich nicht mit der Schlussglocke.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un POC est <strong>naked</strong> (« nu ») tant qu'aucune séance suivante n'est revenue le toucher. La journée qui l'a produit est terminée, et rien ne s'est échangé à ce prix depuis : la valeur y a été établie une fois, jamais réévaluée. D'où son comportement, plus proche d'une destination que d'un support ou d'une résistance : le prix y va volontiers, ralentit, tourne. Dès qu'une séance le touche, il perd ce statut.</p>
+      <p class="l-en">A POC is <strong>naked</strong> as long as no later session has come back to touch it. The day that produced it is over, and nothing has traded at that price since: value was established there once and never re-assessed. Hence its behaviour, closer to a destination than to support or resistance: price goes there readily, slows, rotates. As soon as a session touches it, it loses that status.</p>
+      <p class="l-es">Un POC es <strong>naked</strong> («desnudo») mientras ninguna sesión posterior haya vuelto a tocarlo. El día que lo produjo ha terminado y desde entonces no se ha negociado nada a ese precio: el valor se fijó allí una vez y nunca se reevaluó. De ahí su comportamiento, más cercano a un destino que a un soporte o una resistencia: el precio va con facilidad, frena, gira. En cuanto una sesión lo toca, pierde esa condición.</p>
+      <p class="l-de">Ein POC ist <strong>naked</strong> („nackt“), solange keine spätere Session ihn wieder berührt hat. Der Tag, der ihn erzeugt hat, ist vorbei, und seither wurde zu diesem Preis nichts gehandelt: Der Wert wurde dort einmal festgestellt und nie neu bewertet. Daher sein Verhalten, eher Ziel als Unterstützung oder Widerstand: Der Preis läuft ihn gern an, wird langsamer, dreht. Sobald eine Session ihn berührt, verliert er diesen Status.</p>
+    </div><div data-film="itineraire"></div>
+  </div>
+</section>
+<section id="formes">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Les formes de profil</span><span class="l-en">Profile shapes</span><span class="l-es">Las formas del perfil</span><span class="l-de">Die Profilformen</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Les mêmes lettres que dans <em>Footprint Anatomie</em> : le même principe, à une autre échelle.</p>
+      <p class="ch-sub l-en">The same letters as in <em>Footprint Anatomie</em>: the same principle, at another scale.</p>
+      <p class="ch-sub l-es">Las mismas letras que en <em>Footprint Anatomie</em>: el mismo principio, a otra escala.</p>
+      <p class="ch-sub l-de">Dieselben Buchstaben wie in <em>Footprint Anatomie</em>: dasselbe Prinzip, nur auf einer anderen Skala.</p>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Même alphabet, deux échelles</span><span class="l-en">Same alphabet, two scales</span><span class="l-es">Mismo alfabeto, dos escalas</span><span class="l-de">Dasselbe Alphabet, zwei Skalen</span></span>
+      <p class="l-fr"><em>Footprint Anatomie</em> chapitre 5 nomme P, b, D les silhouettes d'une <strong>bougie</strong>. Ce chapitre nomme P, b, D les silhouettes d'une <strong>session entière</strong>. Le principe visuel est identique (volume concentré en haut, en bas, ou réparti) appliqué à deux objets de tailles différentes. Une fois l'un compris, l'autre est immédiat.</p>
+      <p class="l-en"><em>Footprint Anatomie</em> chapter 5 names P, b, D the silhouettes of a <strong>candle</strong>. This chapter names P, b, D the silhouettes of an <strong>entire session</strong>. The visual principle is identical (volume concentrated at the top, at the bottom, or spread out) applied to two objects of different sizes. Once you understand one, the other is immediate.</p>
+      <p class="l-es"><em>Footprint Anatomie</em> capítulo 5 llama P, b, D a las siluetas de una <strong>vela</strong>. Este capítulo llama P, b, D a las siluetas de una <strong>sesión entera</strong>. El principio visual es idéntico (volumen concentrado arriba, abajo o repartido) aplicado a dos objetos de distinto tamaño. Una vez entendido uno, el otro es inmediato.</p>
+      <p class="l-de"><em>Footprint Anatomie</em> Kapitel 5 nennt P, b, D die Silhouetten einer <strong>Kerze</strong>. Dieses Kapitel nennt P, b, D die Silhouetten einer <strong>ganzen Session</strong>. Das visuelle Prinzip ist identisch – Volumen oben konzentriert, unten oder verteilt – angewendet auf zwei Objekte unterschiedlicher Größe. Wenn du das eine verstanden hast, ist das andere sofort klar.</p>
+    </div>
+    <div>
+      <ul><li><hub-t class="l-fr">La <strong>P</strong> a son volume massé en haut, une traîne fine en dessous : la séance a exploré vers le bas, puis s'est fixée près du sommet. Elle vient souvent de vendeurs à découvert qui rachètent, et cette hausse-là peut manquer d'acheteurs neufs le lendemain.</hub-t><hub-t class="l-en">A <strong>P</strong> has its volume stacked at the top and a thin tail below: the session explored downward, then settled near the high. It often comes from short sellers buying back, and that kind of rise can lack fresh buyers the next day.</hub-t><hub-t class="l-es">La <strong>P</strong> tiene su volumen acumulado arriba y una cola fina debajo: la sesión exploró hacia abajo y luego se fijó cerca del máximo. Suele venir de vendedores en corto que recompran, y a esa subida pueden faltarle compradores nuevos al día siguiente.</hub-t><hub-t class="l-de">Beim <strong>P</strong> ballt sich das Volumen oben, darunter hängt ein dünner Schweif: Die Session hat nach unten sondiert und sich dann nahe dem Hoch festgesetzt. Oft stecken Leerverkäufer dahinter, die eindecken, und so einem Anstieg können am nächsten Tag frische Käufer fehlen.</hub-t></li><li><hub-t class="l-fr">La <strong>b</strong> est son miroir : du volume en bas, une traîne au-dessus, souvent des acheteurs qui liquident.</hub-t><hub-t class="l-en">A <strong>b</strong> is its mirror: volume at the bottom, a tail above, often longs liquidating.</hub-t><hub-t class="l-es">La <strong>b</strong> es su espejo: volumen abajo, cola arriba, a menudo compradores que liquidan.</hub-t><hub-t class="l-de">Das <strong>b</strong> ist das Spiegelbild: Volumen unten, Schweif oben, oft Käufer, die liquidieren.</hub-t></li><li><hub-t class="l-fr">La <strong>D</strong> répartit le volume sur toute la fourchette, épais au centre : une séance à double sens, sans camp dominant.</hub-t><hub-t class="l-en">A <strong>D</strong> spreads volume across the whole range, thick in the middle: a two-sided session with no dominant side.</hub-t><hub-t class="l-es">La <strong>D</strong> reparte el volumen por todo el rango, grueso en el centro: una sesión de doble sentido, sin bando dominante.</hub-t><hub-t class="l-de">Das <strong>D</strong> verteilt das Volumen über die ganze Spanne, in der Mitte dick: eine zweiseitige Session ohne dominierende Seite.</hub-t></li><li><hub-t class="l-fr">La <strong>double distribution</strong> montre deux pics séparés par un creux : deux valeurs se sont formées dans la même journée, souvent parce qu'une nouvelle a fait sauter le marché de l'une à l'autre.</hub-t><hub-t class="l-en">A <strong>double distribution</strong> shows two peaks separated by a trough: two values formed in the same day, often because news jumped the market from one to the other.</hub-t><hub-t class="l-es">La <strong>doble distribución</strong> muestra dos picos separados por un valle: se formaron dos valores en el mismo día, a menudo porque una noticia hizo saltar al mercado de uno a otro.</hub-t><hub-t class="l-de">Die <strong>Doppelverteilung</strong> zeigt zwei Spitzen mit einem Tal dazwischen: Am selben Tag haben sich zwei Werte gebildet, oft weil eine Nachricht den Markt vom einen zum anderen springen ließ.</hub-t></li></ul>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="vp-shapes"></div>
+      <figcaption>
+        <span class="l-fr">Quatre silhouettes de session. <b>Le même principe que la P, la b et la D d'une bougie, juste zoomé sur une journée entière au lieu d'un seul niveau de prix.</b></span>
+        <span class="l-en">Four session silhouettes. <b>The same principle as a candle's P, b and D, just zoomed out to a whole day instead of a single price level.</b></span>
+        <span class="l-es">Cuatro siluetas de sesión. <b>El mismo principio que la P, la b y la D de una vela, solo que ampliado a un día entero en lugar de a un único nivel de precio.</b></span>
+        <span class="l-de">Vier Session-Silhouetten. <b>Dasselbe Prinzip wie das P, b und D einer Kerze – nur herausgezoomt auf einen ganzen Tag statt auf ein einzelnes Preislevel.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="vwap">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2>VWAP</h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">La moyenne que tout le monde regarde, et ce qu'elle mesure exactement.</p>
+      <p class="ch-sub l-en">The average everyone watches, and what it actually measures.</p>
+      <p class="ch-sub l-es">La media que todo el mundo mira, y lo que mide exactamente.</p>
+      <p class="ch-sub l-de">Der Durchschnitt, auf den alle schauen, und was er genau misst.</p>
+    </div>
+    <div>
+      <p class="l-fr">Le <strong>VWAP</strong> (<em>Volume Weighted Average Price</em>) est le prix moyen de la session, pondéré par le volume de chaque transaction, pas une simple moyenne des prix, mais une moyenne où les gros blocs pèsent plus que les petits. Concrètement : <code>VWAP = Σ(prix × volume) / Σ(volume)</code>, recalculé en continu depuis l'ouverture de la session. C'est le prix moyen de tout ce qui s'est échangé aujourd'hui : une bonne approximation du coût d'entrée de la foule, et l'étalon auquel beaucoup d'exécutions institutionnelles sont comparées.</p>
+      <p class="l-en">The <strong>VWAP</strong> (<em>Volume Weighted Average Price</em>) is the session's average price, weighted by each transaction's volume, not a plain average of prices, but one where large blocks weigh more than small ones. Concretely: <code>VWAP = Σ(price × volume) / Σ(volume)</code>, recalculated continuously from the session's open. It's the average price of everything that traded today: a good approximation of the crowd's entry cost, and the yardstick many institutional executions are measured against.</p>
+      <p class="l-es">El <strong>VWAP</strong> (<em>Volume Weighted Average Price</em>) es el precio medio de la sesión, ponderado por el volumen de cada transacción, no un simple promedio de precios, sino un promedio donde los bloques grandes pesan más que los pequeños. En concreto: <code>VWAP = Σ(precio × volumen) / Σ(volumen)</code>, recalculado de forma continua desde la apertura de la sesión. Es el precio medio de todo lo negociado hoy: una buena aproximación del coste de entrada de la multitud, y la vara con la que se miden muchas ejecuciones institucionales.</p>
+      <p class="l-de">Der <strong>VWAP</strong> (<em>Volume Weighted Average Price</em>) ist der Durchschnittspreis der Session, gewichtet mit dem Volumen jeder Transaktion – kein einfacher Mittelwert der Preise, sondern einer, in dem große Blöcke mehr wiegen als kleine. Konkret: <code>VWAP = Σ(Preis × Volumen) / Σ(Volumen)</code>, fortlaufend neu berechnet seit der Eröffnung der Session. Es ist der Durchschnittspreis von allem, was heute gehandelt wurde: eine gute Näherung für den Einstiegspreis der Masse und der Maßstab, an dem viele institutionelle Ausführungen gemessen werden.</p>
+      <p class="l-fr">Les <strong>bandes de déviation</strong> l'entourent à des multiples de l'écart-type des prix autour du VWAP (généralement 1σ et 2σ). En <strong>range</strong>, le prix oscille entre les bandes et les traverse souvent : le marché n'a pas de biais net, il revient sans cesse vers son coût moyen. En <strong>tendance</strong>, le prix colle à une bande extérieure et s'en écarte rarement : la totalité des participants du jour est en moyenne en profit (ou en perte) dans le même sens, ce qui alimente la continuation plutôt que le retour à la moyenne.</p>
+      <p class="l-en"><strong>Deviation bands</strong> surround it at multiples of the standard deviation of prices around VWAP (typically 1σ and 2σ). In a <strong>range</strong>, price oscillates between the bands and crosses them often: the market has no net bias, it keeps returning to its average cost. In a <strong>trend</strong>, price hugs an outer band and rarely strays from it: the entire day's cohort of participants is, on average, in profit (or in loss) in the same direction, which fuels continuation rather than mean reversion.</p>
+      <p class="l-es">Las <strong>bandas de desviación</strong> lo rodean a múltiplos de la desviación estándar de los precios alrededor del VWAP (normalmente 1σ y 2σ). En <strong>rango</strong>, el precio oscila entre las bandas y las cruza a menudo: el mercado no tiene un sesgo neto, vuelve una y otra vez a su coste medio. En <strong>tendencia</strong>, el precio se pega a una banda exterior y rara vez se aleja de ella: el conjunto de participantes del día está, de media, en beneficio (o en pérdida) en la misma dirección, lo que alimenta la continuación en lugar del retorno a la media.</p>
+      <p class="l-de">Die <strong>Abweichungsbänder</strong> umgeben ihn in Vielfachen der Standardabweichung der Preise um den VWAP (üblicherweise 1σ und 2σ). In der <strong>Range</strong> pendelt der Preis zwischen den Bändern und durchquert sie oft – der Markt hat keinen klaren Bias, er kehrt immer wieder zu seinen durchschnittlichen Kosten zurück. Im <strong>Trend</strong> klebt der Preis an einem äußeren Band und entfernt sich selten davon – die gesamte Teilnehmergruppe des Tages liegt im Schnitt in dieselbe Richtung im Gewinn (oder im Verlust), was die Fortsetzung statt der Rückkehr zum Mittelwert nährt.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="vp-vwap"></div>
+      <figcaption>
+        <span class="l-fr">À gauche, le prix colle à +1σ sans jamais revenir vers le VWAP : conviction directionnelle. À droite, le prix traverse les trois lignes sans arrêt : <b>aucun camp ne domine, la moyenne fait son travail de rappel.</b></span>
+        <span class="l-en">On the left, price hugs +1σ without ever coming back to VWAP: directional conviction. On the right, price crosses all three lines nonstop: <b>no side dominates, the average keeps doing its pull-back job.</b></span>
+        <span class="l-es">A la izquierda, el precio se pega a +1σ sin volver nunca hacia el VWAP: convicción direccional. A la derecha, el precio cruza las tres líneas sin parar: <b>ningún bando domina, la media hace su trabajo de retorno.</b></span>
+        <span class="l-de">Links klebt der Preis an +1σ, ohne je zum VWAP zurückzukehren: direktionale Überzeugung. Rechts durchquert der Preis alle drei Linien ständig: <b>Keine Seite dominiert, der Mittelwert erledigt seinen Job als Rückholer.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Le Footprint dessine le profil de toute la séance, de la nuit, de la zone visible ou d'une portion que tu traces en deux clics, avec le POC, la zone de valeur, les creux (LVN) et les bosses (HVN). Les POC jamais retouchés restent à l'écran, notés « nPOC ». Le profil et le VWAP existent aussi sur le Chart.</hub-t><hub-t class="l-en">The Footprint draws the profile of the whole session, of the night, of the visible area or of a portion you trace in two clicks, with the POC, the value area, the troughs (LVN) and the peaks (HVN). POCs that were never revisited stay on screen, labelled “nPOC”. The profile and VWAP are also available on the Chart.</hub-t><hub-t class="l-es">El Footprint dibuja el perfil de toda la sesión, de la noche, de la zona visible o de un tramo que trazas en dos clics, con el POC, el área de valor, los valles (LVN) y los picos (HVN). Los POC nunca revisitados siguen en pantalla, marcados «nPOC». El perfil y el VWAP también están en el Chart.</hub-t><hub-t class="l-de">Der Footprint zeichnet das Profil der ganzen Session, der Nacht, des sichtbaren Bereichs oder eines Abschnitts, den du mit zwei Klicks markierst, mit POC, Value Area, Tälern (LVN) und Spitzen (HVN). Nie wieder berührte POCs bleiben als „nPOC“ auf dem Schirm. Profil und VWAP gibt es auch auf dem Chart.</hub-t></p></aside></div>
+</section>
+<section id="inventaire">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">Inventaire</span><span class="l-en">Inventory</span><span class="l-es">Inventario</span><span class="l-de">Inventar</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr"><em>Orderflow US Open</em> l'applique déjà en temps réel. Voici ce que le mot signifie structurellement.</p>
+      <p class="ch-sub l-en"><em>Orderflow US Open</em> already applies this live. Here's what the word means structurally.</p>
+      <p class="ch-sub l-es"><em>Orderflow US Open</em> ya lo aplica en tiempo real. Aquí está lo que significa la palabra a nivel estructural.</p>
+      <p class="ch-sub l-de"><em>Orderflow US Open</em> wendet es bereits in Echtzeit an. Hier steht, was das Wort strukturell bedeutet.</p>
+    </div>
+    <div>
+      <p class="l-fr">L'<strong>inventaire</strong> d'une cohorte de participants est sa position nette accumulée par rapport à son propre coût moyen, exactement ce que le VWAP approxime pour l'ensemble de la session. Un groupe « long en profit » a un coût moyen sous le prix actuel ; un groupe « long piégé » l'a au-dessus. Le VWAP est donc plus qu'une ligne : c'est la frontière qui sépare la foule en profit de la foule en perte, ce qui explique pourquoi il agit si souvent comme aimant ou comme mur.</p>
+      <p class="l-en">A cohort of participants' <strong>inventory</strong> is its accumulated net position relative to its own average cost, exactly what VWAP approximates for the whole session. A "long, in profit" group has an average cost below current price; a "long, trapped" group has it above. VWAP is therefore more than a line: it's the boundary separating the profitable crowd from the losing one, which is why it so often acts as a magnet or a wall.</p>
+      <p class="l-es">El <strong>inventario</strong> de una cohorte de participantes es su posición neta acumulada respecto a su propio coste medio, exactamente lo que el VWAP aproxima para el conjunto de la sesión. Un grupo «largo en beneficio» tiene un coste medio por debajo del precio actual; un grupo «largo atrapado» lo tiene por encima. El VWAP es, por tanto, más que una línea: es la frontera que separa a la multitud en beneficio de la multitud en pérdida, lo que explica por qué actúa tan a menudo como imán o como muro.</p>
+      <p class="l-de">Das <strong>Inventar</strong> einer Teilnehmergruppe ist ihre aufgebaute Netto-Position im Verhältnis zu ihren eigenen durchschnittlichen Kosten – genau das, was der VWAP für die gesamte Session annähert. Eine Gruppe „Long im Gewinn“ hat ihre durchschnittlichen Kosten unter dem aktuellen Preis; eine Gruppe „Long gefangen“ darüber. Der VWAP ist also mehr als eine Linie: Er ist die Grenze, die die Masse im Gewinn von der Masse im Verlust trennt – deshalb wirkt er so oft als Magnet oder als Wand.</p>
+      <p class="l-fr"><em>Orderflow US Open</em> chapitre 2 applique cette idée au moment le plus chargé de la journée : après une montée de nuit sans pullback, les participants sont tous acheteurs, et l'open corrige souvent cet excès avant de choisir un sens.</p>
+      <p class="l-en"><em>Orderflow US Open</em> chapter 2 applies this idea to the busiest moment of the day: after an overnight rise with no pullback, participants are all long, and the open often corrects that excess before choosing a direction.</p>
+      <p class="l-es"><em>Orderflow US Open</em> capítulo 2 aplica esta idea al momento más cargado del día: tras una subida nocturna sin pullback, todos los participantes están comprados, y la apertura suele corregir ese exceso antes de elegir un sentido.</p>
+      <p class="l-de"><em>Orderflow US Open</em> Kapitel 2 wendet diese Idee auf den hektischsten Moment des Tages an: Nach einem Anstieg über Nacht ohne Pullback sind alle Teilnehmer long, und die Eröffnung baut diesen Überhang oft ab, bevor sie sich für eine Richtung entscheidet.</p>
+    </div>
+  </div>
+</section>
+<section id="microscope">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">Profil × orderflow</span><span class="l-en">Profile × orderflow</span><span class="l-es">Perfil × orderflow</span><span class="l-de">Profil × Orderflow</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le profil dit où regarder. Le footprint dit ce qui s'y passe.</p>
+      <p class="ch-sub l-en">The profile tells you where to look. The footprint tells you what's happening there.</p>
+      <p class="ch-sub l-es">El perfil dice dónde mirar. El footprint dice qué está pasando allí.</p>
+      <p class="ch-sub l-de">Das Profil sagt dir, wohin du schauen sollst. Der Footprint sagt dir, was dort passiert.</p>
+    </div>
+    <div>
+      <p class="l-fr">Un profil sans footprint donne une carte sans loupe : tu sais que le POC, le VAH, un nPOC sont des endroits qui comptent, mais pas ce qui s'y joue au contact. <em>Footprint Anatomie</em> fournit exactement cette loupe (cellule bid×ask, imbalance, delta de bougie) et ce module lui indique enfin où la poser en priorité : les bornes de la Value Area, les naked POC, les zones de double distribution. Un footprint chargé loin de tout niveau de profil est du bruit décoratif (<em>Footprint Anatomie</em>, chapitre 7) ; le même footprint au contact d'une VAH ou d'un nPOC est une question posée au bon endroit.</p>
+      <p class="l-en">A profile without a footprint gives you a map with no magnifying glass: you know the POC, the VAH, an nPOC are places that matter, but not what's happening there on contact. <em>Footprint Anatomie</em> supplies exactly that glass (bid×ask cell, imbalance, candle delta) and this module finally gives it a priority place to point: the Value Area's edges, naked POCs, double-distribution zones. A loaded footprint far from any profile level is decorative noise (<em>Footprint Anatomie</em>, chapter 7); the same footprint on contact with a VAH or an nPOC is a question asked in the right place.</p>
+      <p class="l-es">Un perfil sin footprint es un mapa sin lupa: sabes que el POC, la VAH o un nPOC son lugares que importan, pero no qué se juega allí al contacto. <em>Footprint Anatomie</em> aporta justo esa lupa (celda bid×ask, imbalance, delta de vela) y este módulo por fin le indica dónde colocarla en prioridad: los límites de la Value Area, los naked POC, las zonas de doble distribución. Un footprint cargado lejos de cualquier nivel del perfil es ruido decorativo (<em>Footprint Anatomie</em>, capítulo 7); el mismo footprint al contacto de una VAH o de un nPOC es una pregunta hecha en el lugar correcto.</p>
+      <p class="l-de">Ein Profil ohne Footprint ist eine Karte ohne Lupe: Du weißt, dass der POC, das VAH, ein nPOC wichtige Orte sind, aber nicht, was dort beim Kontakt passiert. <em>Footprint Anatomie</em> liefert genau diese Lupe – Bid×Ask-Zelle, Imbalance, Kerzen-Delta – und dieses Modul sagt ihr endlich, wo sie zuerst angesetzt wird: an den Grenzen der Value Area, an Naked POCs, in Zonen mit Doppelverteilung. Ein vollgeladener Footprint fernab jedes Profil-Levels ist dekoratives Rauschen (<em>Footprint Anatomie</em>, Kapitel 7); derselbe Footprint im Kontakt mit einem VAH oder einem nPOC ist eine Frage am richtigen Ort.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="vp-chain"></div>
+      <figcaption>
+        <span class="l-fr">L'inventaire décide du scénario ; le profil de la veille décide où pointer le footprint pour le confirmer. <b>Trois modules, une seule chaîne de lecture.</b></span>
+        <span class="l-en">Inventory decides the scenario; yesterday's profile decides where to point the footprint to confirm it. <b>Three modules, one reading chain.</b></span>
+        <span class="l-es">El inventario decide el escenario; el perfil de ayer decide dónde apuntar el footprint para confirmarlo. <b>Tres módulos, una sola cadena de lectura.</b></span>
+        <span class="l-de">Das Inventar entscheidet über das Szenario; das Profil von gestern entscheidet, wo der Footprint zur Bestätigung angesetzt wird. <b>Drei Module, eine einzige Lesekette.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Les règles d'or</span><span class="l-en">The golden rules</span><span class="l-es">Las reglas de oro</span><span class="l-de">Die goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Cinq principes. Aucun ne trade : tous protègent contre le fait de lire un niveau sans savoir ce qu'il représente.</p>
+      <p class="ch-sub l-en">Five principles. None of them trades: all of them guard against reading a level without knowing what it represents.</p>
+      <p class="ch-sub l-es">Cinco principios. Ninguno opera: todos protegen contra el error de leer un nivel sin saber qué representa.</p>
+      <p class="ch-sub l-de">Fünf Prinzipien. Keines davon tradet – alle schützen davor, ein Level zu lesen, ohne zu wissen, was es darstellt.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">Un profil n'ajoute rien au graphique : il le réorganise</hub-t><hub-t class="l-en">A profile adds nothing to the chart: it reorganises it</hub-t><hub-t class="l-es">Un perfil no añade nada al gráfico: lo reorganiza</hub-t><hub-t class="l-de">Ein Profil fügt dem Chart nichts hinzu – es ordnet ihn neu</hub-t></h4><p><hub-t class="l-fr">Même volume que le footprint, projeté sur le prix plutôt que sur le temps.</hub-t><hub-t class="l-en">The same volume as the footprint, projected onto price instead of time.</hub-t><hub-t class="l-es">El mismo volumen que el footprint, proyectado sobre el precio en lugar de sobre el tiempo.</hub-t><hub-t class="l-de">Dasselbe Volumen wie im Footprint, projiziert auf den Preis statt auf die Zeit.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Value Area, ce n'est pas support/résistance</hub-t><hub-t class="l-en">Value Area isn't support/resistance</hub-t><hub-t class="l-es">La Value Area no es soporte/resistencia</hub-t><hub-t class="l-de">Die Value Area ist nicht Unterstützung/Widerstand</hub-t></h4><p><hub-t class="l-fr">C'est une trace de consensus : se lit à l'acceptation (clôtures + volume), pas à la mèche.</hub-t><hub-t class="l-en">It's a trace of consensus: read on acceptance (closes + volume), not on the wick.</hub-t><hub-t class="l-es">Es un rastro de consenso: se lee en la aceptación (cierres + volumen), no en la mecha.</hub-t><hub-t class="l-de">Sie ist eine Spur des Konsenses – man liest sie an der Akzeptanz (Schlusskurse + Volumen), nicht am Docht.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">P, b, D existent à deux échelles dans ce cours</hub-t><hub-t class="l-en">P, b, D exist at two scales in this course</hub-t><hub-t class="l-es">P, b, D existen a dos escalas en este curso</hub-t><hub-t class="l-de">P, b, D gibt es in diesem Kurs auf zwei Skalen</hub-t></h4><p><hub-t class="l-fr">Une bougie (Footprint Anatomie) ou une session entière (ce module), même principe, mais sache toujours de laquelle il s'agit.</hub-t><hub-t class="l-en">One candle (Footprint Anatomie) or a whole session (this module), same principle, don't confuse which one context calls for.</hub-t><hub-t class="l-es">Una vela (Footprint Anatomie) o una sesión entera (este módulo), mismo principio, pero ten siempre claro de cuál se trata.</hub-t><hub-t class="l-de">Eine Kerze (Footprint Anatomie) oder eine ganze Session (dieses Modul) – dasselbe Prinzip, aber wisse immer, um welche es geht.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">VWAP est une frontière de profit, pas juste une moyenne</hub-t><hub-t class="l-en">VWAP is a profit boundary, not just an average</hub-t><hub-t class="l-es">El VWAP es una frontera de beneficio, no solo una media</hub-t><hub-t class="l-de">Der VWAP ist eine Gewinngrenze, nicht nur ein Durchschnitt</hub-t></h4><p><hub-t class="l-fr">Il sépare la foule qui gagne de la foule qui perd : c'est pour ça qu'il attire ou repousse.</hub-t><hub-t class="l-en">It separates the winning crowd from the losing one: that's why it attracts or repels.</hub-t><hub-t class="l-es">Separa a la multitud que gana de la multitud que pierde: por eso atrae o repele.</hub-t><hub-t class="l-de">Er trennt die gewinnende Masse von der verlierenden – deshalb zieht er an oder stößt ab.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Un footprint loin de tout niveau de profil est décoratif</hub-t><hub-t class="l-en">A footprint far from any profile level is decorative</hub-t><hub-t class="l-es">Un footprint lejos de cualquier nivel del perfil es decorativo</hub-t><hub-t class="l-de">Ein Footprint fernab jedes Profil-Levels ist dekorativ</hub-t></h4><p><hub-t class="l-fr">Pointe-le sur la VAH, la VAL, un nPOC, pas au hasard sur le graphique.</hub-t><hub-t class="l-en">Point it at the VAH, the VAL, an nPOC, not randomly on the chart.</hub-t><hub-t class="l-es">Apúntalo a la VAH, la VAL, un nPOC, no al azar sobre el gráfico.</hub-t><hub-t class="l-de">Setze ihn am VAH, am VAL, an einem nPOC an – nicht zufällig irgendwo im Chart.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Ce module enseigne un <strong>vocabulaire de niveaux, pas un système de trading</strong>. Nommer un POC ou une bande VWAP ne dit ni quand entrer ni combien risquer : c'est le rôle des modules qui l'appliquent (<em>Breakout Mastery 2</em>, <em>Orderflow US Open</em>, <em>Footprint Anatomie</em>). Un vocabulaire correct produit quand même des séries perdantes.</p>
+      <p class="l-en">This module teaches a <strong>level vocabulary, not a trading system</strong>. Naming a POC or a VWAP band tells you neither when to enter nor how much to risk: that's the job of the modules that apply it (<em>Breakout Mastery 2</em>, <em>Orderflow US Open</em>, <em>Footprint Anatomie</em>). Correct vocabulary still produces losing streaks.</p>
+      <p class="l-es">Este módulo enseña un <strong>vocabulario de niveles, no un sistema de trading</strong>. Nombrar un POC o una banda de VWAP no te dice cuándo entrar ni cuánto arriesgar: eso es trabajo de los módulos que lo aplican (<em>Breakout Mastery 2</em>, <em>Orderflow US Open</em>, <em>Footprint Anatomie</em>). Un vocabulario correcto produce igualmente rachas perdedoras.</p>
+      <p class="l-de">Dieses Modul vermittelt ein <strong>Vokabular der Level, kein Tradingsystem</strong>. Einen POC oder ein VWAP-Band zu benennen sagt dir weder, wann du einsteigen, noch, wie viel du riskieren sollst – das ist Aufgabe der Module, die es anwenden (<em>Breakout Mastery 2</em>, <em>Orderflow US Open</em>, <em>Footprint Anatomie</em>). Auch ein korrektes Vokabular produziert Verlustserien.</p>
+    </div>
+  </div>
+</section>
+</body></html>

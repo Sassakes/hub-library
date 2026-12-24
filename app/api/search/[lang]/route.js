@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { getLibrary, getLesson } from "@/lib/library";
 import { LANGS } from "@/lib/i18n-constants";
-import { GLOSSARY } from "@/lib/glossary";
-import { slugify } from "@/lib/lesson";
+import { GLOSSARY, LEXICON } from "@/lib/glossary";
 
 export const revalidate = 300;
 
@@ -25,10 +24,12 @@ export async function GET(_req, { params: { lang } }) {
     }
     return lexicon?.href || `/${lang}`;
   };
+  const names = (id) => Object.keys(GLOSSARY).filter((k) => LEXICON[k] === id).map((k) => `${k} ${GLOSSARY[k][0]}`).join(" ");
   const terms = [
-    ...entries.map((x) => ({ name: x.name, more: GLOSSARY[x.name]?.[0] || "", show: x.text, href: `${lexicon.href}#${x.id}` })),
+    // Une fiche répond aussi au nom complet de ses sigles (« VAH / VAL » : Value Area High).
+    ...entries.map((x) => ({ name: x.name, more: names(x.id), show: x.text, href: `${lexicon.href}#${x.id}` })),
     ...Object.entries(GLOSSARY)
-      .filter(([k]) => !has.has(slugify(k)))
+      .filter(([k]) => !has.has(LEXICON[k]))
       .map(([k, g]) => ({ name: k, more: g[0], show: `${g[0]} : ${g[i]}`, href: homeOf(k) })),
   ];
 

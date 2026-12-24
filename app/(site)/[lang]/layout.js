@@ -1,5 +1,7 @@
 import "@/app/site.css";
 import "@/app/lesson.css";
+import "@/app/film.css";
+import "@/app/figure.css";
 import { notFound } from "next/navigation";
 import { FONTS } from "@/app/fonts";
 import { LANGS } from "@/lib/i18n-constants";

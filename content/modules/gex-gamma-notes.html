@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="GEX &amp; Gamma — Notes de terrain · NQ / ES" data-title-en="GEX &amp; Gamma — Field Notes · NQ / ES" data-title-es="GEX &amp; Gamma — Notas de campo · NQ / ES" data-title-de="GEX &amp; Gamma — Feldnotizen · NQ / ES"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEX &amp; Gamma — Notes de terrain · NQ / ES</title>
+<style>
+  :root{
+    --void:#0E0E10;
+    --panel:#151519;
+    --panel-2:#1B1B20;
+    --line:#26262C;
+    --gold:#F0B90B;
+    --teal:#26A69A;
+    --red:#EF5350;
+    --ink:#EAEAEC;
+    --muted:#8A8A93;
+    --mono:'JetBrains Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.62;
+    font-size:16px;
+    background-image:
+      linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+    background-size:32px 32px;
+  }
+  .wrap{max-width:47rem;margin:0 auto;padding:0 1.15rem;}
+  header{border-bottom:1px solid var(--line);background:rgba(14,14,16,.6);}
+  .bar{
+    display:flex;align-items:center;gap:.6rem;
+    padding:.7rem 1.15rem;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:.72rem;color:var(--muted);
+    max-width:47rem;margin:0 auto;
+  }
+  .dots{display:flex;gap:.4rem;}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block;}
+  .dots i:nth-child(1){background:#3a3a40;}
+  .dots i:nth-child(2){background:#3a3a40;}
+  .dots i:nth-child(3){background:#3a3a40;}
+  .bar .path{color:var(--muted);}
+  .bar .spacer{flex:1;}
+  .chip{
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;
+    border:1px solid var(--line);border-radius:999px;padding:.16rem .55rem;color:var(--ink);
+  }
+  .hero{padding:2.6rem 0 2.1rem;}
+  .prompt{
+    font-family:var(--mono);font-size:.82rem;color:var(--teal);
+    margin-bottom:1.4rem;word-break:break-word;
+  }
+  .prompt .usr{color:var(--gold);}
+  .cursor{
+    display:inline-block;width:.55em;height:1.05em;background:var(--teal);
+    transform:translateY(.18em);margin-left:.15em;animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  h1{
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(1.75rem,6.2vw,2.6rem);line-height:1.08;
+    letter-spacing:-.01em;margin:0 0 1rem;
+  }
+  .thesis{font-size:clamp(1rem,3.1vw,1.12rem);color:#cfcfd4;max-width:38rem;margin:0 0 1.6rem;}
+  .thesis strong{color:var(--gold);font-weight:600;}
+  .legend{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-family:var(--mono);font-size:.7rem;}
+  .legend span{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);letter-spacing:.02em;}
+  .legend b{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .lg-gold{background:var(--blue);} .lg-teal{background:var(--teal);} .lg-red{background:var(--red);}
+  section{padding:2.4rem 0;border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:.55rem;
+  }
+  h2{font-family:var(--mono);font-weight:700;font-size:clamp(1.3rem,4.4vw,1.7rem);margin:0 0 1rem;letter-spacing:-.01em;}
+  h3{font-family:var(--mono);font-size:.95rem;font-weight:600;color:var(--ink);margin:1.6rem 0 .5rem;}
+  p{margin:0 0 1rem;}
+  p strong{color:var(--ink);font-weight:600;}
+  em{color:var(--gold);font-style:normal;}
+  .call{
+    border:1px solid var(--line);border-left:2px solid var(--gold);
+    background:var(--panel);border-radius:0 8px 8px 0;
+    padding:1rem 1.1rem;margin:1.2rem 0;
+  }
+  .call .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:.4rem;}
+  .call p:last-child{margin-bottom:0;}
+  .call.teal{border-left-color:var(--teal);}
+  .call.teal .k{color:var(--teal);}
+  .call.red{border-left-color:var(--red);}
+  .call.red .k{color:var(--red);}
+  .formula{
+    font-family:var(--mono);font-size:.86rem;color:var(--ink);
+    background:#0a0a0c;border:1px solid var(--line);border-radius:8px;
+    padding:.95rem 1rem;margin:1rem 0 1.3rem;overflow-x:auto;white-space:nowrap;
+  }
+  .formula .op{color:var(--gold);} .formula .pl{color:var(--teal);} .formula .mi{color:var(--red);}
+  .twist{display:grid;gap:.6rem;margin:1rem 0 1.2rem;}
+  .twist .row{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;background:var(--panel);}
+  .twist .tg{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.03em;padding:.18rem .5rem;border-radius:5px;flex:none;margin-top:.05rem;}
+  .twist .long .tg,.tg.long{color:var(--teal);background:rgba(38,166,154,.12);border:1px solid rgba(38,166,154,.35);}
+  .twist .short .tg,.tg.short{color:var(--red);background:rgba(239,83,80,.12);border:1px solid rgba(239,83,80,.35);}
+  .twist .row p{margin:0;font-size:.93rem;}
+  .ladder{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:var(--panel);margin:1.2rem 0 .6rem;
+  }
+  .rung{position:relative;text-align:center;padding:.1rem 0;background:var(--panel-2);}
+  .rung .line{border-top:1px solid #3a3a42;margin:0 .9rem;}
+  .rung .flipline{border-top:2px dashed var(--blue);margin:0 .9rem;}
+  .rung .tag{
+    position:relative;top:-.72em;display:inline-block;background:var(--panel-2);
+    padding:0 .6rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;color:var(--muted);
+  }
+  .rung .tag b{color:var(--ink);font-weight:600;}
+  .rung.flip .tag{font-size:.72rem;color:var(--blue);}
+  .rung.flip .tag .sub{display:block;color:var(--muted);font-size:.6rem;margin-top:.15rem;letter-spacing:0;}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:.35rem;}
+  .dot.red{background:var(--red);} .dot.teal{background:var(--teal);}
+  .zone{padding:1rem .9rem;text-align:center;transition:background .25s,opacity .25s;}
+  .zone .zk{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.03em;}
+  .zone .zsub{font-size:.74rem;color:var(--muted);margin-top:.15rem;}
+  .zone .glyph{font-family:var(--mono);color:var(--muted);font-size:.95rem;letter-spacing:.5em;margin-top:.5rem;opacity:.6;}
+  .zone.long{background:rgba(38,166,154,.05);}
+  .zone.long .zk{color:var(--teal);}
+  .zone.short{background:rgba(239,83,80,.05);}
+  .zone.short .zk{color:var(--red);}
+  .cap{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:center;margin:.2rem 0 1.4rem;}
+  .toggle{display:flex;gap:.5rem;justify-content:center;margin:1.1rem 0 .2rem;}
+  .toggle button{
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;cursor:pointer;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);
+    border-radius:7px;padding:.5rem 1rem;transition:all .18s;
+  }
+  .toggle button[data-set="long"][aria-pressed="true"]{color:var(--teal);border-color:var(--teal);background:rgba(38,166,154,.08);}
+  .toggle button[data-set="short"][aria-pressed="true"]{color:var(--red);border-color:var(--red);background:rgba(239,83,80,.08);}
+  .toggle button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .play{display:grid;gap:.8rem;margin:1.3rem 0 .4rem;}
+  @media(min-width:620px){.play{grid-template-columns:1fr 1fr;}}
+  .pcard{border:1px solid var(--line);border-radius:10px;padding:1rem 1.05rem;background:var(--panel);transition:opacity .25s,border-color .25s;}
+  .pcard .ph{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.03em;margin-bottom:.5rem;}
+  .pcard.long{border-top:2px solid var(--teal);}
+  .pcard.long .ph{color:var(--teal);}
+  .pcard.short{border-top:2px solid var(--red);}
+  .pcard.short .ph{color:var(--red);}
+  .pcard p{font-size:.92rem;margin:0 0 .55rem;}
+  .pcard p:last-child{margin-bottom:0;}
+  .pcard .do{color:var(--ink);}
+  .pcard .do strong{color:var(--gold);}
+  #regimes[data-regime="long"] .zone.short,
+  #regimes[data-regime="long"] .pcard.short{opacity:.35;}
+  #regimes[data-regime="long"] .zone.long{background:rgba(38,166,154,.12);}
+  #regimes[data-regime="long"] .pcard.long{border-color:var(--gold);}
+  #regimes[data-regime="short"] .zone.long,
+  #regimes[data-regime="short"] .pcard.long{opacity:.35;}
+  #regimes[data-regime="short"] .zone.short{background:rgba(239,83,80,.12);}
+  #regimes[data-regime="short"] .pcard.short{border-color:var(--gold);}
+  .defs{display:grid;gap:.65rem;margin:1.4rem 0 0;}
+  .defs .d{border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;background:var(--panel);}
+  .defs .dt{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:.2rem;}
+  .defs .dd{font-size:.9rem;color:#cfcfd4;}
+  ol.levels{counter-reset:lv;list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.7rem;}
+  ol.levels li{
+    counter-increment:lv;position:relative;padding:.75rem .9rem .75rem 2.9rem;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:.93rem;
+  }
+  ol.levels li::before{
+    content:counter(lv);position:absolute;left:.85rem;top:.7rem;
+    font-family:var(--mono);font-size:.85rem;font-weight:700;color:var(--gold);
+    border:1px solid var(--line);border-radius:6px;width:1.45rem;height:1.45rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.levels b{color:var(--ink);}
+  footer{border-top:1px solid var(--line);padding:1.8rem 0 2.6rem;}
+  .caveat{font-size:.86rem;color:var(--muted);border:1px solid var(--line);border-left:2px solid var(--red);border-radius:0 8px 8px 0;padding:.85rem 1rem;background:var(--panel);}
+  .caveat strong{color:var(--ink);}
+  .sign{font-family:var(--mono);font-size:.68rem;color:#55555c;letter-spacing:.05em;text-align:center;margin-top:1.4rem;}
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none;}
+    *{transition:none !important;}
+  }
+html:not([data-lang="fr"]) .l-fr,html:not([data-lang="en"]) .l-en,html:not([data-lang="es"]) .l-es,html:not([data-lang="de"]) .l-de{display:none!important}@media (max-width:560px){.langtog .lt-btn{padding:5px 7px;letter-spacing:.06em}.langtog.lt-m-under{position:absolute;top:calc(100% + 8px);right:14px;margin:0}}
+.langtog{flex:none;display:inline-flex;align-items:center;gap:2px;background:#141417;border:1px solid #33333B;border-radius:8px;padding:2px}
+.lt-btn{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#5E5E6A;background:none;border:0;border-radius:6px;padding:5px 9px;cursor:pointer;transition:.18s;line-height:1}
+.lt-btn:hover{color:#9C9CA8}
+.lt-btn.on{background:#1A1A1F;color:#F0B90B;box-shadow:inset 0 0 0 1px rgba(240,185,11,.35)}
+.lt-btn:focus-visible{outline:1px solid #F0B90B;outline-offset:2px}
+.langtog.lt-dock{position:sticky;right:0;margin-left:auto;box-shadow:-14px 0 12px -4px rgba(14,14,16,.95)}
+.langtog.lt-bar{margin-left:10px}
+.langtog.lt-float{position:fixed;top:12px;right:12px;z-index:1000}
+.langtog.lt-under{position:absolute;top:calc(100% + 8px);right:16px;z-index:60}
+</style>
+<style id="hub-theme">
+  :root{
+    --void:#0E0E10;
+    --panel:#151519;
+    --panel-2:#1B1B20;
+    --line:#26262C;
+    --gold:#F0B90B;
+    --teal:#26A69A;
+    --red:#EF5350;
+    --ink:#EAEAEC;
+    --muted:#8A8A93;
+    --mono:'JetBrains Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.62;
+    font-size:16px;
+    background-image:
+      linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+    background-size:32px 32px;
+  }
+  .wrap{max-width:47rem;margin:0 auto;padding:0 1.15rem;}
+  header{border-bottom:1px solid var(--line);background:rgba(14,14,16,.6);}
+  .bar{
+    display:flex;align-items:center;gap:.6rem;
+    padding:.7rem 1.15rem;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:.72rem;color:var(--muted);
+    max-width:47rem;margin:0 auto;
+  }
+  .dots{display:flex;gap:.4rem;}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block;}
+  .dots i:nth-child(1){background:#3a3a40;}
+  .dots i:nth-child(2){background:#3a3a40;}
+  .dots i:nth-child(3){background:#3a3a40;}
+  .bar .path{color:var(--muted);}
+  .bar .spacer{flex:1;}
+  .chip{
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;
+    border:1px solid var(--line);border-radius:999px;padding:.16rem .55rem;color:var(--ink);
+  }
+  .hero{padding:2.6rem 0 2.1rem;}
+  .prompt{
+    font-family:var(--mono);font-size:.82rem;color:var(--teal);
+    margin-bottom:1.4rem;word-break:break-word;
+  }
+  .prompt .usr{color:var(--gold);}
+  .cursor{
+    display:inline-block;width:.55em;height:1.05em;background:var(--teal);
+    transform:translateY(.18em);margin-left:.15em;animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  h1{
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(1.75rem,6.2vw,2.6rem);line-height:1.08;
+    letter-spacing:-.01em;margin:0 0 1rem;
+  }
+  .thesis{font-size:clamp(1rem,3.1vw,1.12rem);color:#cfcfd4;max-width:38rem;margin:0 0 1.6rem;}
+  .thesis strong{color:var(--gold);font-weight:600;}
+  .legend{display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-family:var(--mono);font-size:.7rem;}
+  .legend span{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);letter-spacing:.02em;}
+  .legend b{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .lg-gold{background:var(--blue);} .lg-teal{background:var(--teal);} .lg-red{background:var(--red);}
+  section{padding:2.4rem 0;border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:.55rem;
+  }
+  h2{font-family:var(--mono);font-weight:700;font-size:clamp(1.3rem,4.4vw,1.7rem);margin:0 0 1rem;letter-spacing:-.01em;}
+  h3{font-family:var(--mono);font-size:.95rem;font-weight:600;color:var(--ink);margin:1.6rem 0 .5rem;}
+  p{margin:0 0 1rem;}
+  p strong{color:var(--ink);font-weight:600;}
+  em{color:var(--gold);font-style:normal;}
+  .call{
+    border:1px solid var(--line);border-left:2px solid var(--gold);
+    background:var(--panel);border-radius:0 8px 8px 0;
+    padding:1rem 1.1rem;margin:1.2rem 0;
+  }
+  .call .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:.4rem;}
+  .call p:last-child{margin-bottom:0;}
+  .call.teal{border-left-color:var(--teal);}
+  .call.teal .k{color:var(--teal);}
+  .call.red{border-left-color:var(--red);}
+  .call.red .k{color:var(--red);}
+  .formula{
+    font-family:var(--mono);font-size:.86rem;color:var(--ink);
+    background:#0a0a0c;border:1px solid var(--line);border-radius:8px;
+    padding:.95rem 1rem;margin:1rem 0 1.3rem;overflow-x:auto;white-space:nowrap;
+  }
+  .formula .op{color:var(--gold);} .formula .pl{color:var(--teal);} .formula .mi{color:var(--red);}
+  .twist{display:grid;gap:.6rem;margin:1rem 0 1.2rem;}
+  .twist .row{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;background:var(--panel);}
+  .twist .tg{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.03em;padding:.18rem .5rem;border-radius:5px;flex:none;margin-top:.05rem;}
+  .twist .long .tg,.tg.long{color:var(--teal);background:rgba(38,166,154,.12);border:1px solid rgba(38,166,154,.35);}
+  .twist .short .tg,.tg.short{color:var(--red);background:rgba(239,83,80,.12);border:1px solid rgba(239,83,80,.35);}
+  .twist .row p{margin:0;font-size:.93rem;}
+  .ladder{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:var(--panel);margin:1.2rem 0 .6rem;
+  }
+  .rung{position:relative;text-align:center;padding:.1rem 0;background:var(--panel-2);}
+  .rung .line{border-top:1px solid #3a3a42;margin:0 .9rem;}
+  .rung .flipline{border-top:2px dashed var(--blue);margin:0 .9rem;}
+  .rung .tag{
+    position:relative;top:-.72em;display:inline-block;background:var(--panel-2);
+    padding:0 .6rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;color:var(--muted);
+  }
+  .rung .tag b{color:var(--ink);font-weight:600;}
+  .rung.flip .tag{font-size:.72rem;color:var(--blue);}
+  .rung.flip .tag .sub{display:block;color:var(--muted);font-size:.6rem;margin-top:.15rem;letter-spacing:0;}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:.35rem;}
+  .dot.red{background:var(--red);} .dot.teal{background:var(--teal);}
+  .zone{padding:1rem .9rem;text-align:center;transition:background .25s,opacity .25s;}
+  .zone .zk{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.03em;}
+  .zone .zsub{font-size:.74rem;color:var(--muted);margin-top:.15rem;}
+  .zone .glyph{font-family:var(--mono);color:var(--muted);font-size:.95rem;letter-spacing:.5em;margin-top:.5rem;opacity:.6;}
+  .zone.long{background:rgba(38,166,154,.05);}
+  .zone.long .zk{color:var(--teal);}
+  .zone.short{background:rgba(239,83,80,.05);}
+  .zone.short .zk{color:var(--red);}
+  .cap{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:center;margin:.2rem 0 1.4rem;}
+  .toggle{display:flex;gap:.5rem;justify-content:center;margin:1.1rem 0 .2rem;}
+  .toggle button{
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;cursor:pointer;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);
+    border-radius:7px;padding:.5rem 1rem;transition:all .18s;
+  }
+  .toggle button[data-set="long"][aria-pressed="true"]{color:var(--teal);border-color:var(--teal);background:rgba(38,166,154,.08);}
+  .toggle button[data-set="short"][aria-pressed="true"]{color:var(--red);border-color:var(--red);background:rgba(239,83,80,.08);}
+  .toggle button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .play{display:grid;gap:.8rem;margin:1.3rem 0 .4rem;}
+  @media(min-width:620px){.play{grid-template-columns:1fr 1fr;}}
+  .pcard{border:1px solid var(--line);border-radius:10px;padding:1rem 1.05rem;background:var(--panel);transition:opacity .25s,border-color .25s;}
+  .pcard .ph{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.03em;margin-bottom:.5rem;}
+  .pcard.long{border-top:2px solid var(--teal);}
+  .pcard.long .ph{color:var(--teal);}
+  .pcard.short{border-top:2px solid var(--red);}
+  .pcard.short .ph{color:var(--red);}
+  .pcard p{font-size:.92rem;margin:0 0 .55rem;}
+  .pcard p:last-child{margin-bottom:0;}
+  .pcard .do{color:var(--ink);}
+  .pcard .do strong{color:var(--gold);}
+  #regimes[data-regime="long"] .zone.short,
+  #regimes[data-regime="long"] .pcard.short{opacity:.35;}
+  #regimes[data-regime="long"] .zone.long{background:rgba(38,166,154,.12);}
+  #regimes[data-regime="long"] .pcard.long{border-color:var(--gold);}
+  #regimes[data-regime="short"] .zone.long,
+  #regimes[data-regime="short"] .pcard.long{opacity:.35;}
+  #regimes[data-regime="short"] .zone.short{background:rgba(239,83,80,.12);}
+  #regimes[data-regime="short"] .pcard.short{border-color:var(--gold);}
+  .defs{display:grid;gap:.65rem;margin:1.4rem 0 0;}
+  .defs .d{border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;background:var(--panel);}
+  .defs .dt{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:.2rem;}
+  .defs .dd{font-size:.9rem;color:#cfcfd4;}
+  ol.levels{counter-reset:lv;list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.7rem;}
+  ol.levels li{
+    counter-increment:lv;position:relative;padding:.75rem .9rem .75rem 2.9rem;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:.93rem;
+  }
+  ol.levels li::before{
+    content:counter(lv);position:absolute;left:.85rem;top:.7rem;
+    font-family:var(--mono);font-size:.85rem;font-weight:700;color:var(--gold);
+    border:1px solid var(--line);border-radius:6px;width:1.45rem;height:1.45rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.levels b{color:var(--ink);}
+  footer{border-top:1px solid var(--line);padding:1.8rem 0 2.6rem;}
+  .caveat{font-size:.86rem;color:var(--muted);border:1px solid var(--line);border-left:2px solid var(--red);border-radius:0 8px 8px 0;padding:.85rem 1rem;background:var(--panel);}
+  .caveat strong{color:var(--ink);}
+  .sign{font-family:var(--mono);font-size:.68rem;color:#55555c;letter-spacing:.05em;text-align:center;margin-top:1.4rem;}
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none;}
+    *{transition:none !important;}
+  }
+html:not([data-lang="fr"]) .l-fr,html:not([data-lang="en"]) .l-en,html:not([data-lang="es"]) .l-es,html:not([data-lang="de"]) .l-de{display:none!important}@media (max-width:560px){.langtog .lt-btn{padding:5px 7px;letter-spacing:.06em}.langtog.lt-m-under{position:absolute;top:calc(100% + 8px);right:14px;margin:0}}
+.langtog{flex:none;display:inline-flex;align-items:center;gap:2px;background:#141417;border:1px solid #33333B;border-radius:8px;padding:2px}
+.lt-btn{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#5E5E6A;background:none;border:0;border-radius:6px;padding:5px 9px;cursor:pointer;transition:.18s;line-height:1}
+.lt-btn:hover{color:#9C9CA8}
+.lt-btn.on{background:#1A1A1F;color:#F0B90B;box-shadow:inset 0 0 0 1px rgba(240,185,11,.35)}
+.lt-btn:focus-visible{outline:1px solid #F0B90B;outline-offset:2px}
+.langtog.lt-dock{position:sticky;right:0;margin-left:auto;box-shadow:-14px 0 12px -4px rgba(14,14,16,.95)}
+.langtog.lt-bar{margin-left:10px}
+.langtog.lt-float{position:fixed;top:12px;right:12px;z-index:1000}
+.langtog.lt-under{position:absolute;top:calc(100% + 8px);right:16px;z-index:60}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <h1><hub-t class="l-fr">Pourquoi ces niveaux existent vraiment</hub-t><hub-t class="l-en">Why these levels really exist</hub-t><hub-t class="l-es">Por qué estos niveles existen de verdad</hub-t><hub-t class="l-de">Warum diese Level wirklich existieren</hub-t></h1>
+    <p class="thesis"><hub-t class="l-fr">Call Wall, Put Wall, Gamma Flip : ce ne sont pas des lignes dessinées à la main. Elles existent parce que les market makers <strong>sont obligés</strong> de se couvrir, et ce hedging déplace réellement le prix. Voilà la mécanique, de zéro.</hub-t><hub-t class="l-en">Call Wall, Put Wall, Gamma Flip: these aren't lines drawn by hand. They exist because market makers <strong>are forced</strong> to hedge, and that hedging genuinely moves price. Here's the mechanics, from zero.</hub-t><hub-t class="l-es">Call Wall, Put Wall, Gamma Flip: no son líneas dibujadas a mano. Existen porque los creadores de mercado <strong>están obligados</strong> a cubrirse, y esa cobertura mueve el precio de verdad. Esta es la mecánica, desde cero.</hub-t><hub-t class="l-de">Call Wall, Put Wall, Gamma Flip – das sind keine von Hand gezeichneten Linien. Sie existieren, weil Market Maker <strong>gezwungen sind</strong>, sich abzusichern, und dieses Hedging den Preis tatsächlich bewegt. Hier die Mechanik, von null an.</hub-t></p>
+    <div class="legend">
+      <span><b class="lg-gold"></b> <hub-t class="l-fr">GAMMA FLIP · structure</hub-t><hub-t class="l-en">GAMMA FLIP · structure</hub-t><hub-t class="l-es">GAMMA FLIP · estructura</hub-t><hub-t class="l-de">GAMMA FLIP · Struktur</hub-t></span>
+      <span><b class="lg-teal"></b> <hub-t class="l-fr">LONG γ · stabilise</hub-t><hub-t class="l-en">LONG γ · stabilises</hub-t><hub-t class="l-es">LONG γ · estabiliza</hub-t><hub-t class="l-de">LONG γ · stabilisiert</hub-t></span>
+      <span><b class="lg-red"></b> <hub-t class="l-fr">SHORT γ · amplifie</hub-t><hub-t class="l-en">SHORT γ · amplifies</hub-t><hub-t class="l-es">SHORT γ · amplifica</hub-t><hub-t class="l-de">SHORT γ · verstärkt</hub-t></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <div class="eyebrow"><hub-t class="l-fr">// 01 · la brique de base</hub-t><hub-t class="l-en">// 01 · the building block</hub-t><hub-t class="l-es">// 01 · el bloque básico</hub-t><hub-t class="l-de">// 01 · der Grundbaustein</hub-t></div>
+    <h2><hub-t class="l-fr">Le gamma</hub-t><hub-t class="l-en">Gamma</hub-t><hub-t class="l-es">El gamma</hub-t><hub-t class="l-de">Das Gamma</hub-t></h2>
+    <p><hub-t class="l-fr">Pour comprendre le gamma, 10 secondes sur le <strong>delta</strong> d'abord.</hub-t><hub-t class="l-en">To understand gamma, 10 seconds on <strong>delta</strong> first.</hub-t><hub-t class="l-es">Para entender el gamma, primero 10 segundos sobre el <strong>delta</strong>.</hub-t><hub-t class="l-de">Um Gamma zu verstehen, zuerst 10 Sekunden zum <strong>Delta</strong>.</hub-t></p>
+    <div class="call teal">
+      <span class="k"><hub-t class="l-fr">Delta</hub-t><hub-t class="l-en">Delta</hub-t><hub-t class="l-es">Delta</hub-t><hub-t class="l-de">Delta</hub-t></span>
+      <p><hub-t class="l-fr">De combien bouge l'option quand le sous-jacent bouge de 1 point. Et surtout : le nombre de contrats que le dealer doit tenir pour rester <strong>neutre</strong>. C'est son ratio de couverture.</hub-t><hub-t class="l-en">How much the option moves when the underlying moves 1 point. And above all: the number of contracts the dealer has to hold to stay <strong>neutral</strong>. It's their hedge ratio.</hub-t><hub-t class="l-es">Cuánto se mueve la opción cuando el subyacente se mueve 1 punto. Y sobre todo: el número de contratos que el dealer debe mantener para seguir <strong>neutral</strong>. Es su ratio de cobertura.</hub-t><hub-t class="l-de">Wie stark sich die Option bewegt, wenn sich der Basiswert um 1 Punkt bewegt. Und vor allem: die Anzahl Kontrakte, die der Dealer halten muss, um <strong>neutral</strong> zu bleiben. Das ist seine Hedge-Ratio.</hub-t></p>
+    </div>
+    <p><hub-t class="l-fr">Le <strong>gamma</strong>, c'est la vitesse à laquelle ce delta change quand le prix bouge.</hub-t><hub-t class="l-en"><strong>Gamma</strong> is the speed at which that delta changes as price moves.</hub-t><hub-t class="l-es">El <strong>gamma</strong> es la velocidad a la que cambia ese delta cuando se mueve el precio.</hub-t><hub-t class="l-de">Das <strong>Gamma</strong> ist die Geschwindigkeit, mit der sich dieses Delta ändert, wenn sich der Preis bewegt.</hub-t></p>
+    <div class="call">
+      <span class="k"><hub-t class="l-fr">L'image</hub-t><hub-t class="l-en">The picture</hub-t><hub-t class="l-es">La imagen</hub-t><hub-t class="l-de">Das Bild</hub-t></span>
+      <p><hub-t class="l-fr">Le delta, c'est ta <strong>vitesse</strong>. Le gamma, c'est l'<strong>accélération</strong>, à quel point tu enfonces la pédale. Gros gamma = le delta change vite = le dealer doit se re-couvrir fort à chaque point parcouru.</hub-t><hub-t class="l-en">Delta is your <strong>speed</strong>. Gamma is the <strong>acceleration</strong>, how hard you press the pedal. Big gamma = delta changes fast = the dealer has to re-hedge hard with every point travelled.</hub-t><hub-t class="l-es">El delta es tu <strong>velocidad</strong>. El gamma es la <strong>aceleración</strong>: cuánto aprietas el pedal. Gamma alto = el delta cambia rápido = el dealer tiene que recubrirse con fuerza en cada punto recorrido.</hub-t><hub-t class="l-de">Das Delta ist dein <strong>Tempo</strong>. Das Gamma ist die <strong>Beschleunigung</strong> – wie fest du aufs Pedal trittst. Hohes Gamma = das Delta ändert sich schnell = der Dealer muss bei jedem zurückgelegten Punkt kräftig nachhedgen.</hub-t></p>
+    </div>
+    <p><hub-t class="l-fr">Le dealer <strong>doit</strong> rester neutre : ce n'est pas un choix, c'est mécanique. Dès que le prix bouge, son delta change (à cause du gamma) et il doit acheter ou vendre du sous-jacent pour compenser. Le gamma dit <em>combien</em>, à chaque point. Et le sens de sa position change tout :</hub-t><hub-t class="l-en">The dealer <strong>must</strong> stay neutral: it isn't a choice, it's mechanical. As soon as price moves, their delta changes (because of gamma) and they have to buy or sell the underlying to compensate. Gamma says <em>how much</em>, at every point. And the sign of their position changes everything:</hub-t><hub-t class="l-es">El dealer <strong>debe</strong> mantenerse neutral: no es una elección, es mecánico. En cuanto el precio se mueve, su delta cambia (por el gamma) y tiene que comprar o vender subyacente para compensar. El gamma dice <em>cuánto</em>, en cada punto. Y el signo de su posición lo cambia todo:</hub-t><hub-t class="l-de">Der Dealer <strong>muss</strong> neutral bleiben – das ist keine Wahl, sondern Mechanik. Sobald sich der Preis bewegt, ändert sich sein Delta (wegen des Gammas) und er muss Basiswert kaufen oder verkaufen, um auszugleichen. Das Gamma sagt <em>wie viel</em>, bei jedem Punkt. Und das Vorzeichen seiner Position ändert alles:</hub-t></p>
+    <div class="twist">
+      <div class="row long"><span class="tg long"><hub-t class="l-fr">LONG γ</hub-t><hub-t class="l-en">LONG γ</hub-t><hub-t class="l-es">LONG γ</hub-t><hub-t class="l-de">LONG γ</hub-t></span><p><hub-t class="l-fr">Dealer long gamma → il achète quand ça baisse, vend quand ça monte. Il <strong>amortit</strong> le mouvement.</hub-t><hub-t class="l-en">Dealer long gamma → buys when it falls, sells when it rises. It <strong>dampens</strong> the move.</hub-t><hub-t class="l-es">Dealer long gamma → compra cuando baja, vende cuando sube. <strong>Amortigua</strong> el movimiento.</hub-t><hub-t class="l-de">Dealer long Gamma → kauft, wenn es fällt, verkauft, wenn es steigt. Er <strong>dämpft</strong> die Bewegung.</hub-t></p></div>
+      <div class="row short"><span class="tg short"><hub-t class="l-fr">SHORT γ</hub-t><hub-t class="l-en">SHORT γ</hub-t><hub-t class="l-es">SHORT γ</hub-t><hub-t class="l-de">SHORT γ</hub-t></span><p><hub-t class="l-fr">Dealer short gamma → il vend quand ça baisse, achète quand ça monte. Il <strong>amplifie</strong> le mouvement.</hub-t><hub-t class="l-en">Dealer short gamma → sells when it falls, buys when it rises. It <strong>amplifies</strong> the move.</hub-t><hub-t class="l-es">Dealer short gamma → vende cuando baja, compra cuando sube. <strong>Amplifica</strong> el movimiento.</hub-t><hub-t class="l-de">Dealer short Gamma → verkauft, wenn es fällt, kauft, wenn es steigt. Er <strong>verstärkt</strong> die Bewegung.</hub-t></p></div>
+    </div><div data-film="couverture"></div>
+    <div class="call">
+      <span class="k"><hub-t class="l-fr">Pourquoi le 0DTE tape fort</hub-t><hub-t class="l-en">Why 0DTE hits so hard</hub-t><hub-t class="l-es">Por qué el 0DTE pega tan fuerte</hub-t><hub-t class="l-de">Warum 0DTE so hart zuschlägt</hub-t></span>
+      <p><hub-t class="l-fr">Le gamma d'une option proche de l'expiration <em>et</em> proche du prix explose. Les options 0DTE (qui expirent le jour même) ont donc un gamma monstrueux : le hedging se concentre, brutal, sur quelques strikes. D'où des réactions nettes à ces strikes, dans un sens comme dans l'autre.</hub-t><hub-t class="l-en">The gamma of an option close to expiry <em>and</em> close to the price explodes. 0DTE options (expiring the same day) therefore carry monstrous gamma: the hedging concentrates, brutally, on a few strikes. Hence sharp reactions at those strikes, one way or the other.</hub-t><hub-t class="l-es">El gamma de una opción cercana al vencimiento <em>y</em> cercana al precio se dispara. Las opciones 0DTE (que vencen el mismo día) tienen por tanto un gamma monstruoso: la cobertura se concentra, brutal, en unos pocos strikes. De ahí reacciones nítidas en esos strikes, en un sentido o en el otro.</hub-t><hub-t class="l-de">Das Gamma einer Option kurz vor dem Verfall <em>und</em> nahe am Preis explodiert. 0DTE-Optionen (die am selben Tag verfallen) haben deshalb ein monströses Gamma: Das Hedging konzentriert sich brutal auf wenige Strikes. Daher die scharfen Reaktionen an diesen Strikes, in die eine wie in die andere Richtung.</hub-t></p>
+    </div>
+  </section>
+  <section>
+    <div class="eyebrow"><hub-t class="l-fr">// 02 · l'agrégat</hub-t><hub-t class="l-en">// 02 · the aggregate</hub-t><hub-t class="l-es">// 02 · el agregado</hub-t><hub-t class="l-de">// 02 · die Aggregation</hub-t></div>
+    <h2><hub-t class="l-fr">Le GEX : Gamma Exposure</hub-t><hub-t class="l-en">GEX: Gamma Exposure</hub-t><hub-t class="l-es">El GEX: Gamma Exposure</hub-t><hub-t class="l-de">Das GEX – Gamma Exposure</hub-t></h2>
+    <p><hub-t class="l-fr">Le GEX, c'est simplement ce gamma <strong>additionné sur toutes les options</strong> que les dealers portent, exprimé en dollars. C'est la carte de toute la pression de hedging forcée du marché.</hub-t><hub-t class="l-en">GEX is simply that gamma <strong>summed across all the options</strong> dealers carry, expressed in dollars. It's the map of all the forced hedging pressure in the market.</hub-t><hub-t class="l-es">El GEX es simplemente ese gamma <strong>sumado sobre todas las opciones</strong> que llevan los dealers, expresado en dólares. Es el mapa de toda la presión de cobertura forzada del mercado.</hub-t><hub-t class="l-de">Das GEX ist schlicht dieses Gamma, <strong>aufsummiert über alle Optionen</strong>, die die Dealer halten, ausgedrückt in Dollar. Es ist die Karte des gesamten erzwungenen Hedging-Drucks im Markt.</hub-t></p>
+    <div class="formula"><hub-t class="l-fr">GEX = Σ ( OI <span class="op">×</span> gamma <span class="op">×</span> spot² <span class="op">×</span> multiplicateur ) : calls en <span class="pl">+</span>, puts en <span class="mi">−</span></hub-t><hub-t class="l-en">GEX = Σ ( OI <span class="op">×</span> gamma <span class="op">×</span> spot² <span class="op">×</span> multiplier ): calls as <span class="pl">+</span>, puts as <span class="mi">−</span></hub-t><hub-t class="l-es">GEX = Σ ( OI <span class="op">×</span> gamma <span class="op">×</span> spot² <span class="op">×</span> multiplicador ): calls como <span class="pl">+</span>, puts como <span class="mi">−</span></hub-t><hub-t class="l-de">GEX = Σ ( OI <span class="op">×</span> Gamma <span class="op">×</span> Spot² <span class="op">×</span> Multiplikator )&nbsp;&nbsp;– Calls als <span class="pl">+</span>, Puts als <span class="mi">−</span></hub-t></div><p><hub-t class="l-fr">Le signe repose sur une <strong>hypothèse</strong> : les dealers seraient acheteurs nets de calls et vendeurs nets de puts. C'est souvent vrai sur les indices, où les fonds vendent des calls et achètent des puts pour se protéger. Ce n'est jamais garanti : personne ne voit le vrai carnet des dealers.</hub-t><hub-t class="l-en">The sign rests on an <strong>assumption</strong>: that dealers are net long calls and net short puts. It is often true on indices, where funds sell calls and buy puts for protection. It is never guaranteed: nobody sees the dealers' real book.</hub-t><hub-t class="l-es">El signo se apoya en una <strong>hipótesis</strong>: que los dealers son compradores netos de calls y vendedores netos de puts. Suele ser cierto en los índices, donde los fondos venden calls y compran puts para protegerse. Nunca está garantizado: nadie ve el libro real de los dealers.</hub-t><hub-t class="l-de">Das Vorzeichen beruht auf einer <strong>Annahme</strong>: Die Dealer seien netto long Calls und netto short Puts. Bei Indizes stimmt das oft, weil Fonds Calls verkaufen und Puts zur Absicherung kaufen. Garantiert ist es nie: Niemand sieht das echte Buch der Dealer.</hub-t></p>
+    <h3><hub-t class="l-fr">Ça correspond à quoi ?</hub-t><hub-t class="l-en">What does it correspond to?</hub-t><hub-t class="l-es">¿A qué corresponde?</hub-t><hub-t class="l-de">Wofür steht das?</hub-t></h3>
+    <p><hub-t class="l-fr">À une carte de <strong>où</strong> le hedging des dealers va acheter ou vendre, et à <strong>quelle violence</strong>. Le signe global te donne le régime (le Gamma Flip). Les pics par strike te donnent les murs (Call Wall, Put Wall).</hub-t><hub-t class="l-en">To a map of <strong>where</strong> dealer hedging will buy or sell, and <strong>how violently</strong>. The overall sign gives you the regime (the Gamma Flip). The peaks by strike give you the walls (Call Wall, Put Wall).</hub-t><hub-t class="l-es">A un mapa de <strong>dónde</strong> la cobertura de los dealers va a comprar o vender, y con <strong>qué violencia</strong>. El signo global te da el régimen (el Gamma Flip). Los picos por strike te dan los muros (Call Wall, Put Wall).</hub-t><hub-t class="l-de">Auf eine Karte, <strong>wo</strong> das Dealer-Hedging kaufen oder verkaufen wird und <strong>wie heftig</strong>. Das Gesamtvorzeichen liefert dir das Regime (den Gamma Flip). Die Spitzen pro Strike liefern dir die Wände (Call Wall, Put Wall).</hub-t></p>
+    <h3><hub-t class="l-fr">Pourquoi le prix y réagit ?</hub-t><hub-t class="l-en">Why does price react to it?</hub-t><hub-t class="l-es">¿Por qué reacciona el precio?</hub-t><hub-t class="l-de">Warum reagiert der Preis darauf?</hub-t></h3>
+    <div class="call">
+      <p><hub-t class="l-fr">Parce que ces flux ne sont <strong>pas optionnels</strong>. Le dealer n'a pas le choix de rester neutre, donc l'achat/vente se déclenche tout seul, à l'échelle institutionnelle. C'est ce qui les distingue d'un support tracé à la main : derrière ces niveaux, il y a des ordres à venir. Cela n'en fait pas des murs infranchissables.</hub-t><hub-t class="l-en">Because these flows are <strong>not optional</strong>. The dealer has no choice about staying neutral, so the buying/selling triggers itself, at institutional scale. That's what sets them apart from a hand-drawn support: behind these levels there are orders still to come. That doesn't make them impassable walls.</hub-t><hub-t class="l-es">Porque estos flujos <strong>no son opcionales</strong>. El dealer no puede elegir si se mantiene neutral, así que la compra/venta se dispara sola, a escala institucional. Eso los distingue de un soporte trazado a mano: detrás de estos niveles hay órdenes por venir. No por ello son muros infranqueables.</hub-t><hub-t class="l-de">Weil diese Flows <strong>nicht optional</strong> sind. Der Dealer hat keine Wahl, ob er neutral bleibt, also löst sich das Kaufen/Verkaufen von selbst aus, im institutionellen Maßstab. Das unterscheidet sie von einer von Hand gezogenen Unterstützung: Hinter diesen Leveln stehen Orders, die noch kommen. Unüberwindliche Mauern sind sie deshalb nicht.</hub-t></p>
+    </div>
+  </section>
+  <section id="regimes" data-regime="both">
+    <div class="eyebrow"><hub-t class="l-fr">// 03 · l'interrupteur</hub-t><hub-t class="l-en">// 03 · the switch</hub-t><hub-t class="l-es">// 03 · el interruptor</hub-t><hub-t class="l-de">// 03 · der Schalter</hub-t></div>
+    <h2><hub-t class="l-fr">Les deux régimes</hub-t><hub-t class="l-en">The two regimes</hub-t><hub-t class="l-es">Los dos regímenes</hub-t><hub-t class="l-de">Die zwei Regime</hub-t></h2>
+    <p><hub-t class="l-fr">Tout dépend d'un seul prix : le <strong>Gamma Flip</strong>. Au-dessus, un monde. En-dessous, l'autre.</hub-t><hub-t class="l-en">Everything hinges on a single price: the <strong>Gamma Flip</strong>. Above it, one world. Below it, the other.</hub-t><hub-t class="l-es">Todo depende de un solo precio: el <strong>Gamma Flip</strong>. Por encima, un mundo. Por debajo, el otro.</hub-t><hub-t class="l-de">Alles hängt an einem einzigen Preis: dem <strong>Gamma Flip</strong>. Darüber eine Welt. Darunter die andere.</hub-t></p>
+    <div class="ladder" aria-label="Schéma des niveaux et régimes gamma" data-i18n="aria-label" data-i18n-aria-label-fr="Schéma des niveaux et régimes gamma" data-i18n-aria-label-en="Diagram of gamma levels and regimes" data-i18n-aria-label-es="Esquema de niveles y regímenes de gamma" data-i18n-aria-label-de="Schema der Gamma-Level und -Regime">
+      <div class="rung"><div class="line"></div><span class="tag"><hub-t class="l-fr"><span class="dot teal"></span><b>CALL WALL</b> · résistance / plafond</hub-t><hub-t class="l-en"><span class="dot teal"></span><b>CALL WALL</b> · resistance / ceiling</hub-t><hub-t class="l-es"><span class="dot teal"></span><b>CALL WALL</b> · resistencia / techo</hub-t><hub-t class="l-de"><span class="dot teal"></span><b>CALL WALL</b> · Widerstand / Decke</hub-t></span></div>
+      <div class="zone long">
+        <div class="zk"><hub-t class="l-fr">ZONE LONG γ</hub-t><hub-t class="l-en">LONG γ ZONE</hub-t><hub-t class="l-es">ZONA LONG γ</hub-t><hub-t class="l-de">LONG-γ-ZONE</hub-t></div>
+        <div class="zsub"><hub-t class="l-fr">mean reversion · pinning · vol écrasée</hub-t><hub-t class="l-en">mean reversion · pinning · crushed vol</hub-t><hub-t class="l-es">mean reversion · pinning · vol aplastada</hub-t><hub-t class="l-de">Mean Reversion · Pinning · gedrückte Vol</hub-t></div>
+        <div class="glyph" aria-hidden="true">→&nbsp;&nbsp;←</div>
+      </div>
+      <div class="rung flip"><div class="flipline"></div><span class="tag"><hub-t class="l-fr"><b style="color:var(--blue)">GAMMA FLIP</b> · zero gamma<span class="sub">au-dessus = stable · en-dessous = volatil</span></hub-t><hub-t class="l-en"><b style="color:var(--blue)">GAMMA FLIP</b> · zero gamma<span class="sub">above = stable · below = volatile</span></hub-t><hub-t class="l-es"><b style="color:var(--blue)">GAMMA FLIP</b> · zero gamma<span class="sub">por encima = estable · por debajo = volátil</span></hub-t><hub-t class="l-de"><b style="color:var(--blue)">GAMMA FLIP</b> · Zero Gamma<span class="sub">darüber = stabil · darunter = volatil</span></hub-t></span></div>
+      <div class="zone short">
+        <div class="zk"><hub-t class="l-fr">ZONE SHORT γ</hub-t><hub-t class="l-en">SHORT γ ZONE</hub-t><hub-t class="l-es">ZONA SHORT γ</hub-t><hub-t class="l-de">SHORT-γ-ZONE</hub-t></div>
+        <div class="zsub"><hub-t class="l-fr">trend · expansion · squeeze</hub-t><hub-t class="l-en">trend · expansion · squeeze</hub-t><hub-t class="l-es">tendencia · expansión · squeeze</hub-t><hub-t class="l-de">Trend · Expansion · Squeeze</hub-t></div>
+        <div class="glyph" aria-hidden="true">←&nbsp;&nbsp;→</div>
+      </div>
+      <div class="rung"><div class="line"></div><span class="tag"><hub-t class="l-fr"><span class="dot red"></span><b>PUT WALL</b> · support / plancher</hub-t><hub-t class="l-en"><span class="dot red"></span><b>PUT WALL</b> · support / floor</hub-t><hub-t class="l-es"><span class="dot red"></span><b>PUT WALL</b> · soporte / suelo</hub-t><hub-t class="l-de"><span class="dot red"></span><b>PUT WALL</b> · Unterstützung / Boden</hub-t></span></div>
+    </div>
+    <div class="toggle" role="group" aria-label="Choisir un régime pour voir le playbook" data-i18n="aria-label" data-i18n-aria-label-fr="Choisir un régime pour voir le playbook" data-i18n-aria-label-en="Pick a regime to see the playbook" data-i18n-aria-label-es="Elige un régimen para ver el playbook" data-i18n-aria-label-de="Wähle ein Regime, um das Playbook zu sehen">
+      <button type="button" data-set="long" aria-pressed="false"><hub-t class="l-fr">LONG γ</hub-t><hub-t class="l-en">LONG γ</hub-t><hub-t class="l-es">LONG γ</hub-t><hub-t class="l-de">LONG γ</hub-t></button>
+      <button type="button" data-set="short" aria-pressed="false"><hub-t class="l-fr">SHORT γ</hub-t><hub-t class="l-en">SHORT γ</hub-t><hub-t class="l-es">SHORT γ</hub-t><hub-t class="l-de">SHORT γ</hub-t></button>
+    </div>
+    <p class="cap"><hub-t class="l-fr">touche un régime pour éclairer le playbook correspondant</hub-t><hub-t class="l-en">tap a regime to light up its playbook</hub-t><hub-t class="l-es">toca un régimen para iluminar su playbook</hub-t><hub-t class="l-de">tippe auf ein Regime, um das passende Playbook zu beleuchten</hub-t></p>
+    <div class="play">
+      <div class="pcard long">
+        <div class="ph"><hub-t class="l-fr">AU-DESSUS DU FLIP : long γ</hub-t><hub-t class="l-en">ABOVE THE FLIP: long γ</hub-t><hub-t class="l-es">POR ENCIMA DEL FLIP: long γ</hub-t><hub-t class="l-de">ÜBER DEM FLIP – long γ</hub-t></div>
+        <p><hub-t class="l-fr">Vol écrasée, mean reversion, pinning. Ça range.</hub-t><hub-t class="l-en">Crushed vol, mean reversion, pinning. It ranges.</hub-t><hub-t class="l-es">Vol aplastada, mean reversion, pinning. Hay rango.</hub-t><hub-t class="l-de">Gedrückte Vol, Mean Reversion, Pinning. Es läuft in der Range.</hub-t></p>
+        <p class="do"><hub-t class="l-fr">→ Tu fades les extrêmes, tu joues le retour vers le POC / entre les murs. <strong>Pas de chasse de breakout.</strong></hub-t><hub-t class="l-en">→ You fade the extremes, you play the return to the POC / between the walls. <strong>No breakout chasing.</strong></hub-t><hub-t class="l-es">→ Fadeas los extremos, juegas el retorno al POC / entre los muros. <strong>Nada de perseguir breakouts.</strong></hub-t><hub-t class="l-de">→ Du fadest die Extreme und spielst den Rücklauf zum POC / zwischen den Wänden. <strong>Kein Breakout-Jagen.</strong></hub-t></p>
+      </div>
+      <div class="pcard short">
+        <div class="ph"><hub-t class="l-fr">SOUS LE FLIP : short γ</hub-t><hub-t class="l-en">BELOW THE FLIP: short γ</hub-t><hub-t class="l-es">POR DEBAJO DEL FLIP: short γ</hub-t><hub-t class="l-de">UNTER DEM FLIP – short γ</hub-t></div>
+        <p><hub-t class="l-fr">Vol amplifiée, tendance, accélération, squeeze.</hub-t><hub-t class="l-en">Amplified vol, trend, acceleration, squeeze.</hub-t><hub-t class="l-es">Vol amplificada, tendencia, aceleración, squeeze.</hub-t><hub-t class="l-de">Verstärkte Vol, Trend, Beschleunigung, Squeeze.</hub-t></p>
+        <p class="do"><hub-t class="l-fr">→ Tu joues avec le momentum, un mur cassé ouvre la route vers le suivant. <strong>Pas de fade à l'aveugle.</strong></hub-t><hub-t class="l-en">→ You play with the momentum; a broken wall opens the road to the next one. <strong>No blind fading.</strong></hub-t><hub-t class="l-es">→ Juegas con el momentum; un muro roto abre el camino hacia el siguiente. <strong>Nada de fadear a ciegas.</strong></hub-t><hub-t class="l-de">→ Du spielst mit dem Momentum; eine gebrochene Wand öffnet den Weg zur nächsten. <strong>Kein blindes Faden.</strong></hub-t></p>
+      </div>
+    </div>
+    <div class="defs">
+      <div class="d"><div class="dt"><hub-t class="l-fr">Gamma Flip / Zero Gamma</hub-t><hub-t class="l-en">Gamma Flip / Zero Gamma</hub-t><hub-t class="l-es">Gamma Flip / Zero Gamma</hub-t><hub-t class="l-de">Gamma Flip / Zero Gamma</hub-t></div><div class="dd"><hub-t class="l-fr">Le prix où le GEX net passe de + à −. La ligne maîtresse : l'interrupteur de régime.</hub-t><hub-t class="l-en">The price where net GEX flips from + to −. The master line: the regime switch.</hub-t><hub-t class="l-es">El precio en el que el GEX neto pasa de + a −. La línea maestra: el interruptor de régimen.</hub-t><hub-t class="l-de">Der Preis, an dem das Netto-GEX von + auf − kippt. Die Leitlinie: der Regime-Schalter.</hub-t></div></div>
+      <div class="d"><div class="dt"><hub-t class="l-fr">Call Wall</hub-t><hub-t class="l-en">Call Wall</hub-t><hub-t class="l-es">Call Wall</hub-t><hub-t class="l-de">Call Wall</hub-t></div><div class="dd"><hub-t class="l-fr">Le strike au plus fort gamma de calls au-dessus du prix. Résistance probable.</hub-t><hub-t class="l-en">The strike with the largest call gamma above price. Likely resistance.</hub-t><hub-t class="l-es">El strike con más gamma de calls por encima del precio. Resistencia probable.</hub-t><hub-t class="l-de">Der Strike mit dem größten Call-Gamma über dem Preis. Wahrscheinlicher Widerstand.</hub-t></div></div>
+      <div class="d"><div class="dt"><hub-t class="l-fr">Put Wall</hub-t><hub-t class="l-en">Put Wall</hub-t><hub-t class="l-es">Put Wall</hub-t><hub-t class="l-de">Put Wall</hub-t></div><div class="dd"><hub-t class="l-fr">Le strike au plus fort gamma de puts en dessous du prix. Support probable.</hub-t><hub-t class="l-en">The strike with the largest put gamma below price. Likely support.</hub-t><hub-t class="l-es">El strike con más gamma de puts por debajo del precio. Soporte probable.</hub-t><hub-t class="l-de">Der Strike mit dem größten Put-Gamma unter dem Preis. Wahrscheinliche Unterstützung.</hub-t></div></div>
+      <div class="d"><div class="dt"><hub-t class="l-fr">Max Pain</hub-t><hub-t class="l-en">Max Pain</hub-t><hub-t class="l-es">Max Pain</hub-t><hub-t class="l-de">Max Pain</hub-t></div><div class="dd"><hub-t class="l-fr">Le prix où les acheteurs d'options perdent le plus à l'échéance. Un repère de fin de semaine, pas un aimant garanti.</hub-t><hub-t class="l-en">The price where option buyers lose the most at expiry. An end-of-week landmark, not a guaranteed magnet.</hub-t><hub-t class="l-es">El precio en el que los compradores de opciones pierden más al vencimiento. Una referencia de final de semana, no un imán garantizado.</hub-t><hub-t class="l-de">Der Preis, an dem Optionskäufer beim Verfall am meisten verlieren. Ein Orientierungspunkt zum Wochenende, kein garantierter Magnet.</hub-t></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="eyebrow"><hub-t class="l-fr">// 04 · l'exécution</hub-t><hub-t class="l-en">// 04 · execution</hub-t><hub-t class="l-es">// 04 · la ejecución</hub-t><hub-t class="l-de">// 04 · die Ausführung</hub-t></div>
+    <h2><hub-t class="l-fr">Où attendre pour te positionner</hub-t><hub-t class="l-en">Where to wait to take a position</hub-t><hub-t class="l-es">Dónde esperar para posicionarte</hub-t><hub-t class="l-de">Wo du auf deinen Einstieg warten solltest</hub-t></h2>
+    <ol class="levels">
+      <li><hub-t class="l-fr"><b>Gamma Flip</b> : choisis ton playbook selon le côté. Et reclaim / perte du flip = trade de changement de régime à part entière.</hub-t><hub-t class="l-en"><b>Gamma Flip</b>: pick your playbook by which side you're on. And a reclaim / loss of the flip is a full regime-change trade in its own right.</hub-t><hub-t class="l-es"><b>Gamma Flip</b>: elige tu playbook según el lado en el que estés. Y recuperar / perder el flip es un trade de cambio de régimen por derecho propio.</hub-t><hub-t class="l-de"><b>Gamma Flip</b> – wähle dein Playbook nach der Seite. Und ein Reclaim / Verlust des Flips ist ein vollwertiger Trade auf den Regimewechsel.</hub-t></li>
+      <li><hub-t class="l-fr"><b>0DTE Call/Put Wall</b> : la plus proche échéance, pas toutes échéances. Les plus réactifs en intraday : tes bornes de range du jour.</hub-t><hub-t class="l-en"><b>0DTE Call/Put Wall</b>: the nearest expiry, not all expiries. The most reactive intraday: your range bounds for the day.</hub-t><hub-t class="l-es"><b>0DTE Call/Put Wall</b>: el vencimiento más cercano, no todos los vencimientos. Los más reactivos en intradía: los límites de tu rango del día.</hub-t><hub-t class="l-de"><b>0DTE Call/Put Wall</b> – der nächste Verfall, nicht alle Verfälle. Intraday am reaktivsten: deine Range-Grenzen für den Tag.</hub-t></li>
+      <li><hub-t class="l-fr"><b>Call/Put Wall all-expiry</b> : les aimants plus lourds, la structure large.</hub-t><hub-t class="l-en"><b>Call/Put Wall all-expiry</b>: the heavier magnets, the broad structure.</hub-t><hub-t class="l-es"><b>Call/Put Wall all-expiry</b>: los imanes más pesados, la estructura amplia.</hub-t><hub-t class="l-de"><b>Call/Put Wall all-expiry</b> – die schwereren Magnete, die breite Struktur.</hub-t></li>
+      <li><hub-t class="l-fr"><b>Max Pain</b> : un repère de fin de semaine, à garder en tête, jamais à trader seul.</hub-t><hub-t class="l-en"><b>Max Pain</b>: an end-of-week landmark, to keep in mind, never to trade on its own.</hub-t><hub-t class="l-es"><b>Max Pain</b>: una referencia de final de semana, para tener presente, nunca para operar sola.</hub-t><hub-t class="l-de"><b>Max Pain</b>: ein Orientierungspunkt zum Wochenende, im Hinterkopf behalten, nie allein handeln.</hub-t></li>
+    </ol>
+    <div class="call">
+      <span class="k"><hub-t class="l-fr">La confluence</hub-t><hub-t class="l-en">Confluence</hub-t><hub-t class="l-es">La confluencia</hub-t><hub-t class="l-de">Die Confluence</hub-t></span>
+      <p><hub-t class="l-fr">Un mur gamma qui tombe pile sur un <strong>VAH/VAL/POC</strong>, un <strong>H/L de session</strong> ou un niveau d'<strong>IB</strong> → c'est là que tu attends, parce que deux raisons indépendantes pointent le même prix.</hub-t><hub-t class="l-en">A gamma wall landing right on a <strong>VAH/VAL/POC</strong>, a <strong>session H/L</strong> or an <strong>IB</strong> level → that's where you wait, because two independent reasons point at the same price.</hub-t><hub-t class="l-es">Un muro de gamma que cae justo sobre un <strong>VAH/VAL/POC</strong>, un <strong>H/L de sesión</strong> o un nivel de <strong>IB</strong> → ahí es donde esperas, porque dos razones independientes apuntan al mismo precio.</hub-t><hub-t class="l-de">Eine Gamma-Wand, die genau auf einem <strong>VAH/VAL/POC</strong>, einem <strong>Session-H/L</strong> oder einem <strong>IB</strong>-Level liegt → dort wartest du, weil zwei unabhängige Gründe auf denselben Preis zeigen.</hub-t></p>
+      <p><hub-t class="l-fr">En vocabulaire ICT : un Call Wall ou un Put Wall joue un peu le rôle d'un <strong>pool de liquidité posé par la couverture</strong> ; le Gamma Flip te dit si le range a des chances de tourner (rotation) ou de céder (expansion).</hub-t><hub-t class="l-en">In ICT vocabulary: a Call Wall or a Put Wall plays a role close to a <strong>liquidity pool placed by hedging</strong>; the Gamma Flip tells you whether the range is more likely to rotate or to give way (expansion).</hub-t><hub-t class="l-es">En vocabulario ICT: un Call Wall o un Put Wall hace un papel parecido al de un <strong>pool de liquidez puesto por la cobertura</strong>; el Gamma Flip te dice si el rango tiene más opciones de rotar o de ceder (expansión).</hub-t><hub-t class="l-de">Im ICT-Vokabular: Eine Call Wall oder Put Wall spielt eine ähnliche Rolle wie ein <strong>vom Hedging gesetzter Liquiditätspool</strong>; der Gamma Flip sagt dir, ob die Range eher rotiert oder nachgibt (Expansion).</hub-t></p>
+    </div>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Sur le Chart, la pastille GEX trace tout cela : CW et PW (les murs), CW0 et PW0 (les mêmes sur l'échéance du jour), Flip et MP (Max Pain). Vert : gamma positif ; rouge : négatif ; trait plein : mur ou Flip ; tirets : 0DTE. Un clic sur une ligne ouvre sa fiche. Les niveaux sortent à 15h25, heure de Paris, puis restent figés pour la séance.</hub-t><hub-t class="l-en">On the Chart, the GEX chip draws all of it: CW and PW (the walls), CW0 and PW0 (the same on today's expiry), Flip and MP (Max Pain). Green: positive gamma; red: negative; solid line: wall or Flip; dashes: 0DTE. Clicking a line opens its card. The levels come out at 9:25 New York time, then stay frozen for the session.</hub-t><hub-t class="l-es">En el Chart, la pastilla GEX lo traza todo: CW y PW (los muros), CW0 y PW0 (los mismos en el vencimiento del día), Flip y MP (Max Pain). Verde: gamma positivo; rojo: negativo; línea continua: muro o Flip; guiones: 0DTE. Un clic en una línea abre su ficha. Los niveles salen a las 9:25, hora de Nueva York, y quedan fijos toda la sesión.</hub-t><hub-t class="l-de">Auf dem Chart zeichnet der GEX-Chip all das: CW und PW (die Walls), CW0 und PW0 (dieselben für den heutigen Verfall), Flip und MP (Max Pain). Grün: positives Gamma; Rot: negatives; durchgezogen: Wall oder Flip; gestrichelt: 0DTE. Ein Klick auf eine Linie öffnet ihre Karte. Die Level kommen um 9:25 Uhr New Yorker Zeit und bleiben für die Session fest.</hub-t></p></aside></section>
+</main>
+<script>
+  (function(){
+    var sec = document.getElementById('regimes');
+    var btns = document.querySelectorAll('.toggle button');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-set');
+        var cur = sec.getAttribute('data-regime');
+        var next = (cur === v) ? 'both' : v;
+        sec.setAttribute('data-regime', next);
+        btns.forEach(function(x){
+          x.setAttribute('aria-pressed', x.getAttribute('data-set') === next ? 'true' : 'false');
+        });
+      });
+    });
+  })();
+</script>
+</body></html>

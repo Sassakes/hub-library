@@ -1,0 +1,811 @@
+<!DOCTYPE html><html lang="fr" data-lang="fr" data-title-fr="Les Greeks — le langage du dealer" data-title-en="The Greeks — the dealer's language" data-title-es="Los Greeks — el lenguaje del dealer" data-title-de="Die Greeks — die Sprache des Dealers"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Greeks — le langage du dealer</title>
+<style>
+:root{
+  --bg:#0E0E10; --bg-2:#141417; --bg-3:#1A1A1F;
+  --line:#26262C; --line-2:#33333B;
+  --txt:#E8E8EC; --txt-2:#9C9CA8; --txt-3:#5E5E6A;
+  --gold:#F0B90B; --gold-dim:rgba(240,185,11,.14);
+  --teal:#26A69A; --teal-dim:rgba(38,166,154,.14);
+  --red:#EF5350;  --red-dim:rgba(239,83,80,.14);
+  --blue:#5B8DEF; --violet:#8B7BE8;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+section{padding:88px 0 40px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 720px}
+section:first-of-type{border-top:none}
+.hero{padding:92px 0 68px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--disp);font-size:clamp(38px,6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+h1 .t{color:var(--teal)}h1 .r{color:var(--red)}
+.hero p.lead{max-width:660px;color:var(--txt-2);font-size:17px;margin-bottom:34px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--txt-2);border:1px solid var(--line-2);border-radius:99px;padding:5px 12px}
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.ch-sub{color:var(--txt-2);max-width:690px;margin:14px 0 40px;font-size:16.5px}
+p{color:var(--txt-2);margin-bottom:16px;max-width:74ch}
+p strong,li strong{color:var(--txt);font-weight:600}
+em{color:var(--txt);font-style:normal;border-bottom:1px dotted var(--txt-3)}
+.figure{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:20px;margin:26px 0}
+.figure figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-3);letter-spacing:.06em;margin-top:14px;line-height:1.6}
+.figure figcaption b{color:var(--gold);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg-2);padding:22px}
+.card.teal{border-color:rgba(38,166,154,.35)}
+.card.red{border-color:rgba(239,83,80,.35)}
+.card.gold{border-color:rgba(240,185,11,.35)}
+.card h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.card.teal h5{color:var(--teal)}.card.red h5{color:var(--red)}.card.gold h5{color:var(--gold)}
+.card ul{list-style:none}
+.card li{color:var(--txt-2);font-size:14.5px;padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px}
+.card.teal li::before{background:var(--teal)}
+.card.red li::before{background:var(--red)}
+.card.gold li::before{background:var(--gold)}
+.callout{border-left:3px solid var(--gold);background:var(--gold-dim);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0}
+.callout p{margin:0;color:var(--txt);font-size:15px}
+.callout.r{border-color:var(--red);background:var(--red-dim)}
+.callout.t{border-color:var(--teal);background:var(--teal-dim)}
+.callout .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--gold)}
+.callout.r .k{color:var(--red)}.callout.t .k{color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--txt-2);vertical-align:top}
+td:first-child{color:var(--txt);font-weight:500}
+tr:hover td{background:var(--bg-2)}
+.ok{color:var(--teal);font-weight:600}.ko{color:var(--red);font-weight:600}.mid{color:var(--gold);font-weight:600}
+.tscroll{overflow-x:auto}
+.tscroll table{min-width:640px}
+.replay{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--txt-3);background:none;border:1px solid var(--line-2);border-radius:6px;padding:6px 14px;cursor:pointer;transition:.2s;margin-top:12px}
+.replay:hover{color:var(--gold);border-color:var(--gold)}
+.replay:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="l-fr">Options · Microstructure dealer · SPX / NDX</span><span class="l-en">Options · Dealer microstructure · SPX / NDX</span><span class="l-es">Opciones · Microestructura del dealer · SPX / NDX</span><span class="l-de">Optionen · Dealer-Mikrostruktur · SPX / NDX</span></div>
+    <h1 class="l-fr">Le prix dit <span class="r">ce qui s'est passé</span>.<br>Les Greeks disent <span class="t">pourquoi</span>.</h1>
+    <h1 class="l-en">Price tells you <span class="r">what happened</span>.<br>The Greeks tell you <span class="t">why</span>.</h1>
+    <h1 class="l-es">El precio dice <span class="r">qué ha pasado</span>.<br>Los Greeks dicen <span class="t">por qué</span>.</h1>
+    <h1 class="l-de">Der Preis sagt dir, <span class="r">was passiert ist</span>.<br>Die Greeks sagen dir, <span class="t">warum</span>.</h1>
+    <p class="lead l-fr">Les Greeks ne sont pas des formules de pricing réservées aux quants. Ce sont les <em>sept dimensions de risque</em> qu'un teneur de marché doit neutraliser, et chaque neutralisation est un ordre réel envoyé dans le sous-jacent. Ce module démonte le mécanisme Greek par Greek : ce que chacun mesure, quel flux il oblige le dealer à produire, et à quelle échéance il domine. C'est la couche structurelle qui explique pourquoi un indice se colle à un niveau, pourquoi il dérive l'après-midi sans catalyseur, et pourquoi un support « solide » cède quand la volatilité bouge.</p>
+    <p class="lead l-en">The Greeks are not quant pricing formulas. They are the <em>seven dimensions of risk</em> a market maker has to neutralise, and every neutralisation is a real order sent into the underlying. This module takes the mechanism apart Greek by Greek: what each one measures, what flow it forces the dealer to produce, and at which tenor it dominates. This is the structural layer that explains why an index pins to a level, why it drifts all afternoon with no catalyst, and why a "solid" support gives way the moment volatility moves.</p>
+    <p class="lead l-es">Los Greeks no son fórmulas de pricing reservadas a los quants. Son las <em>siete dimensiones de riesgo</em> que un creador de mercado debe neutralizar, y cada neutralización es una orden real enviada al subyacente. Este módulo desmonta el mecanismo Greek por Greek: qué mide cada uno, qué flujo obliga al dealer a generar y en qué vencimiento domina. Es la capa estructural que explica por qué un índice se pega a un nivel, por qué deriva por la tarde sin catalizador y por qué un soporte «sólido» cede cuando se mueve la volatilidad.</p>
+    <p class="lead l-de">Die Greeks sind keine Pricing-Formeln, die nur Quants vorbehalten sind. Sie sind die <em>sieben Risikodimensionen</em>, die ein Market Maker neutralisieren muss – und jede Neutralisierung ist eine echte Order im Basiswert. Dieses Modul zerlegt den Mechanismus Greek für Greek: was jedes einzelne misst, welchen Flow es den Dealer zu erzeugen zwingt und bei welcher Laufzeit es dominiert. Das ist die strukturelle Ebene, die erklärt, warum ein Index an einem Level klebt, warum er nachmittags ohne Katalysator driftet und warum eine „solide“ Unterstützung nachgibt, sobald sich die Volatilität bewegt.</p>
+    <div class="hero-tags">
+      <span class="tag">DELTA Δ</span>
+      <span class="tag">GAMMA Γ / GEX</span>
+      <span class="tag">VEGA ν</span>
+      <span class="tag">THETA Θ</span>
+      <span class="tag">VANNA / VEX</span>
+      <span class="tag">CHARM</span>
+      <span class="tag">VOMMA</span>
+    </div>
+  </div>
+</header>
+<section id="cadre">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">01</span>
+      <h2><span class="l-fr">Le cadre du casino</span><span class="l-en">The casino framework</span><span class="l-es">El marco del casino</span><span class="l-de">Das Casino-Modell</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Un seul modèle mental fait tenir tout le système : le dealer est le casino, le flux client est le joueur, et la couverture du dealer est le seul pont entre les deux.</p>
+      <p class="ch-sub l-en">One mental model makes the whole system click: the dealer is the casino, customer flow is the gambler, and the dealer's hedge is the only bridge between them.</p>
+      <p class="ch-sub l-es">Un único modelo mental sostiene todo el sistema: el dealer es el casino, el flujo de clientes es el jugador, y la cobertura del dealer es el único puente entre ambos.</p>
+      <p class="ch-sub l-de">Ein einziges mentales Modell hält das ganze System zusammen: Der Dealer ist das Casino, der Kundenflow ist der Spieler, und die Absicherung (Hedging) des Dealers ist die einzige Brücke zwischen beiden.</p>
+    </div>
+    <div>
+      <p class="l-fr">Les Greeks sont un jeu de mesures de risque qui décrivent comment le prix d'une option réagit à trois variables : le prix du sous-jacent, le temps, et la volatilité implicite. Chaque Greek isole une dimension de cette sensibilité. Pris ensemble, ils forment une carte complète de ce qui fait bouger une prime au-delà du simple pari directionnel.</p>
+      <p class="l-en">The Greeks are a set of risk measures describing how an option's price reacts to three variables: the price of the underlying, time, and implied volatility. Each Greek isolates one dimension of that sensitivity. Together they form a complete map of what drives a premium beyond the plain directional bet.</p>
+      <p class="l-es">Los Greeks son un conjunto de medidas de riesgo que describen cómo reacciona el precio de una opción ante tres variables: el precio del subyacente, el tiempo y la volatilidad implícita. Cada Greek aísla una dimensión de esa sensibilidad. En conjunto forman un mapa completo de lo que mueve una prima más allá de la simple apuesta direccional.</p>
+      <p class="l-de">Die Greeks sind eine Reihe von Risikokennzahlen, die beschreiben, wie der Preis einer Option auf drei Variablen reagiert: den Preis des Basiswerts, die Zeit und die implizite Volatilität. Jedes Greek isoliert eine Dimension dieser Sensitivität. Zusammen ergeben sie eine vollständige Karte dessen, was eine Prämie bewegt – jenseits der reinen Richtungswette.</p>
+      <p class="l-fr">Sur le marché des options, les <strong>dealers</strong> (teneurs de marché) jouent le rôle du casino. Ils vendent des contrats à des clients (fonds, particuliers, hedgers), leur en achètent aussi, puis couvrent l'exposition qui en résulte en tradant le sous-jacent. Leur objectif n'est pas de prendre un pari directionnel : c'est d'encaisser le spread bid-ask en restant neutres au risque. <strong>Chaque Greek est une dimension de risque que le dealer doit neutraliser.</strong></p>
+      <p class="l-en">In options markets, <strong>dealers</strong> (market makers) play the casino. They write contracts to customers (funds, retail, hedgers), buy some from them too, then hedge the resulting exposure by trading the underlying. Their goal is not a directional bet: it is to earn the bid-ask spread while staying risk-neutral. <strong>Every Greek is a dimension of risk the dealer must neutralise.</strong></p>
+      <p class="l-es">En el mercado de opciones, los <strong>dealers</strong> (creadores de mercado) hacen de casino. Venden contratos a clientes (fondos, particulares, hedgers), también se los compran, y luego cubren la exposición resultante operando el subyacente. Su objetivo no es apostar a una dirección: es cobrar el spread bid-ask manteniéndose neutrales al riesgo. <strong>Cada Greek es una dimensión de riesgo que el dealer debe neutralizar.</strong></p>
+      <p class="l-de">Im Optionsmarkt spielen die <strong>Dealer</strong> (Market Maker) das Casino. Sie verkaufen Kontrakte an Kunden (Fonds, Privatanleger, Hedger), kaufen ihnen auch welche ab und sichern das entstandene Exposure dann durch Handel im Basiswert ab. Ihr Ziel ist keine Richtungswette: Sie wollen den Bid-Ask-Spread verdienen und dabei risikoneutral bleiben. <strong>Jedes Greek ist eine Risikodimension, die der Dealer neutralisieren muss.</strong></p>
+      <p class="l-fr">Les clients, eux, sont les joueurs. Ils achètent et vendent des options pour exprimer une vue ou couvrir un portefeuille, en acceptant délibérément les expositions Greek. Quand le positionnement de la foule bascule, les dealers doivent rééquilibrer. Ces rééquilibrages génèrent du <em>flux d'ordres réel</em> dans le sous-jacent, de l'achat ou de la vente qui se répercute sur le prix, la volatilité et la liquidité, et qui n'a rien d'aléatoire.</p>
+      <p class="l-en">Customers are the gamblers. They buy and sell options to express a view or hedge a book, deliberately accepting Greek exposures. When crowd positioning shifts, dealers must rebalance. Those rebalances generate <em>real order flow</em> in the underlying, buying or selling that feeds back into price, volatility and liquidity, and none of it is random.</p>
+      <p class="l-es">Los clientes, por su parte, son los jugadores. Compran y venden opciones para expresar una opinión o cubrir una cartera, aceptando deliberadamente las exposiciones Greek. Cuando el posicionamiento de la masa cambia, los dealers tienen que reequilibrar. Esos reequilibrios generan <em>flujo de órdenes real</em> en el subyacente: compras o ventas que repercuten en el precio, la volatilidad y la liquidez, y que no tienen nada de aleatorio.</p>
+      <p class="l-de">Die Kunden dagegen sind die Spieler. Sie kaufen und verkaufen Optionen, um eine Marktmeinung auszudrücken oder ein Portfolio abzusichern, und nehmen die Greek-Exposures bewusst in Kauf. Wenn sich die Positionierung der Masse verschiebt, müssen die Dealer neu ausbalancieren. Diese Anpassungen erzeugen <em>echten Orderflow</em> im Basiswert – Käufe oder Verkäufe, die auf Preis, Volatilität und Liquidität zurückwirken und nichts Zufälliges an sich haben.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-loop"></div>
+      <figcaption>
+        <span class="l-fr">La boucle de rétroaction. Le joueur transfère un risque au dealer contre une prime ; le dealer neutralise ce risque dans le sous-jacent ; ce flux de couverture déplace le prix, ce qui oblige le dealer à se recouvrir. <b>C'est cette boucle qui rend les Greeks utiles à lire.</b></span>
+        <span class="l-en">The feedback loop. The player transfers risk to the dealer for a premium; the dealer neutralises that risk in the underlying; that hedge flow moves price, which forces the dealer to re-hedge. <b>This loop is what makes the Greeks worth reading.</b></span>
+        <span class="l-es">El bucle de retroalimentación. El jugador transfiere un riesgo al dealer a cambio de una prima; el dealer neutraliza ese riesgo en el subyacente; ese flujo de cobertura mueve el precio, lo que obliga al dealer a volver a cubrirse. <b>Este bucle es lo que hace útil leer los Greeks.</b></span>
+        <span class="l-de">Die Rückkopplungsschleife. Der Spieler überträgt ein Risiko gegen eine Prämie auf den Dealer; der Dealer neutralisiert dieses Risiko im Basiswert; dieser Hedge-Flow bewegt den Preis – was den Dealer zwingt, erneut abzusichern. <b>Diese Schleife macht die Greeks lesenswert.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Le changement de paradigme</span><span class="l-en">The paradigm shift</span><span class="l-es">El cambio de paradigma</span><span class="l-de">Der Paradigmenwechsel</span></span>
+      <p class="l-fr">Arrête de lire les Greeks comme des mesures de risque <em>sur ta position</em>. Lis-les comme la <strong>carte des obligations mécaniques du dealer</strong>. Ta position ne fait pas bouger le marché. Celle du dealer, agrégée sur tout le book ouvert, si, parce que sa couverture n'est ni optionnelle, ni discrétionnaire, ni négociable.</p>
+      <p class="l-en">Stop reading the Greeks as risk measures <em>on your own position</em>. Read them as the <strong>map of the dealer's mechanical obligations</strong>. Your position does not move the market. The dealer's (aggregated across the whole open book) does, because their hedge is not optional, not discretionary, and not negotiable.</p>
+      <p class="l-es">Deja de leer los Greeks como medidas de riesgo <em>sobre tu posición</em>. Léelos como el <strong>mapa de las obligaciones mecánicas del dealer</strong>. Tu posición no mueve el mercado. La del dealer, agregada sobre todo el libro abierto, sí, porque su cobertura no es opcional, ni discrecional, ni negociable.</p>
+      <p class="l-de">Hör auf, die Greeks als Risikokennzahlen <em>für deine eigene Position</em> zu lesen. Lies sie als die <strong>Karte der mechanischen Verpflichtungen des Dealers</strong>. Deine Position bewegt den Markt nicht. Die des Dealers, aggregiert über das gesamte offene Buch, schon – denn seine Absicherung ist weder optional noch diskretionär noch verhandelbar.</p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Greek</th><th>Mesure</th><th>Dimension</th><th>Flux dealer déclenché par…</th></tr>
+          <tr class="l-en"><th>Greek</th><th>Measures</th><th>Dimension</th><th>Dealer flow triggered by…</th></tr>
+          <tr class="l-es"><th>Greek</th><th>Mide</th><th>Dimensión</th><th>Flujo del dealer desencadenado por…</th></tr>
+          <tr class="l-de"><th>Greek</th><th>Misst</th><th>Dimension</th><th>Dealer-Flow ausgelöst durch…</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>Delta Δ</td><td>∂Prix / ∂Sous-jacent</td><td>Prix : niveau</td><td>Le prix bouge</td></tr>
+          <tr class="l-fr"><td>Gamma Γ</td><td>∂Delta / ∂Sous-jacent</td><td>Prix : courbure</td><td>Le prix bouge (2ᵉ ordre)</td></tr>
+          <tr class="l-fr"><td>Vega ν</td><td>∂Prix / ∂IV</td><td>Volatilité : niveau</td><td>L'IV bouge</td></tr>
+          <tr class="l-fr"><td>Theta Θ</td><td>∂Prix / ∂Temps</td><td>Temps : coût</td><td>Le temps passe</td></tr>
+          <tr class="l-fr"><td>Vanna</td><td>∂Delta / ∂IV</td><td>Croisé prix × vol</td><td>L'IV bouge → le delta bouge</td></tr>
+          <tr class="l-fr"><td>Charm</td><td>∂Delta / ∂Temps</td><td>Croisé prix × temps</td><td>Le temps passe → le delta bouge</td></tr>
+          <tr class="l-fr"><td>Vomma</td><td>∂Vega / ∂IV</td><td>Volatilité : courbure</td><td>L'IV gappe</td></tr>
+          <tr class="l-en"><td>Delta Δ</td><td>∂Price / ∂Underlying</td><td>Price: level</td><td>Price moves</td></tr>
+          <tr class="l-en"><td>Gamma Γ</td><td>∂Delta / ∂Underlying</td><td>Price: curvature</td><td>Price moves (2nd order)</td></tr>
+          <tr class="l-en"><td>Vega ν</td><td>∂Price / ∂IV</td><td>Volatility: level</td><td>IV moves</td></tr>
+          <tr class="l-en"><td>Theta Θ</td><td>∂Price / ∂Time</td><td>Time: cost</td><td>Time passes</td></tr>
+          <tr class="l-en"><td>Vanna</td><td>∂Delta / ∂IV</td><td>Cross price × vol</td><td>IV moves → delta moves</td></tr>
+          <tr class="l-en"><td>Charm</td><td>∂Delta / ∂Time</td><td>Cross price × time</td><td>Time passes → delta moves</td></tr>
+          <tr class="l-en"><td>Vomma</td><td>∂Vega / ∂IV</td><td>Volatility: curvature</td><td>IV gaps</td></tr>
+          <tr class="l-es"><td>Delta Δ</td><td>∂Precio / ∂Subyacente</td><td>Precio: nivel</td><td>El precio se mueve</td></tr>
+          <tr class="l-es"><td>Gamma Γ</td><td>∂Delta / ∂Subyacente</td><td>Precio: curvatura</td><td>El precio se mueve (2.º orden)</td></tr>
+          <tr class="l-es"><td>Vega ν</td><td>∂Precio / ∂IV</td><td>Volatilidad: nivel</td><td>La IV se mueve</td></tr>
+          <tr class="l-es"><td>Theta Θ</td><td>∂Precio / ∂Tiempo</td><td>Tiempo: coste</td><td>Pasa el tiempo</td></tr>
+          <tr class="l-es"><td>Vanna</td><td>∂Delta / ∂IV</td><td>Cruzado precio × vol</td><td>La IV se mueve → el delta se mueve</td></tr>
+          <tr class="l-es"><td>Charm</td><td>∂Delta / ∂Tiempo</td><td>Cruzado precio × tiempo</td><td>Pasa el tiempo → el delta se mueve</td></tr>
+          <tr class="l-es"><td>Vomma</td><td>∂Vega / ∂IV</td><td>Volatilidad: curvatura</td><td>La IV hace gap</td></tr>
+          <tr class="l-de"><td>Delta Δ</td><td>∂Preis / ∂Basiswert</td><td>Preis – Level</td><td>Der Preis bewegt sich</td></tr>
+          <tr class="l-de"><td>Gamma Γ</td><td>∂Delta / ∂Basiswert</td><td>Preis – Krümmung</td><td>Der Preis bewegt sich (2. Ordnung)</td></tr>
+          <tr class="l-de"><td>Vega ν</td><td>∂Preis / ∂IV</td><td>Volatilität – Level</td><td>Die IV bewegt sich</td></tr>
+          <tr class="l-de"><td>Theta Θ</td><td>∂Preis / ∂Zeit</td><td>Zeit – Kosten</td><td>Die Zeit vergeht</td></tr>
+          <tr class="l-de"><td>Vanna</td><td>∂Delta / ∂IV</td><td>Kreuzeffekt Preis × Vola</td><td>Die IV bewegt sich → das Delta bewegt sich</td></tr>
+          <tr class="l-de"><td>Charm</td><td>∂Delta / ∂Zeit</td><td>Kreuzeffekt Preis × Zeit</td><td>Die Zeit vergeht → das Delta bewegt sich</td></tr>
+          <tr class="l-de"><td>Vomma</td><td>∂Vega / ∂IV</td><td>Volatilität – Krümmung</td><td>Die IV gappt</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">La structure à retenir</span><span class="l-en">The structure to remember</span><span class="l-es">La estructura que debes recordar</span><span class="l-de">Die Struktur, die du dir merken solltest</span></span>
+      <p class="l-fr">Les Greeks forment <strong>deux paires naturelles</strong> : Delta et Gamma décrivent la dimension prix (niveau et courbure) ; Vega et Vomma décrivent la dimension volatilité (niveau et courbure). <strong>Theta est le coût</strong> de porter l'une ou l'autre à travers le temps. <strong>Vanna et Charm sont les termes croisés</strong> qui relient les deux dimensions.</p>
+      <p class="l-en">The Greeks form <strong>two natural pairs</strong>: Delta and Gamma describe the price dimension (level and curvature); Vega and Vomma describe the volatility dimension (level and curvature). <strong>Theta is the cost</strong> of carrying either one through time. <strong>Vanna and Charm are the cross terms</strong> that connect the two dimensions.</p>
+      <p class="l-es">Los Greeks forman <strong>dos pares naturales</strong>: Delta y Gamma describen la dimensión precio (nivel y curvatura); Vega y Vomma describen la dimensión volatilidad (nivel y curvatura). <strong>Theta es el coste</strong> de mantener cualquiera de las dos a lo largo del tiempo. <strong>Vanna y Charm son los términos cruzados</strong> que conectan ambas dimensiones.</p>
+      <p class="l-de">Die Greeks bilden <strong>zwei natürliche Paare</strong>: Delta und Gamma beschreiben die Preisdimension (Level und Krümmung); Vega und Vomma beschreiben die Volatilitätsdimension (Level und Krümmung). <strong>Theta sind die Kosten</strong>, eine der beiden Positionen durch die Zeit zu tragen. <strong>Vanna und Charm sind die Kreuzterme</strong>, die beide Dimensionen miteinander verbinden.</p>
+    </div>
+  </div>
+</section>
+<section id="delta">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">02</span>
+      <h2><span class="l-fr">Delta : la ligne de feu</span><span class="l-en">Delta: the line of fire</span><span class="l-es">Delta: la línea de fuego</span><span class="l-de">Delta – die Schusslinie</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le Greek le plus simple, et le seul que le dealer couvre en continu. Tout le reste n'est qu'une description de la façon dont le delta se déforme.</p>
+      <p class="ch-sub l-en">The simplest Greek, and the only one the dealer hedges continuously. Everything else is just a description of how delta deforms.</p>
+      <p class="ch-sub l-es">El Greek más simple, y el único que el dealer cubre de forma continua. Todo lo demás es solo una descripción de cómo se deforma el delta.</p>
+      <p class="ch-sub l-de">Das einfachste Greek und das einzige, das der Dealer laufend absichert. Alles andere beschreibt nur, wie sich das Delta verformt.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Delta (Δ)</strong> mesure la variation du prix d'une option pour chaque mouvement de 1 $ du sous-jacent. Les calls portent un delta positif entre 0 et 1 : si le sous-jacent monte de 1 $, un call de delta 0,50 gagne 0,50 $ de prime. Les puts portent un delta négatif entre −1 et 0. Les options à la monnaie (ATM) sont autour de ±0,50. Les options profondément dans la monnaie tendent vers ±1 et se comportent quasiment comme le sous-jacent lui-même ; les options loin hors de la monnaie tendent vers 0 et ne bougent presque plus.</p>
+      <p class="l-en"><strong>Delta (Δ)</strong> measures the change in an option's price for every $1 move in the underlying. Calls carry positive delta between 0 and 1: if the underlying rises $1, a 0.50-delta call gains $0.50 of premium. Puts carry negative delta between −1 and 0. At-the-money options sit near ±0.50. Deep in-the-money options approach ±1 and behave almost like the underlying itself; far out-of-the-money options drift toward 0 and barely move.</p>
+      <p class="l-es"><strong>Delta (Δ)</strong> mide la variación del precio de una opción por cada movimiento de 1 $ del subyacente. Los calls tienen un delta positivo entre 0 y 1: si el subyacente sube 1 $, un call con delta 0,50 gana 0,50 $ de prima. Los puts tienen un delta negativo entre −1 y 0. Las opciones at-the-money (ATM) rondan ±0,50. Las opciones muy in-the-money tienden a ±1 y se comportan casi como el propio subyacente; las opciones muy out-of-the-money tienden a 0 y apenas se mueven.</p>
+      <p class="l-de"><strong>Delta (Δ)</strong> misst die Preisänderung einer Option bei jeder Bewegung des Basiswerts um 1 $. Calls haben ein positives Delta zwischen 0 und 1: Steigt der Basiswert um 1 $, gewinnt ein Call mit Delta 0,50 an Prämie 0,50 $. Puts haben ein negatives Delta zwischen −1 und 0. At-the-money-Optionen (ATM) liegen bei etwa ±0,50. Tief im Geld liegende Optionen nähern sich ±1 und verhalten sich fast wie der Basiswert selbst; weit aus dem Geld liegende Optionen tendieren gegen 0 und bewegen sich kaum noch.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-delta"></div>
+      <figcaption>
+        <span class="l-fr">Le delta le long de la chaîne de strikes. La pente de cette courbe <b>est</b> le gamma : elle est plate aux extrêmes (le dealer n'a presque rien à ajuster) et maximale à la monnaie. C'est pourquoi toute l'action de couverture se concentre autour du strike ATM, et pourquoi elle s'intensifie à l'approche de l'échéance, quand la courbe se redresse en marche d'escalier.</span>
+        <span class="l-en">Delta across the strike chain. The slope of this curve <b>is</b> gamma: flat at the extremes (the dealer has almost nothing to adjust) and steepest at the money. That is why all hedging activity concentrates around the ATM strike, and why it intensifies into expiry, as the curve sharpens toward a step function.</span>
+        <span class="l-es">El delta a lo largo de la cadena de strikes. La pendiente de esta curva <b>es</b> el gamma: es plana en los extremos (el dealer casi no tiene nada que ajustar) y máxima at-the-money. Por eso toda la actividad de cobertura se concentra alrededor del strike ATM, y por eso se intensifica al acercarse el vencimiento, cuando la curva se endurece hasta parecerse a un escalón.</span>
+        <span class="l-de">Das Delta entlang der Strike-Kette. Die Steigung dieser Kurve <b>ist</b> das Gamma: an den Rändern flach (der Dealer muss kaum etwas anpassen) und am Geld am steilsten. Deshalb konzentriert sich die gesamte Hedging-Aktivität um den ATM-Strike – und deshalb verstärkt sie sich zum Verfall hin, wenn die Kurve zu einer Stufenfunktion wird.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Exposition dealer</th><th>Action de couverture</th><th>Sa couverture</th></tr>
+          <tr class="l-en"><th>Dealer exposure</th><th>Hedge action</th><th>Their hedge</th></tr>
+          <tr class="l-es"><th>Exposición del dealer</th><th>Acción de cobertura</th><th>Su cobertura</th></tr>
+          <tr class="l-de"><th>Dealer-Exposure</th><th>Hedge-Aktion</th><th>Sein Hedge</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>Delta long</td><td>Vend le sous-jacent pour rester neutre</td><td>Short le sous-jacent</td></tr>
+          <tr class="l-fr"><td>Delta short</td><td>Achète le sous-jacent pour rester neutre</td><td>Long le sous-jacent</td></tr>
+          <tr class="l-en"><td>Long delta</td><td>Sells the underlying to stay neutral</td><td>Short the underlying</td></tr>
+          <tr class="l-en"><td>Short delta</td><td>Buys the underlying to stay neutral</td><td>Long the underlying</td></tr>
+          <tr class="l-es"><td>Delta largo</td><td>Vende el subyacente para mantenerse neutral</td><td>Corta en el subyacente</td></tr>
+          <tr class="l-es"><td>Delta corto</td><td>Compra el subyacente para mantenerse neutral</td><td>Larga en el subyacente</td></tr>
+          <tr class="l-de"><td>Long Delta</td><td>Verkauft den Basiswert, um neutral zu bleiben</td><td>Short im Basiswert</td></tr>
+          <tr class="l-de"><td>Short Delta</td><td>Kauft den Basiswert, um neutral zu bleiben</td><td>Long im Basiswert</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="l-fr">Le cas d'école de la boucle auto-entretenue : un dealer <strong>short calls</strong> est short delta. Il doit <strong>acheter</strong> le sous-jacent quand le marché monte pour rester couvert. Cet achat pousse le prix plus haut, ce qui exige plus de couverture, ce qui crée plus d'achat. C'est la mécanique qui sous-tend une grande partie des short squeezes et des accélérations de cassure. <em>Le marché des options n'est pas un observateur passif du sous-jacent.</em></p>
+      <p class="l-en">The textbook self-reinforcing loop: a dealer <strong>short calls</strong> is short delta. They must <strong>buy</strong> the underlying as the market rises to stay hedged. That buying pushes price higher, which requires more hedging, which creates more buying. This is the mechanism underlying many short squeezes and breakout accelerations. <em>The options market is not a passive observer of the underlying.</em></p>
+      <p class="l-es">El caso de manual del bucle que se retroalimenta: un dealer <strong>corto en calls</strong> está corto en delta. Debe <strong>comprar</strong> el subyacente cuando el mercado sube para seguir cubierto. Esa compra empuja el precio al alza, lo que exige más cobertura, lo que genera más compra. Es el mecanismo que sustenta buena parte de los short squeezes y de las aceleraciones de ruptura. <em>El mercado de opciones no es un observador pasivo del subyacente.</em></p>
+      <p class="l-de">Der Lehrbuchfall der selbstverstärkenden Schleife: Ein Dealer, der <strong>Calls short</strong> ist, ist short Delta. Er muss den Basiswert <strong>kaufen</strong>, wenn der Markt steigt, um abgesichert zu bleiben. Dieser Kauf treibt den Preis höher, was mehr Hedging erfordert, was wieder mehr Käufe erzeugt. Das ist der Mechanismus hinter vielen Short Squeezes und Ausbruchsbeschleunigungen. <em>Der Optionsmarkt ist kein passiver Beobachter des Basiswerts.</em></p>
+    </div>
+    <div class="grid2">
+      <div class="card teal">
+        <h5><span class="l-fr">Le client achète des options : le dealer suit le mouvement</span><span class="l-en">The customer buys options: the dealer follows the move</span><span class="l-es">El cliente compra opciones: el dealer sigue el movimiento</span><span class="l-de">Der Kunde kauft Optionen: Der Dealer folgt der Bewegung</span></h5>
+        <ul>
+        <li class="l-fr"><strong>Il achète des calls</strong> : le dealer est short calls, donc short delta. Il achète le sous-jacent pour se couvrir, puis en rachète à mesure que le prix monte.</li><li class="l-fr"><strong>Il achète des puts</strong> : le dealer est short puts, donc long delta. Il vend le sous-jacent, puis en revend à mesure que le prix baisse.</li><li class="l-fr"><strong>Conséquence</strong> : le dealer est <em>short gamma</em>. Sa couverture va dans le sens du marché et l'amplifie.</li><li class="l-en"><strong>They buy calls</strong>: the dealer is short calls, so short delta. The dealer buys the underlying to hedge, then buys more as price rises.</li><li class="l-en"><strong>They buy puts</strong>: the dealer is short puts, so long delta. The dealer sells the underlying, then sells more as price falls.</li><li class="l-en"><strong>Consequence</strong>: the dealer is <em>short gamma</em>. Their hedging goes with the market and amplifies it.</li><li class="l-es"><strong>Compra calls</strong>: el dealer queda corto en calls, es decir, corto en delta. Compra el subyacente para cubrirse y vuelve a comprar a medida que el precio sube.</li><li class="l-es"><strong>Compra puts</strong>: el dealer queda corto en puts, es decir, largo en delta. Vende el subyacente y vuelve a vender a medida que el precio baja.</li><li class="l-es"><strong>Consecuencia</strong>: el dealer está <em>corto en gamma</em>. Su cobertura va en el sentido del mercado y lo amplifica.</li><li class="l-de"><strong>Er kauft Calls</strong>: Der Dealer ist short Calls, also short Delta. Er kauft den Basiswert zur Absicherung und kauft nach, während der Preis steigt.</li><li class="l-de"><strong>Er kauft Puts</strong>: Der Dealer ist short Puts, also long Delta. Er verkauft den Basiswert und verkauft nach, während der Preis fällt.</li><li class="l-de"><strong>Folge</strong>: Der Dealer ist <em>short Gamma</em>. Sein Hedging läuft mit dem Markt und verstärkt ihn.</li></ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">Le client vend des options : le dealer freine le mouvement</span><span class="l-en">The customer sells options: the dealer slows the move</span><span class="l-es">El cliente vende opciones: el dealer frena el movimiento</span><span class="l-de">Der Kunde verkauft Optionen: Der Dealer bremst die Bewegung</span></h5>
+        <ul>
+        <li class="l-fr"><strong>Il vend des calls</strong> : le dealer est long calls, donc long delta. Il vend le sous-jacent, en vend davantage quand le prix monte et en rachète quand il baisse.</li><li class="l-fr"><strong>Il vend des puts</strong> : le dealer est long puts, donc short delta. Il achète le sous-jacent, en rachète quand le prix baisse et en revend quand il monte.</li><li class="l-fr"><strong>Conséquence</strong> : le dealer est <em>long gamma</em>. Sa couverture va contre le marché et l'amortit.</li><li class="l-en"><strong>They sell calls</strong>: the dealer is long calls, so long delta. The dealer sells the underlying, sells more when price rises and buys back when it falls.</li><li class="l-en"><strong>They sell puts</strong>: the dealer is long puts, so short delta. The dealer buys the underlying, buys more when price falls and sells when it rises.</li><li class="l-en"><strong>Consequence</strong>: the dealer is <em>long gamma</em>. Their hedging goes against the market and cushions it.</li><li class="l-es"><strong>Vende calls</strong>: el dealer queda largo en calls, es decir, largo en delta. Vende el subyacente, vende más cuando el precio sube y recompra cuando baja.</li><li class="l-es"><strong>Vende puts</strong>: el dealer queda largo en puts, es decir, corto en delta. Compra el subyacente, compra más cuando el precio baja y vende cuando sube.</li><li class="l-es"><strong>Consecuencia</strong>: el dealer está <em>largo en gamma</em>. Su cobertura va contra el mercado y lo amortigua.</li><li class="l-de"><strong>Er verkauft Calls</strong>: Der Dealer ist long Calls, also long Delta. Er verkauft den Basiswert, verkauft mehr, wenn der Preis steigt, und kauft zurück, wenn er fällt.</li><li class="l-de"><strong>Er verkauft Puts</strong>: Der Dealer ist long Puts, also short Delta. Er kauft den Basiswert, kauft mehr, wenn der Preis fällt, und verkauft, wenn er steigt.</li><li class="l-de"><strong>Folge</strong>: Der Dealer ist <em>long Gamma</em>. Sein Hedging läuft gegen den Markt und dämpft ihn.</li></ul>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="k"><span class="l-fr">Point clé</span><span class="l-en">Key point</span><span class="l-es">Punto clave</span><span class="l-de">Kernpunkt</span></span>
+      <p class="l-fr">La couverture delta n'est <strong>pas un événement ponctuel</strong>. Le dealer rééquilibre en continu pendant la séance : quand le prix bouge (gamma), quand le temps passe (charm), et quand la volatilité implicite bouge (vanna). <strong>Chaque rééquilibrage est un ordre réel dans le carnet.</strong> Retiens la règle : le <strong>delta</strong> dit comment il se couvre au départ, le <strong>gamma</strong> dit ce qu'il devra faire ensuite. Tout dépend d'une question : le client a-t-il acheté ou vendu l'option ?</p>
+      <p class="l-en">Delta hedging is <strong>not a one-off event</strong>. The dealer rebalances continuously through the session: when price moves (gamma), when time passes (charm), and when implied volatility moves (vanna). <strong>Every rebalance is a real order in the book.</strong> Keep the rule: <strong>delta</strong> tells you how they hedge at the start, <strong>gamma</strong> tells you what they will have to do next. It all comes down to one question: did the customer buy the option or sell it?</p>
+      <p class="l-es">La cobertura delta <strong>no es un evento puntual</strong>. El dealer reequilibra de forma continua durante la sesión: cuando el precio se mueve (gamma), cuando pasa el tiempo (charm) y cuando se mueve la volatilidad implícita (vanna). <strong>Cada reequilibrio es una orden real en el libro.</strong> Quédate con la regla: el <strong>delta</strong> dice cómo se cubre al principio, el <strong>gamma</strong> dice qué tendrá que hacer después. Todo depende de una pregunta: ¿el cliente compró la opción o la vendió?</p>
+      <p class="l-de">Delta-Hedging ist <strong>kein einmaliges Ereignis</strong>. Der Dealer gleicht während der Session laufend aus: wenn sich der Preis bewegt (Gamma), wenn Zeit vergeht (Charm) und wenn sich die implizite Volatilität bewegt (Vanna). <strong>Jeder Ausgleich ist eine echte Order im Orderbuch.</strong> Merk dir die Regel: Das <strong>Delta</strong> sagt, wie er sich anfangs absichert, das <strong>Gamma</strong> sagt, was er danach tun muss. Alles hängt an einer Frage: Hat der Kunde die Option gekauft oder verkauft?</p>
+    </div>
+  </div>
+</section>
+<section id="gamma">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">03</span>
+      <h2><span class="l-fr">Gamma &amp; GEX : l'amortisseur du marché</span><span class="l-en">Gamma &amp; GEX: the market's shock absorber</span><span class="l-es">Gamma &amp; GEX: el amortiguador del mercado</span><span class="l-de">Gamma &amp; GEX – der Stoßdämpfer des Marktes</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le signe du gamma agrégé des dealers est le signal structurel le plus important du marché options moderne. Il ne dit pas où va le prix : il dit <em>comment</em> il va s'y rendre.</p>
+      <p class="ch-sub l-en">The sign of aggregate dealer gamma is the single most important structural signal in modern options markets. It doesn't tell you where price goes: it tells you <em>how</em> it will get there.</p>
+      <p class="ch-sub l-es">El signo del gamma agregado de los dealers es la señal estructural más importante del mercado de opciones moderno. No te dice adónde va el precio: te dice <em>cómo</em> llegará hasta allí.</p>
+      <p class="ch-sub l-de">Das Vorzeichen des aggregierten Dealer-Gammas ist das wichtigste strukturelle Signal im modernen Optionsmarkt. Es sagt dir nicht, wohin der Preis läuft – es sagt dir, <em>wie</em> er dorthin kommt.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Gamma (Γ)</strong> mesure la vitesse à laquelle le delta change pour chaque mouvement de 1 $ du sous-jacent. C'est la courbure de la courbe de pricing : la dérivée seconde du prix de l'option par rapport au sous-jacent. Un gamma élevé signifie que le delta réagit fort ; un gamma faible, que le delta est apathique.</p>
+      <p class="l-en"><strong>Gamma (Γ)</strong> measures how fast delta changes for each $1 move in the underlying. It is the curvature of the pricing curve: the second derivative of option price with respect to the underlying. High gamma means delta is highly responsive; low gamma means delta is sluggish.</p>
+      <p class="l-es"><strong>Gamma (Γ)</strong> mide la rapidez con la que cambia el delta por cada movimiento de 1 $ del subyacente. Es la curvatura de la curva de pricing: la segunda derivada del precio de la opción respecto al subyacente. Un gamma alto significa que el delta reacciona con fuerza; un gamma bajo, que el delta es apático.</p>
+      <p class="l-de"><strong>Gamma (Γ)</strong> misst, wie schnell sich das Delta bei jeder Bewegung des Basiswerts um 1 $ ändert. Es ist die Krümmung der Pricing-Kurve: die zweite Ableitung des Optionspreises nach dem Basiswert. Ein hohes Gamma bedeutet, dass das Delta stark reagiert; ein niedriges Gamma, dass das Delta träge ist.</p>
+      <p class="l-fr">Le <strong>GEX (Gamma Exposure)</strong> est la somme de ce gamma sur tout le book ouvert, strike par strike. Son signe détermine deux régimes de marché radicalement opposés :</p>
+      <p class="l-en">The <strong>GEX (Gamma Exposure)</strong> is the sum of that gamma across the whole open book, strike by strike. Its sign determines two radically opposed market regimes:</p>
+      <p class="l-es">El <strong>GEX (Gamma Exposure)</strong> es la suma de ese gamma en todo el libro abierto, strike por strike. Su signo determina dos regímenes de mercado radicalmente opuestos:</p>
+      <p class="l-de">Das <strong>GEX (Gamma Exposure)</strong> ist die Summe dieses Gammas über das gesamte offene Buch, Strike für Strike. Sein Vorzeichen bestimmt zwei radikal gegensätzliche Marktregime:</p>
+    </div>
+    <div class="grid2">
+      <div class="card gold">
+        <h5><span class="l-fr">+GEX : dealers gamma long</span><span class="l-en">+GEX: dealers long gamma</span><span class="l-es">+GEX: dealers largos en gamma</span><span class="l-de">+GEX – Dealer long Gamma</span></h5>
+        <ul>
+          <li class="l-fr"><strong>La couverture s'oppose au mouvement</strong> : ils achètent les creux, vendent les pointes.</li>
+          <li class="l-fr"><strong>Effet</strong> : stabilité, retour à la moyenne, compression du range.</li>
+          <li class="l-fr"><strong>Sous le spot</strong> : agit comme un support. <strong>Au-dessus</strong> : agit comme une résistance.</li>
+          <li class="l-fr"><strong>Le strike le plus lourd</strong> de la carte, en valeur absolue, est le <em>King Node</em> (HGEX dans GexDash). S'il est positif, il devient le centre de gravité du prix.</li>
+          <li class="l-en"><strong>Hedging opposes the move</strong>: they buy dips, sell rips.</li>
+          <li class="l-en"><strong>Effect</strong>: stability, mean reversion, range compression.</li>
+          <li class="l-en"><strong>Below spot</strong>: acts as support. <strong>Above spot</strong>: acts as resistance.</li>
+          <li class="l-en"><strong>The heaviest strike</strong> on the map, in absolute value, is the <em>King Node</em> (HGEX in GexDash). If it is positive, it becomes price's centre of gravity.</li>
+          <li class="l-es"><strong>La cobertura se opone al movimiento</strong>: compran las caídas y venden los repuntes.</li>
+          <li class="l-es"><strong>Efecto</strong>: estabilidad, reversión a la media, compresión del rango.</li>
+          <li class="l-es"><strong>Por debajo del spot</strong>: actúa como soporte. <strong>Por encima</strong>: actúa como resistencia.</li>
+          <li class="l-es"><strong>El strike más pesado</strong> del mapa, en valor absoluto, es el <em>King Node</em> (HGEX en GexDash). Si es positivo, se convierte en el centro de gravedad del precio.</li>
+          <li class="l-de"><strong>Das Hedging wirkt gegen die Bewegung</strong>: Sie kaufen Rücksetzer und verkaufen Spikes.</li>
+          <li class="l-de"><strong>Effekt</strong>: Stabilität, Rückkehr zum Mittelwert, Komprimierung der Range.</li>
+          <li class="l-de"><strong>Unter dem Spot</strong>: wirkt als Unterstützung. <strong>Darüber</strong>: wirkt als Widerstand.</li>
+          <li class="l-de"><strong>Der schwerste Strike</strong> der Karte, dem Betrag nach, ist der <em>King Node</em> (HGEX in GexDash). Ist er positiv, wird er zum Schwerpunkt des Preises.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">−GEX : dealers gamma short</span><span class="l-en">−GEX: dealers short gamma</span><span class="l-es">−GEX: dealers cortos en gamma</span><span class="l-de">−GEX – Dealer short Gamma</span></h5>
+        <ul>
+          <li class="l-fr"><strong>La couverture poursuit le mouvement</strong> : ils vendent les creux, achètent les pointes.</li>
+          <li class="l-fr"><strong>Effet</strong> : amplification de la volatilité, tendances qui s'auto-alimentent.</li>
+          <li class="l-fr"><strong>Aucun support mécanique</strong> : un niveau qui cède ici accélère la chute au lieu de la freiner.</li>
+          <li class="l-fr"><strong>Le point de bascule</strong> (le Flip, là où le GEX change de signe) est l'endroit où le comportement du marché change. On y réduit sa taille.</li>
+          <li class="l-en"><strong>Hedging chases the move</strong>: they sell dips, buy rips.</li>
+          <li class="l-en"><strong>Effect</strong>: volatility amplification, self-feeding trends.</li>
+          <li class="l-en"><strong>No mechanical support</strong>: a level that gives way here speeds the drop up instead of slowing it.</li>
+          <li class="l-en"><strong>The tipping point</strong> (the Flip, where GEX changes sign) is where the market's behaviour changes. You cut your size there.</li>
+          <li class="l-es"><strong>La cobertura persigue el movimiento</strong>: venden las caídas y compran los repuntes.</li>
+          <li class="l-es"><strong>Efecto</strong>: amplificación de la volatilidad, tendencias que se autoalimentan.</li>
+          <li class="l-es"><strong>Ningún soporte mecánico</strong>: un nivel que cede aquí acelera la caída en lugar de frenarla.</li>
+          <li class="l-es"><strong>El punto de giro</strong> (el Flip, donde el GEX cambia de signo) es donde cambia el comportamiento del mercado. Ahí se reduce el tamaño.</li>
+          <li class="l-de"><strong>Das Hedging läuft der Bewegung hinterher</strong>: Sie verkaufen Rücksetzer und kaufen Spikes.</li>
+          <li class="l-de"><strong>Effekt</strong>: Verstärkung der Volatilität, Trends, die sich selbst befeuern.</li>
+          <li class="l-de"><strong>Keine mechanische Unterstützung</strong>: Ein Level, das hier bricht, beschleunigt den Fall, statt ihn zu bremsen.</li>
+          <li class="l-de"><strong>Der Kipppunkt</strong> (der Flip, an dem das GEX das Vorzeichen wechselt) ist die Stelle, an der sich das Marktverhalten ändert. Dort verkleinerst du deine Größe.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-regimes"></div>
+      <figcaption>
+        <span class="l-fr">Le même marché, deux régimes. À gauche, la couverture dealer ramène le prix vers le nœud à chaque écart : les extrêmes se paient. À droite, chaque impulsion oblige le dealer à l'accompagner : <b>fader un −GEX, c'est se mettre en travers d'un flux mécanique qui n'a pas le choix.</b> Le régime, pas le niveau, décide de la stratégie.</span>
+        <span class="l-en">The same market, two regimes. On the left, dealer hedging drags price back to the node on every excursion: extremes get paid. On the right, every impulse forces the dealer to go with it: <b>fading a −GEX move means standing in front of a mechanical flow with no choice.</b> The regime, not the level, decides the strategy.</span>
+        <span class="l-es">El mismo mercado, dos regímenes. A la izquierda, la cobertura del dealer devuelve el precio al nodo en cada desviación: los extremos se pagan. A la derecha, cada impulso obliga al dealer a acompañarlo: <b>hacer fade a un movimiento −GEX es ponerse delante de un flujo mecánico que no tiene elección.</b> El régimen, no el nivel, decide la estrategia.</span>
+        <span class="l-de">Derselbe Markt, zwei Regime. Links zieht das Dealer-Hedging den Preis bei jedem Ausschlag zurück zum Node: Extreme zahlen sich aus. Rechts zwingt jeder Impuls den Dealer, mitzugehen: <b>Ein −GEX-Move zu faden heißt, sich vor einen mechanischen Flow zu stellen, der keine Wahl hat.</b> Das Regime, nicht das Level, entscheidet über die Strategie.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Condition</th><th>Couverture dealer</th><th>Comportement du marché</th><th>Ce que tu fais</th></tr>
+          <tr class="l-en"><th>Condition</th><th>Dealer hedge</th><th>Market behaviour</th><th>What you do</th></tr>
+          <tr class="l-es"><th>Condición</th><th>Cobertura del dealer</th><th>Comportamiento del mercado</th><th>Qué haces tú</th></tr>
+          <tr class="l-de"><th>Bedingung</th><th>Dealer-Hedge</th><th>Marktverhalten</th><th>Was du tust</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="mid">+GEX (Γ long)</td><td>Achète les creux, vend les pointes</td><td>Stabilité, retour à la moyenne</td><td class="ok">Fader les extrêmes vers le nœud</td></tr>
+          <tr class="l-fr"><td class="ko">−GEX (Γ short)</td><td>Vend les creux, achète les pointes</td><td>Amplification de la volatilité</td><td class="ko">Suivre, jamais contrer</td></tr>
+          <tr class="l-fr"><td>Bascule de signe</td><td>Inversion du sens de couverture</td><td>Comportement instable</td><td class="mid">Zone de transition : réduire la taille</td></tr>
+          <tr class="l-en"><td class="mid">+GEX (long Γ)</td><td>Buys dips, sells rips</td><td>Stability, mean reversion</td><td class="ok">Fade extremes back to the node</td></tr>
+          <tr class="l-en"><td class="ko">−GEX (short Γ)</td><td>Sells dips, buys rips</td><td>Volatility amplification</td><td class="ko">Follow, never fight</td></tr>
+          <tr class="l-en"><td>Sign flip</td><td>Hedge direction inverts</td><td>Unstable behaviour</td><td class="mid">Transition zone: cut size</td></tr>
+          <tr class="l-es"><td class="mid">+GEX (Γ largo)</td><td>Compra las caídas, vende los repuntes</td><td>Estabilidad, reversión a la media</td><td class="ok">Hacer fade a los extremos hacia el nodo</td></tr>
+          <tr class="l-es"><td class="ko">−GEX (Γ corto)</td><td>Vende las caídas, compra los repuntes</td><td>Amplificación de la volatilidad</td><td class="ko">Seguir, nunca contrariar</td></tr>
+          <tr class="l-es"><td>Cambio de signo</td><td>Se invierte el sentido de la cobertura</td><td>Comportamiento inestable</td><td class="mid">Zona de transición: reducir el tamaño</td></tr>
+          <tr class="l-de"><td class="mid">+GEX (long Γ)</td><td>Kauft Rücksetzer, verkauft Spikes</td><td>Stabilität, Rückkehr zum Mittelwert</td><td class="ok">Extreme zurück zum Node faden</td></tr>
+          <tr class="l-de"><td class="ko">−GEX (short Γ)</td><td>Verkauft Rücksetzer, kauft Spikes</td><td>Verstärkung der Volatilität</td><td class="ko">Mitgehen, nie dagegenhalten</td></tr>
+          <tr class="l-de"><td>Vorzeichenwechsel</td><td>Hedge-Richtung kehrt sich um</td><td>Instabiles Verhalten</td><td class="mid">Übergangszone – Positionsgröße reduzieren</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Le piège de la volatilité</span><span class="l-en">The volatility trap</span><span class="l-es">La trampa de la volatilidad</span><span class="l-de">Die Volatilitätsfalle</span></span>
+      <p class="l-fr">Une volatilité qui monte <strong>amplifie</strong> les effets du −GEX. Une volatilité qui baisse <strong>renforce</strong> les pins du +GEX. D'où la règle qui gouverne tout ce module : <strong>le GEX définit le potentiel, le VIX définit la réalité.</strong> Une carte GEX qui annonce un marché épinglé pendant que le VIX explose ne décrit plus le marché : le macro a repris la main sur la structure. <em>Les deux doivent être d'accord avant qu'un signal structurel devienne un trade.</em></p>
+      <p class="l-en">Rising volatility <strong>amplifies</strong> −GEX effects. Falling volatility <strong>strengthens</strong> +GEX pins. Hence the rule that governs this entire module: <strong>GEX defines potential, VIX defines reality.</strong> A GEX map calling for a pinned market while VIX is spiking no longer describes the market: macro has overridden structure. <em>Both must agree before a structural signal becomes a trade.</em></p>
+      <p class="l-es">Una volatilidad que sube <strong>amplifica</strong> los efectos del −GEX. Una volatilidad que baja <strong>refuerza</strong> los pins del +GEX. De ahí la regla que gobierna todo este módulo: <strong>el GEX define el potencial, el VIX define la realidad.</strong> Un mapa GEX que anuncia un mercado anclado mientras el VIX se dispara ya no describe el mercado: el macro ha tomado el control sobre la estructura. <em>Ambos deben coincidir antes de que una señal estructural se convierta en un trade.</em></p>
+      <p class="l-de">Eine steigende Volatilität <strong>verstärkt</strong> die −GEX-Effekte. Eine fallende Volatilität <strong>stärkt</strong> die +GEX-Pins. Daraus folgt die Regel, die dieses ganze Modul bestimmt: <strong>Das GEX definiert das Potenzial, der VIX definiert die Realität.</strong> Eine GEX-Karte, die einen festgenagelten Markt vorhersagt, während der VIX explodiert, beschreibt den Markt nicht mehr – die Makroebene hat die Struktur überstimmt. <em>Beide müssen übereinstimmen, bevor aus einem strukturellen Signal ein Trade wird.</em></p>
+    </div>
+  </div>
+</section>
+<section id="vega">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">04</span>
+      <h2><span class="l-fr">Vega : la respiration du marché</span><span class="l-en">Vega: the breath of the market</span><span class="l-es">Vega: la respiración del mercado</span><span class="l-de">Vega – der Atem des Marktes</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Vega ne trade pas la direction : il trade la peur. C'est le Greek qui explique pourquoi on peut avoir raison sur le sens et perdre quand même.</p>
+      <p class="ch-sub l-en">Vega does not trade direction: it trades fear. It's the Greek that explains how you can be right on direction and still lose.</p>
+      <p class="ch-sub l-es">Vega no opera la dirección: opera el miedo. Es el Greek que explica cómo puedes acertar el sentido y aun así perder.</p>
+      <p class="ch-sub l-de">Vega handelt nicht die Richtung: Es handelt die Angst. Es ist das Greek, das erklärt, wie du mit der Richtung richtig liegen und trotzdem verlieren kannst.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Vega (ν)</strong> mesure la variation du prix d'une option pour chaque point de variation de la volatilité implicite (IV). Quand l'IV monte, les primes se gonflent et les positions vega long gagnent. Quand elle baisse, les primes se dégonflent et les vega short gagnent. Toute option a du vega, mais son ampleur dépend fortement du temps restant et de la moneyness.</p>
+      <p class="l-en"><strong>Vega (ν)</strong> measures the change in an option's price per one-point move in implied volatility (IV). When IV rises, premiums inflate and long-vega positions gain. When it falls, premiums deflate and short-vega positions gain. Every option has vega, but its magnitude depends heavily on time remaining and moneyness.</p>
+      <p class="l-es"><strong>Vega (ν)</strong> mide la variación del precio de una opción por cada punto de variación de la volatilidad implícita (IV). Cuando la IV sube, las primas se inflan y las posiciones largas en vega ganan. Cuando baja, las primas se desinflan y las cortas en vega ganan. Toda opción tiene vega, pero su magnitud depende mucho del tiempo restante y de la moneyness.</p>
+      <p class="l-de"><strong>Vega (ν)</strong> misst die Preisänderung einer Option pro Punkt Veränderung der impliziten Volatilität (IV). Steigt die IV, blähen sich die Prämien auf und Long-Vega-Positionen gewinnen. Fällt sie, schrumpfen die Prämien und Short-Vega-Positionen gewinnen. Jede Option hat Vega, aber die Größe hängt stark von der Restlaufzeit und der Moneyness ab.</p>
+    </div><div data-film="crush"></div>
+    <div class="grid2">
+      <div class="card gold">
+        <h5><span class="l-fr">Les trois propriétés de vega</span><span class="l-en">Vega's three properties</span><span class="l-es">Las tres propiedades de vega</span><span class="l-de">Die drei Eigenschaften von Vega</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Maximal à la monnaie</strong> : c'est là que l'incertitude sur le point d'atterrissage est la plus grande.</li>
+          <li class="l-fr"><strong>Échelonne en √T</strong> : au même strike, une option à 90 jours porte trois à quatre fois le vega d'une option à une semaine. <strong>À 0DTE, il n'en reste presque rien.</strong></li>
+          <li class="l-fr"><strong>Le temps érode le vega en dollars</strong>, même à IV constante, la sensibilité absolue s'évapore à l'approche de l'échéance.</li>
+          <li class="l-en"><strong>Highest at the money</strong>: that's where uncertainty about the landing point is greatest.</li>
+          <li class="l-en"><strong>Scales with √T</strong>: at the same strike, a 90-day option carries three to four times the vega of a one-week option. <strong>At 0DTE, almost none is left.</strong></li>
+          <li class="l-en"><strong>Time erodes dollar vega</strong>, even at constant IV, absolute sensitivity evaporates into expiry.</li>
+          <li class="l-es"><strong>Máximo at-the-money</strong>: ahí es donde la incertidumbre sobre el punto de aterrizaje es mayor.</li>
+          <li class="l-es"><strong>Escala con √T</strong>: en el mismo strike, una opción a 90 días lleva tres o cuatro veces el vega de una opción a una semana. <strong>En 0DTE casi no queda nada.</strong></li>
+          <li class="l-es"><strong>El tiempo erosiona el vega en dólares</strong>: incluso con IV constante, la sensibilidad absoluta se evapora al acercarse el vencimiento.</li>
+          <li class="l-de"><strong>Am höchsten am Geld</strong> – dort ist die Unsicherheit über den Landepunkt am größten.</li>
+          <li class="l-de"><strong>Skaliert mit √T</strong>: Beim selben Strike trägt eine 90-Tage-Option das Drei- bis Vierfache des Vegas einer Wochenoption. <strong>Bei 0DTE bleibt fast nichts übrig.</strong></li>
+          <li class="l-de"><strong>Die Zeit zehrt das Dollar-Vega auf</strong> – selbst bei konstanter IV verflüchtigt sich die absolute Sensitivität zum Verfall hin.</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <h5><span class="l-fr">Qui porte quoi</span><span class="l-en">Who carries what</span><span class="l-es">Quién carga con qué</span><span class="l-de">Wer trägt was</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Le dealer est souvent vega short</strong> : il vend de l'optionalité pour répondre à la demande, donc son book perd quand l'IV monte.</li>
+          <li class="l-fr"><strong>Le joueur est vega long</strong> : il achète de la protection dans la peur et vend de la vol dans le calme.</li>
+          <li class="l-fr"><strong>D'où l'auto-alimentation</strong> : un pic de peur pousse l'IV, ce qui force la couverture dealer, ce qui amplifie le mouvement.</li>
+          <li class="l-en"><strong>The dealer is often short vega</strong>: they sell optionality to meet demand, so their book loses when IV rises.</li>
+          <li class="l-en"><strong>The player is long vega</strong>: buying protection into fear, selling vol into calm.</li>
+          <li class="l-en"><strong>Hence the self-feeding loop</strong>: a fear spike lifts IV, which forces dealer hedging, which amplifies the move.</li>
+          <li class="l-es"><strong>El dealer suele estar corto en vega</strong>: vende opcionalidad para atender la demanda, así que su libro pierde cuando sube la IV.</li>
+          <li class="l-es"><strong>El jugador está largo en vega</strong>: compra protección en el miedo y vende vol en la calma.</li>
+          <li class="l-es"><strong>De ahí el bucle que se autoalimenta</strong>: un pico de miedo empuja la IV, lo que fuerza la cobertura del dealer, lo que amplifica el movimiento.</li>
+          <li class="l-de"><strong>Der Dealer ist oft short Vega</strong>: Er verkauft Optionalität, um die Nachfrage zu bedienen, also verliert sein Buch, wenn die IV steigt.</li>
+          <li class="l-de"><strong>Der Spieler ist long Vega</strong> – er kauft Schutz in der Angst und verkauft Vola in der Ruhe.</li>
+          <li class="l-de"><strong>Daher die selbstverstärkende Schleife</strong>: Ein Angstspike treibt die IV, das erzwingt Dealer-Hedging, das den Move verstärkt.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="k"><span class="l-fr">L'IV crush, mécanique pure</span><span class="l-en">IV crush, pure mechanics</span><span class="l-es">El IV crush, mecánica pura</span><span class="l-de">Der IV Crush, reine Mechanik</span></span>
+      <p class="l-fr">Avant un résultat ou une donnée macro, l'IV se gonfle parce que tout le monde paie pour la protection ou la spéculation : <strong>toutes les primes montent, quelle que soit la direction</strong>. À la seconde où le résultat tombe, l'incertitude se résout et l'IV s'effondre. Un détenteur d'options long peut avoir <em>parfaitement raison sur la direction</em> et perdre quand même : la perte vega dépasse le gain delta. <strong>Le trade directionnel et le trade de volatilité sont deux trades différents.</strong> Les confondre est l'erreur la plus coûteuse autour des événements.</p>
+      <p class="l-en">Ahead of earnings or a macro print, IV inflates because everyone is paying up for protection or speculation: <strong>every premium rises, regardless of direction</strong>. The second the result lands, uncertainty resolves and IV collapses. A long options holder can be <em>completely right on direction</em> and still lose: the vega loss outweighs the delta gain. <strong>The directional trade and the volatility trade are two different trades.</strong> Conflating them is the most expensive mistake around events.</p>
+      <p class="l-es">Antes de unos resultados o de un dato macro, la IV se infla porque todo el mundo paga por protección o por especulación: <strong>todas las primas suben, sea cual sea la dirección</strong>. En el segundo en que sale el resultado, la incertidumbre se resuelve y la IV se desploma. Un tenedor de opciones largas puede tener <em>toda la razón en la dirección</em> y aun así perder: la pérdida por vega supera la ganancia por delta. <strong>El trade direccional y el trade de volatilidad son dos trades distintos.</strong> Confundirlos es el error más caro en torno a los eventos.</p>
+      <p class="l-de">Vor Quartalszahlen oder einem Makrodatum bläht sich die IV auf, weil alle für Schutz oder Spekulation draufzahlen: <strong>Alle Prämien steigen, unabhängig von der Richtung</strong>. In der Sekunde, in der das Ergebnis kommt, löst sich die Unsicherheit auf und die IV bricht zusammen. Ein Halter von Long-Optionen kann <em>mit der Richtung völlig richtig liegen</em> und trotzdem verlieren: Der Vega-Verlust übersteigt den Delta-Gewinn. <strong>Der Richtungstrade und der Volatilitätstrade sind zwei verschiedene Trades.</strong> Sie zu vermischen ist der teuerste Fehler rund um Events.</p>
+    </div>
+  </div>
+</section>
+<section id="theta">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">05</span>
+      <h2><span class="l-fr">Theta : l'impôt silencieux</span><span class="l-en">Theta: the silent tax</span><span class="l-es">Theta: el impuesto silencioso</span><span class="l-de">Theta – die stille Steuer</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le seul Greek dont on connaît le sens à l'avance. Il ne dépend d'aucune hypothèse de marché : seulement du calendrier.</p>
+      <p class="ch-sub l-en">The only Greek whose direction you know in advance. It depends on no market assumption: only on the calendar.</p>
+      <p class="ch-sub l-es">El único Greek cuyo sentido se conoce de antemano. No depende de ninguna hipótesis de mercado: solo del calendario.</p>
+      <p class="ch-sub l-de">Das einzige Greek, dessen Richtung du im Voraus kennst. Es hängt von keiner Marktannahme ab: nur vom Kalender.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Theta (Θ)</strong> mesure la perte de valeur d'une option pour chaque jour qui passe, toutes choses égales par ailleurs. Il est <strong>négatif pour l'acheteur, positif pour le vendeur</strong>, à de rares exceptions près. Chaque jour qu'une option long vieillit, elle rend une fraction de sa valeur au dealer qui la lui a vendue, que le marché bouge ou non.</p>
+      <p class="l-en"><strong>Theta (Θ)</strong> measures the value an option loses each day, all else equal. It is <strong>negative for the buyer, positive for the seller</strong>, with rare exceptions. Every day a long option ages, it surrenders a slice of its value back to the dealer who wrote it, whether the market moves or not.</p>
+      <p class="l-es"><strong>Theta (Θ)</strong> mide el valor que pierde una opción por cada día que pasa, manteniéndose todo lo demás igual. Es <strong>negativo para el comprador, positivo para el vendedor</strong>, salvo raras excepciones. Cada día que envejece una opción larga, cede una fracción de su valor al dealer que se la vendió, se mueva el mercado o no.</p>
+      <p class="l-de"><strong>Theta (Θ)</strong> misst den Wert, den eine Option mit jedem Tag verliert, alles andere gleich. Es ist <strong>für den Käufer negativ, für den Verkäufer positiv</strong>, von seltenen Ausnahmen abgesehen. Mit jedem Tag, den eine Long-Option altert, gibt sie einen Teil ihres Werts an den Dealer zurück, der sie verkauft hat – ob sich der Markt bewegt oder nicht.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-decay"></div>
+      <figcaption>
+        <span class="l-fr">Les deux courbes qui s'inversent. La valeur temps (vert) et le vega (bleu) s'évaporent vers l'échéance, tandis que le <b>theta quotidien accélère violemment dans les derniers jours</b> (rouge). Passé ~7 DTE, l'acheteur paie chaque jour de plus en plus cher pour une sensibilité vol de plus en plus faible. <b>C'est la zone où le temps devient le risque dominant, pas la direction.</b></span>
+        <span class="l-en">The two curves that invert. Time value (green) and vega (blue) evaporate into expiry, while <b>daily theta accelerates violently in the final days</b> (red). Past ~7 DTE the buyer pays more and more each day for less and less vol sensitivity. <b>This is where time, not direction, becomes the dominant risk.</b></span>
+        <span class="l-es">Las dos curvas que se invierten. El valor temporal (verde) y el vega (azul) se evaporan hacia el vencimiento, mientras que el <b>theta diario se acelera violentamente en los últimos días</b> (rojo). Pasados ~7 DTE, el comprador paga cada día más por una sensibilidad a la vol cada vez menor. <b>Es la zona donde el tiempo, y no la dirección, se convierte en el riesgo dominante.</b></span>
+        <span class="l-de">Die zwei Kurven, die sich umkehren. Zeitwert (grün) und Vega (blau) verflüchtigen sich zum Verfall hin, während das <b>tägliche Theta in den letzten Tagen heftig anzieht</b> (rot). Jenseits von ~7 DTE zahlt der Käufer jeden Tag mehr für immer weniger Vola-Sensitivität. <b>Hier wird die Zeit, nicht die Richtung, zum dominanten Risiko.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Rôle</th><th>Comportement theta</th><th>Condition de réussite</th></tr>
+          <tr class="l-en"><th>Role</th><th>Theta behaviour</th><th>Condition to win</th></tr>
+          <tr class="l-es"><th>Rol</th><th>Comportamiento del theta</th><th>Condición para ganar</th></tr>
+          <tr class="l-de"><th>Rolle</th><th>Theta-Verhalten</th><th>Bedingung zum Gewinnen</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>Dealer (options short)</td><td class="ok">Encaisse le theta chaque jour, s'il est delta-hedgé</td><td>La volatilité réalisée reste sous l'IV vendue</td></tr>
+          <tr class="l-fr"><td>Joueur (options long)</td><td class="ko">Paie le theta pour louer de la convexité</td><td>Un mouvement rapide et large, avant que le compteur ne vide la prime</td></tr>
+          <tr class="l-en"><td>Dealer (short options)</td><td class="ok">Harvests theta daily, if delta-hedged</td><td>Realised vol stays below the IV they sold</td></tr>
+          <tr class="l-en"><td>Player (long options)</td><td class="ko">Pays theta to rent convexity</td><td>A fast, large move before the meter drains the premium</td></tr>
+          <tr class="l-es"><td>Dealer (opciones cortas)</td><td class="ok">Cobra el theta cada día, si está cubierto en delta</td><td>La volatilidad realizada se mantiene por debajo de la IV vendida</td></tr>
+          <tr class="l-es"><td>Jugador (opciones largas)</td><td class="ko">Paga theta por alquilar convexidad</td><td>Un movimiento rápido y amplio, antes de que el contador vacíe la prima</td></tr>
+          <tr class="l-de"><td>Dealer (Short-Optionen)</td><td class="ok">Erntet täglich Theta, wenn er Delta-gehedgt ist</td><td>Die realisierte Volatilität bleibt unter der verkauften IV</td></tr>
+          <tr class="l-de"><td>Spieler (Long-Optionen)</td><td class="ko">Zahlt Theta, um Konvexität zu mieten</td><td>Ein schneller, großer Move, bevor der Zähler die Prämie leert</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout t">
+      <span class="k"><span class="l-fr">Le cluster du temps</span><span class="l-en">The time-decay cluster</span><span class="l-es">El clúster del tiempo</span><span class="l-de">Der Zeit-Cluster</span></span>
+      <p class="l-fr"><strong>Theta, Charm et Color forment un groupe.</strong> Theta mesure la fuite de valeur ; <strong>Charm</strong> mesure comment le delta se décale pendant cette fuite (chapitre 7) ; <strong>Color</strong> (∂Γ/∂t) mesure comment le gamma évolue à travers elle. Près de l'échéance, le gamma explose pour les options ATM puis s'effondre à zéro : Color mesure la vitesse de cette transition. C'est ce trio qui gouverne la gestion d'une position jusqu'à l'expiration.</p>
+      <p class="l-en"><strong>Theta, Charm and Color form one cluster.</strong> Theta measures the value drain; <strong>Charm</strong> measures how delta shifts during that drain (chapter 7); <strong>Color</strong> (∂Γ/∂t) measures how gamma evolves through it. Near expiry, gamma spikes for ATM options then collapses to zero: Color measures the speed of that transition. This trio governs how a position is managed into expiration.</p>
+      <p class="l-es"><strong>Theta, Charm y Color forman un grupo.</strong> Theta mide la fuga de valor; <strong>Charm</strong> mide cómo se desplaza el delta durante esa fuga (capítulo 7); <strong>Color</strong> (∂Γ/∂t) mide cómo evoluciona el gamma a través de ella. Cerca del vencimiento, el gamma se dispara en las opciones ATM y luego se desploma a cero: Color mide la velocidad de esa transición. Es este trío el que gobierna la gestión de una posición hasta el vencimiento.</p>
+      <p class="l-de"><strong>Theta, Charm und Color bilden eine Gruppe.</strong> Theta misst den Wertabfluss; <strong>Charm</strong> misst, wie sich das Delta während dieses Abflusses verschiebt (Kapitel 7); <strong>Color</strong> (∂Γ/∂t) misst, wie sich das Gamma dabei entwickelt. Kurz vor dem Verfall schießt das Gamma bei ATM-Optionen nach oben und fällt dann auf null: Color misst die Geschwindigkeit dieses Übergangs. Dieses Trio bestimmt, wie eine Position bis zum Verfall gemanagt wird.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Le pinning n'est pas causé par le theta.</strong> C'est une confusion fréquente. Quand le prix gravite vers un strike très chargé à l'approche de l'échéance, la force réelle vient de la <em>couverture dealer</em> qui gère ses expositions gamma et delta jusqu'à la clôture. Quand le +GEX et le +VEX s'alignent sur ce strike, les couvertures s'opposent à tout mouvement qui l'éloigne. Le theta travaille <em>de concert</em> avec cette pression structurelle, il ne la crée pas.</p>
+      <p class="l-en"><strong>Pinning is not caused by theta.</strong> This is a common confusion. When price gravitates toward a heavily loaded strike into expiry, the real force is <em>dealer hedging</em> managing gamma and delta exposure into the close. When +GEX and +VEX align at that strike, hedges oppose any move away from it. Theta works <em>in concert</em> with that structural pressure: it does not create it.</p>
+      <p class="l-es"><strong>El pinning no lo causa el theta.</strong> Es una confusión frecuente. Cuando el precio gravita hacia un strike muy cargado al acercarse el vencimiento, la fuerza real viene de la <em>cobertura del dealer</em>, que gestiona sus exposiciones gamma y delta hasta el cierre. Cuando el +GEX y el +VEX se alinean en ese strike, las coberturas se oponen a cualquier movimiento que lo aleje. El theta trabaja <em>en conjunto</em> con esa presión estructural; no la crea.</p>
+      <p class="l-de"><strong>Pinning wird nicht durch Theta verursacht.</strong> Das ist eine häufige Verwechslung. Wenn der Preis zum Verfall hin zu einem stark besetzten Strike gravitiert, kommt die eigentliche Kraft vom <em>Dealer-Hedging</em>, das seine Gamma- und Delta-Exposures bis zum Schluss steuert. Wenn +GEX und +VEX an diesem Strike zusammenfallen, wirken die Hedges jeder Bewegung weg von ihm entgegen. Theta wirkt <em>im Zusammenspiel</em> mit diesem strukturellen Druck; es erzeugt ihn nicht.</p>
+    </div>
+  </div>
+</section>
+<section id="vanna">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">06</span>
+      <h2><span class="l-fr">Vanna &amp; VEX : la boucle vol × spot</span><span class="l-en">Vanna &amp; VEX: the vol × spot loop</span><span class="l-es">Vanna &amp; VEX: el bucle vol × spot</span><span class="l-de">Vanna &amp; VEX – die Vola-×-Spot-Schleife</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le Greek qu'on ne remarque que lorsqu'il s'arrête. C'est lui qui explique la dérive lente et sans catalyseur des marchés calmes, et l'effondrement d'un support « solide » quand la vol se réveille.</p>
+      <p class="ch-sub l-en">The Greek you only notice when it stops. It explains the slow, catalyst-free drift of calm markets, and the collapse of a "solid" support when vol wakes up.</p>
+      <p class="ch-sub l-es">El Greek que solo notas cuando se detiene. Explica la deriva lenta y sin catalizador de los mercados tranquilos, y el colapso de un soporte «sólido» cuando la vol se despierta.</p>
+      <p class="ch-sub l-de">Das Greek, das du erst bemerkst, wenn es aufhört. Es erklärt die langsame Drift ruhiger Märkte ohne Katalysator – und den Zusammenbruch einer „soliden“ Unterstützung, wenn die Vola aufwacht.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Vanna</strong> mesure la variation du delta quand la volatilité implicite bouge, ou, de façon équivalente, la variation du vega quand le sous-jacent bouge. C'est le pont entre deux mondes traités séparément partout ailleurs : la dimension prix et la dimension volatilité. Un call à 0,30 de delta à un niveau de IV donné porte un delta <em>différent</em> à un niveau de IV plus bas. Ce changement de delta oblige le dealer à rééquilibrer sa couverture, <strong>alors que le prix n'a pas bougé d'un tick</strong>.</p>
+      <p class="l-en"><strong>Vanna</strong> measures how delta changes when implied volatility moves, or equivalently, how vega changes when the underlying moves. It is the bridge between two worlds treated separately everywhere else: the price dimension and the volatility dimension. A 0.30-delta call at one IV level carries a <em>different</em> delta at a lower IV level. That delta change forces the dealer to rebalance, <strong>while price has not moved a single tick</strong>.</p>
+      <p class="l-es"><strong>Vanna</strong> mide cómo cambia el delta cuando se mueve la volatilidad implícita o, de forma equivalente, cómo cambia el vega cuando se mueve el subyacente. Es el puente entre dos mundos que en todas partes se tratan por separado: la dimensión precio y la dimensión volatilidad. Un call con delta 0,30 a un nivel de IV dado tiene un delta <em>distinto</em> a un nivel de IV más bajo. Ese cambio de delta obliga al dealer a reequilibrar su cobertura, <strong>aunque el precio no se haya movido ni un tick</strong>.</p>
+      <p class="l-de"><strong>Vanna</strong> misst, wie sich das Delta ändert, wenn sich die implizite Volatilität bewegt – oder gleichbedeutend, wie sich das Vega ändert, wenn sich der Basiswert bewegt. Es ist die Brücke zwischen zwei Welten, die sonst überall getrennt behandelt werden: der Preisdimension und der Volatilitätsdimension. Ein Call mit Delta 0,30 bei einem bestimmten IV-Level hat bei einem niedrigeren IV-Level ein <em>anderes</em> Delta. Diese Delta-Änderung zwingt den Dealer, sein Hedging neu auszubalancieren – <strong>obwohl sich der Preis keinen einzigen Tick bewegt hat</strong>.</p>
+      <p class="l-fr">Le <strong>VEX (Vanna Exposure)</strong> est la somme du vanna sur toutes les positions ouvertes à un strike donné. Il te dit la direction et l'ampleur du flux de couverture que les dealers produiront quand l'IV bougera. <strong>Le signe compte, mais la position par rapport au spot compte tout autant :</strong></p>
+      <p class="l-en"><strong>VEX (Vanna Exposure)</strong> is the sum of vanna across all open positions at a given strike. It tells you the direction and size of the hedging flow dealers will produce as IV moves. <strong>The sign matters, but position relative to spot matters just as much:</strong></p>
+      <p class="l-es">El <strong>VEX (Vanna Exposure)</strong> es la suma del vanna de todas las posiciones abiertas en un strike dado. Te indica la dirección y el tamaño del flujo de cobertura que producirán los dealers cuando se mueva la IV. <strong>El signo importa, pero la posición respecto al spot importa igual:</strong></p>
+      <p class="l-de">Das <strong>VEX (Vanna Exposure)</strong> ist die Summe des Vannas über alle offenen Positionen bei einem bestimmten Strike. Es zeigt dir Richtung und Größe des Hedging-Flows, den die Dealer erzeugen, wenn sich die IV bewegt. <strong>Das Vorzeichen zählt, aber die Position relativ zum Spot zählt genauso:</strong></p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Exposition</th><th>Vol en baisse</th><th>Vol en hausse</th><th>Flux dealer</th><th>Biais de marché</th></tr>
+          <tr class="l-en"><th>Exposure</th><th>Vol down</th><th>Vol up</th><th>Dealer flow</th><th>Market bias</th></tr>
+          <tr class="l-es"><th>Exposición</th><th>Vol a la baja</th><th>Vol al alza</th><th>Flujo del dealer</th><th>Sesgo de mercado</th></tr>
+          <tr class="l-de"><th>Exposure</th><th>Vola fällt</th><th>Vola steigt</th><th>Dealer-Flow</th><th>Marktbias</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td class="mid">+VEX sous le spot</td><td class="ok">Les dealers achètent</td><td class="ko">Les dealers vendent</td><td>Soutien dans le calme</td><td>Pin et dérive</td></tr>
+          <tr class="l-fr"><td class="ko">−VEX sous le spot</td><td class="ko">Les dealers vendent</td><td class="ok">Les dealers achètent</td><td>Plancher fragile</td><td>Whipsaw</td></tr>
+          <tr class="l-fr"><td class="mid">+VEX au-dessus du spot</td><td class="ok">Les dealers achètent</td><td class="ko">Les dealers vendent</td><td>La résistance fond</td><td>Cassure dans le calme</td></tr>
+          <tr class="l-fr"><td class="ko">−VEX au-dessus du spot</td><td class="ko">Les dealers vendent</td><td class="ok">Les dealers achètent</td><td>Plafond élastique</td><td>Squeeze sous stress</td></tr>
+          <tr class="l-en"><td class="mid">+VEX below spot</td><td class="ok">Dealers buy</td><td class="ko">Dealers sell</td><td>Supportive in calm</td><td>Pin and drift</td></tr>
+          <tr class="l-en"><td class="ko">−VEX below spot</td><td class="ko">Dealers sell</td><td class="ok">Dealers buy</td><td>Fragile floor</td><td>Whipsaw</td></tr>
+          <tr class="l-en"><td class="mid">+VEX above spot</td><td class="ok">Dealers buy</td><td class="ko">Dealers sell</td><td>Resistance melts</td><td>Breakout in calm</td></tr>
+          <tr class="l-en"><td class="ko">−VEX above spot</td><td class="ko">Dealers sell</td><td class="ok">Dealers buy</td><td>Elastic ceiling</td><td>Squeeze in stress</td></tr>
+          <tr class="l-es"><td class="mid">+VEX bajo el spot</td><td class="ok">Los dealers compran</td><td class="ko">Los dealers venden</td><td>Soporte en la calma</td><td>Pin y deriva</td></tr>
+          <tr class="l-es"><td class="ko">−VEX bajo el spot</td><td class="ko">Los dealers venden</td><td class="ok">Los dealers compran</td><td>Suelo frágil</td><td>Whipsaw</td></tr>
+          <tr class="l-es"><td class="mid">+VEX sobre el spot</td><td class="ok">Los dealers compran</td><td class="ko">Los dealers venden</td><td>La resistencia se derrite</td><td>Ruptura en la calma</td></tr>
+          <tr class="l-es"><td class="ko">−VEX sobre el spot</td><td class="ko">Los dealers venden</td><td class="ok">Los dealers compran</td><td>Techo elástico</td><td>Squeeze bajo estrés</td></tr>
+          <tr class="l-de"><td class="mid">+VEX unter dem Spot</td><td class="ok">Die Dealer kaufen</td><td class="ko">Die Dealer verkaufen</td><td>Stützend in der Ruhe</td><td>Pin und Drift</td></tr>
+          <tr class="l-de"><td class="ko">−VEX unter dem Spot</td><td class="ko">Die Dealer verkaufen</td><td class="ok">Die Dealer kaufen</td><td>Fragiler Boden</td><td>Whipsaw</td></tr>
+          <tr class="l-de"><td class="mid">+VEX über dem Spot</td><td class="ok">Die Dealer kaufen</td><td class="ko">Die Dealer verkaufen</td><td>Der Widerstand schmilzt</td><td>Ausbruch in der Ruhe</td></tr>
+          <tr class="l-de"><td class="ko">−VEX über dem Spot</td><td class="ko">Die Dealer verkaufen</td><td class="ok">Die Dealer kaufen</td><td>Elastische Decke</td><td>Squeeze unter Stress</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-charm"></div>
+      <figcaption>
+        <span class="l-fr">Comment naît la séance « impossible à shorter ». Deux flux individuellement modestes, vanna (IV qui se comprime) et charm (temps qui passe), poussent dans le <b>même sens</b> et se cumulent heure après heure. Aucune news, aucun acheteur agressif dans le carnet : juste deux obligations mécaniques qui s'additionnent. <b>C'est le profil typique d'une après-midi en régime VIX bas.</b></span>
+        <span class="l-en">How the "impossible to short" session is born. Two individually modest flows, vanna (IV compressing) and charm (time passing), push in the <b>same direction</b> and stack hour after hour. No news, no aggressive buyer in the book: just two mechanical obligations adding up. <b>This is the signature of a low-VIX afternoon.</b></span>
+        <span class="l-es">Cómo nace la sesión «imposible de vender en corto». Dos flujos modestos por separado —vanna (la IV se comprime) y charm (el tiempo que pasa)— empujan en el <b>mismo sentido</b> y se acumulan hora tras hora. Ninguna noticia, ningún comprador agresivo en el libro: solo dos obligaciones mecánicas que se suman. <b>Es el perfil típico de una tarde en régimen de VIX bajo.</b></span>
+        <span class="l-de">So entsteht die Session, die „sich nicht shorten lässt“. Zwei für sich genommen bescheidene Flows – Vanna (IV komprimiert) und Charm (Zeit vergeht) – drücken in die <b>gleiche Richtung</b> und summieren sich Stunde um Stunde. Keine News, kein aggressiver Käufer im Orderbuch: nur zwei mechanische Verpflichtungen, die sich addieren. <b>Das ist das typische Profil eines Nachmittags im Regime mit niedrigem VIX.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Le piège inter-échéances</span><span class="l-en">The cross-expiry trap</span><span class="l-es">La trampa entre vencimientos</span><span class="l-de">Die Falle zwischen den Verfällen</span></span>
+      <p class="l-fr">À quelques heures de l'échéance, seuls les strikes collés au prix réagissent encore à la volatilité : tous les autres sont déjà presque sûrs de finir dedans ou dehors. Cette bande de strikes sensibles se resserre comme √T. <strong>À l'échelle du book, le 0DTE pèse donc peu dans le VEX agrégé.</strong> Les moteurs du vanna sont les échéances moyennes et lointaines (30 à 90 jours), où des dizaines de strikes réagissent ensemble.</p><p class="l-en">A few hours from expiry, only the strikes right next to price still react to volatility: all the others are already almost certain to finish in or out. That band of sensitive strikes narrows like √T. <strong>At the scale of the book, 0DTE therefore weighs little in aggregate VEX.</strong> The drivers of vanna are the medium and back-end expiries (30 to 90 days), where dozens of strikes react together.</p><p class="l-es">A pocas horas del vencimiento, solo los strikes pegados al precio siguen reaccionando a la volatilidad: todos los demás ya tienen casi decidido si terminan dentro o fuera. Esa banda de strikes sensibles se estrecha como √T. <strong>A escala del libro, el 0DTE pesa por tanto poco en el VEX agregado.</strong> Los motores del vanna son los vencimientos medios y lejanos (30 a 90 días), donde decenas de strikes reaccionan juntos.</p><p class="l-de">Wenige Stunden vor dem Verfall reagieren nur noch die Strikes direkt am Preis auf die Volatilität: Bei allen anderen steht fast fest, ob sie im oder aus dem Geld enden. Dieses Band empfindlicher Strikes verengt sich wie √T. <strong>Auf Buchebene wiegt 0DTE im aggregierten VEX deshalb wenig.</strong> Die Treiber des Vannas sind die mittleren und fernen Verfälle (30 bis 90 Tage), wo Dutzende Strikes gemeinsam reagieren.</p><p class="l-fr">D'où l'effet de couche : une carte gamma 0DTE peut annoncer un support +GEX solide pendant que le vanna long terme ajoute un flux acheteur de fond, invisible sur cette carte. <strong>Quand la vol bondit, ce même vanna long bascule en flux vendeur et peut écraser le support court terme.</strong> Le pin casse alors sans que le gamma ait changé de signe. <em>Ne lire que l'échéance du jour, c'est ignorer une partie de ce qui décide de la solidité du niveau.</em></p><p class="l-en">Hence the layering effect: a 0DTE gamma map can show solid +GEX support while long-dated vanna adds a background bid that map doesn't show. <strong>When vol jumps, that same long-dated vanna flips to sell flow and can overrun the short-dated support.</strong> The pin then breaks without gamma ever changing sign. <em>Reading only the front expiry means ignoring part of what decides whether the level holds.</em></p><p class="l-es">De ahí el efecto de capas: un mapa de gamma 0DTE puede mostrar un soporte +GEX sólido mientras el vanna de largo plazo añade un flujo comprador de fondo que ese mapa no enseña. <strong>Cuando la vol salta, ese mismo vanna largo pasa a flujo vendedor y puede arrollar el soporte de corto plazo.</strong> El pin se rompe entonces sin que el gamma haya cambiado de signo. <em>Leer solo el vencimiento del día es ignorar parte de lo que decide la solidez del nivel.</em></p><p class="l-de">Daher der Schichteffekt: Eine 0DTE-Gamma-Karte kann eine solide +GEX-Unterstützung zeigen, während das langfristige Vanna im Hintergrund einen Kauf-Flow beisteuert, den diese Karte nicht zeigt. <strong>Springt die Vola, kippt genau dieses langfristige Vanna in Verkaufs-Flow und kann die kurzfristige Unterstützung überrollen.</strong> Der Pin bricht dann, ohne dass das Gamma je das Vorzeichen gewechselt hätte. <em>Wer nur den heutigen Verfall liest, ignoriert einen Teil dessen, was über die Stabilität des Levels entscheidet.</em></p>
+    </div>
+    <div class="grid2">
+      <div class="card gold">
+        <h5><span class="l-fr">Propriétés clés du vanna</span><span class="l-en">Vanna's key properties</span><span class="l-es">Propiedades clave del vanna</span><span class="l-de">Zentrale Eigenschaften des Vannas</span></h5>
+        <ul>
+          <li class="l-fr">Maximal sur les strikes <strong>hors de la monnaie</strong> ; faible pile à la monnaie, et nul très loin d'elle.</li>
+          <li class="l-fr">Sa bande de strikes s'élargit comme <strong>√T</strong> : large sur les échéances longues, minuscule à 0DTE.</li>
+          <li class="l-fr">S'éteint à l'échéance, en même temps que le vega s'effondre.</li>
+          <li class="l-fr">Se cumule au charm dans les séances à VIX bas pour produire une dérive lente et composée.</li>
+          <li class="l-en">Highest on <strong>out-of-the-money</strong> strikes; weak right at the money, and nil very far from it.</li>
+          <li class="l-en">Its band of strikes widens like <strong>√T</strong>: broad on long expiries, tiny at 0DTE.</li>
+          <li class="l-en">Fades into expiry as vega collapses.</li>
+          <li class="l-en">Stacks with charm in low-VIX sessions to produce slow, compounding drift.</li>
+          <li class="l-es">Máximo en los strikes <strong>out-of-the-money</strong>; débil justo en el dinero y nulo muy lejos de él.</li>
+          <li class="l-es">Su banda de strikes se ensancha como <strong>√T</strong>: amplia en los vencimientos largos, minúscula en 0DTE.</li>
+          <li class="l-es">Se apaga al llegar el vencimiento, a medida que el vega se desploma.</li>
+          <li class="l-es">Se acumula con el charm en las sesiones de VIX bajo y produce una deriva lenta y compuesta.</li>
+          <li class="l-de">Am höchsten bei Strikes <strong>aus dem Geld</strong>; direkt am Geld schwach und sehr weit davon entfernt null.</li>
+          <li class="l-de">Sein Strike-Band weitet sich wie <strong>√T</strong>: breit bei langen Laufzeiten, winzig bei 0DTE.</li>
+          <li class="l-de">Erlischt zum Verfall hin, während das Vega einbricht.</li>
+          <li class="l-de">Summiert sich in Sessions mit niedrigem VIX mit dem Charm und erzeugt eine langsame, sich aufbauende Drift.</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <h5><span class="l-fr">GEX vs VEX : la division du travail</span><span class="l-en">GEX vs VEX: division of labour</span><span class="l-es">GEX vs VEX: la división del trabajo</span><span class="l-de">GEX vs. VEX – die Arbeitsteilung</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Le GEX gouverne le range</strong> : effet dimension prix, dominant en intraday et sur le court terme.</li>
+          <li class="l-fr"><strong>Le VEX gouverne la dérive</strong> : effet dimension vol, dominant sur les échéances moyennes et le multi-jours.</li>
+          <li class="l-fr"><strong>En régime VIX bas</strong>, le VEX est souvent la force la plus importante pour le biais directionnel de plusieurs jours.</li>
+          <li class="l-en"><strong>GEX governs the range</strong>: price-dimension effect, dominant intraday and at short tenors.</li>
+          <li class="l-en"><strong>VEX governs the drift</strong>: vol-dimension effect, dominant at medium tenors and over multiple days.</li>
+          <li class="l-en"><strong>In low-VIX regimes</strong>, VEX is often the more important force for multi-day directional bias.</li>
+          <li class="l-es"><strong>El GEX gobierna el rango</strong>: efecto de la dimensión precio, dominante en intradía y en vencimientos cortos.</li>
+          <li class="l-es"><strong>El VEX gobierna la deriva</strong>: efecto de la dimensión vol, dominante en vencimientos medios y a lo largo de varios días.</li>
+          <li class="l-es"><strong>En regímenes de VIX bajo</strong>, el VEX suele ser la fuerza más importante para el sesgo direccional de varios días.</li>
+          <li class="l-de"><strong>Das GEX bestimmt die Range</strong> – Effekt der Preisdimension, dominant intraday und bei kurzen Laufzeiten.</li>
+          <li class="l-de"><strong>Das VEX bestimmt die Drift</strong> – Effekt der Volatilitätsdimension, dominant bei mittleren Laufzeiten und über mehrere Tage.</li>
+          <li class="l-de"><strong>In Regimen mit niedrigem VIX</strong> ist das VEX oft die wichtigere Kraft für den mehrtägigen Richtungsbias.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="charm">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">07</span>
+      <h2><span class="l-fr">Charm : la dérive invisible</span><span class="l-en">Charm: the invisible drift</span><span class="l-es">Charm: la deriva invisible</span><span class="l-de">Charm – die unsichtbare Drift</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Le seul flux de couverture qui ne demande <em>ni</em> mouvement de prix <em>ni</em> mouvement de volatilité. Il suffit que l'horloge tourne.</p>
+      <p class="ch-sub l-en">The only hedge flow that requires <em>neither</em> a price move <em>nor</em> a vol move. The clock ticking is enough.</p>
+      <p class="ch-sub l-es">El único flujo de cobertura que no necesita <em>ni</em> un movimiento de precio <em>ni</em> un movimiento de volatilidad. Basta con que corra el reloj.</p>
+      <p class="ch-sub l-de">Der einzige Hedge-Flow, der <em>weder</em> eine Preisbewegung <em>noch</em> eine Volatilitätsbewegung braucht. Es genügt, dass die Uhr tickt.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Charm</strong> mesure la variation du delta avec le temps qui passe, prix et IV constants. On l'appelle parfois <em>delta decay</em> : il décrit comment la couverture d'un dealer s'érode à chaque heure qui s'écoule, même si le sous-jacent ne bouge pas. À l'approche de l'échéance, une option hors de la monnaie perd du delta : celui d'un call descend vers zéro, celui d'un put remonte vers zéro. Dans les deux cas, les dealers qui portent des actions ou des futures en couverture constatent que cette couverture est désormais <strong>trop grande pour le delta qu'ils doivent porter</strong>, et ils ajustent.</p>
+      <p class="l-en"><strong>Charm</strong> measures how delta changes with the passage of time, price and IV held constant. It is sometimes called <em>delta decay</em>: it describes how a dealer's hedge erodes with every passing hour, even when the underlying doesn't move. Into expiry, an out-of-the-money option loses delta: a call's falls toward zero, a put's climbs back toward zero. Either way, dealers holding stock or futures as a hedge find that hedge is now <strong>too large for the delta they need to carry</strong>, and they adjust.</p>
+      <p class="l-es"><strong>Charm</strong> mide la variación del delta con el paso del tiempo, con precio y IV constantes. A veces se le llama <em>delta decay</em>: describe cómo se erosiona la cobertura de un dealer con cada hora que pasa, aunque el subyacente no se mueva. Al acercarse el vencimiento, una opción out-of-the-money pierde delta: el de un call baja hacia cero, el de un put sube hacia cero. En ambos casos, los dealers que llevan acciones o futuros como cobertura ven que esa cobertura es ahora <strong>demasiado grande para el delta que necesitan mantener</strong>, y la ajustan.</p>
+      <p class="l-de"><strong>Charm</strong> misst, wie sich das Delta mit dem Lauf der Zeit ändert, bei konstantem Preis und konstanter IV. Es wird manchmal <em>Delta Decay</em> genannt: Es beschreibt, wie das Hedge eines Dealers mit jeder verstreichenden Stunde erodiert, auch wenn sich der Basiswert nicht bewegt. Zum Verfall hin verliert eine Option aus dem Geld an Delta: Das eines Calls sinkt gegen null, das eines Puts steigt gegen null. In beiden Fällen stellen Dealer, die Aktien oder Futures als Hedge halten, fest, dass dieses Hedge nun <strong>zu groß für das Delta ist, das sie tragen müssen</strong> – und sie passen es an.</p>
+      <p class="l-fr">Comme charm est piloté par le temps, <strong>ses effets se concentrent l'après-midi</strong>. Plus la séance avance, plus de valeur temps s'est écoulée, plus le rééquilibrage cumulé est important. En régime VIX bas (quand le tape est calme et que les dealers ne sont pas forcés de couvrir de gros mouvements de prix) <strong>charm devient souvent le mécanisme de flux dominant dans les dernières heures avant la clôture</strong>.</p>
+      <p class="l-en">Because charm is time-driven, <strong>its effects concentrate in the afternoon</strong>. The further the session runs, the more time value has decayed and the more accumulated rebalancing has built up. In low-VIX regimes (when the tape is quiet and dealers aren't forced to hedge large price moves) <strong>charm often becomes the dominant flow mechanism in the final hours before the close</strong>.</p>
+      <p class="l-es">Como el charm depende del tiempo, <strong>sus efectos se concentran por la tarde</strong>. Cuanto más avanza la sesión, más valor temporal se ha consumido y más reequilibrio acumulado se ha generado. En regímenes de VIX bajo —cuando el tape está tranquilo y los dealers no se ven obligados a cubrir grandes movimientos de precio—, <strong>el charm se convierte a menudo en el mecanismo de flujo dominante en las últimas horas antes del cierre</strong>.</p>
+      <p class="l-de">Da Charm zeitgetrieben ist, <strong>konzentrieren sich seine Effekte auf den Nachmittag</strong>. Je weiter die Session fortschreitet, desto mehr Zeitwert ist zerfallen und desto mehr Ausgleichsbedarf hat sich aufgebaut. In Regimen mit niedrigem VIX – wenn das Tape ruhig ist und die Dealer keine großen Preisbewegungen hedgen müssen – <strong>wird Charm in den letzten Stunden vor dem Schluss oft zum dominanten Flow-Mechanismus</strong>.</p>
+    </div><div data-film="derive"></div>
+    <div class="callout">
+      <span class="k"><span class="l-fr">« Pinning » est le mauvais mot</span><span class="l-en">"Pinning" is the wrong word</span><span class="l-es">«Pinning» es la palabra equivocada</span><span class="l-de">„Pinning“ ist das falsche Wort</span></span>
+      <p class="l-fr">Le motif observé (le prix qui remonte lentement vers le strike où le positionnement options est maximal) est souvent appelé <em>pinning</em>. <strong>Dérive</strong> est plus exact. Les dealers ne défendent pas un niveau : ils rééquilibrent mécaniquement leur book vers une position qui exige <em>moins</em> de couverture. Il n'y a ni intention, ni défense, ni acteur qui « veut » ce prix. C'est de la comptabilité de risque exécutée dans le carnet.</p>
+      <p class="l-en">The observed pattern (price grinding slowly toward the strike with maximum options positioning) is often called <em>pinning</em>. <strong>Drift</strong> is more accurate. Dealers are not defending a level: they are mechanically rebalancing their book toward a position that requires <em>less</em> hedge. There is no intent, no defence, no actor that "wants" that price. It is risk accounting executed in the order book.</p>
+      <p class="l-es">El patrón observado —el precio que avanza lentamente hacia el strike con el máximo posicionamiento en opciones— suele llamarse <em>pinning</em>. <strong>Deriva</strong> es más exacto. Los dealers no defienden un nivel: reequilibran mecánicamente su libro hacia una posición que requiere <em>menos</em> cobertura. No hay intención, ni defensa, ni ningún actor que «quiera» ese precio. Es contabilidad de riesgo ejecutada en el libro de órdenes.</p>
+      <p class="l-de">Das beobachtete Muster – der Preis, der sich langsam zum Strike mit der maximalen Optionspositionierung hinschiebt – wird oft <em>Pinning</em> genannt. <strong>Drift</strong> trifft es genauer. Die Dealer verteidigen kein Level: Sie gleichen ihr Buch mechanisch in Richtung einer Position aus, die <em>weniger</em> Hedge erfordert. Es gibt keine Absicht, keine Verteidigung, keinen Akteur, der diesen Preis „will“. Es ist Risikobuchhaltung, ausgeführt im Orderbuch.</p>
+    </div>
+    <div class="grid2">
+      <div class="card gold">
+        <h5><span class="l-fr">Où charm est fort</span><span class="l-en">Where charm is strong</span><span class="l-es">Dónde el charm es fuerte</span><span class="l-de">Wo Charm stark ist</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Près de la monnaie</strong> et <strong>près de l'échéance</strong> : c'est là que le delta se déplace le plus vite avec le temps.</li>
+          <li class="l-fr"><strong>Les hebdomadaires</strong> : le rééquilibrage charm sur les jours d'expiration hebdo est le plus visible du calendrier.</li>
+          <li class="l-fr"><strong>L'après-midi</strong> : l'effet est cumulatif sur la séance, donc concentré à la fin.</li>
+          <li class="l-en"><strong>Near the money</strong> and <strong>near expiry</strong>: that's where delta shifts fastest with time.</li>
+          <li class="l-en"><strong>Weeklies</strong>: charm rebalancing around weekly expiry is the most visible on the calendar.</li>
+          <li class="l-en"><strong>The afternoon</strong>: the effect accumulates through the session, so it concentrates at the end.</li>
+          <li class="l-es"><strong>Cerca del dinero</strong> y <strong>cerca del vencimiento</strong>: ahí es donde el delta se desplaza más rápido con el tiempo.</li>
+          <li class="l-es"><strong>Las semanales</strong>: el reequilibrio por charm en torno al vencimiento semanal es el más visible del calendario.</li>
+          <li class="l-es"><strong>La tarde</strong>: el efecto es acumulativo durante la sesión, así que se concentra al final.</li>
+          <li class="l-de"><strong>Nahe am Geld</strong> und <strong>nahe am Verfall</strong> – dort verschiebt sich das Delta mit der Zeit am schnellsten.</li>
+          <li class="l-de"><strong>Die Weeklies</strong> – das Charm-Rebalancing rund um den wöchentlichen Verfall ist das sichtbarste im Kalender.</li>
+          <li class="l-de"><strong>Der Nachmittag</strong> – der Effekt baut sich über die Session auf und konzentriert sich daher am Ende.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h5><span class="l-fr">Où charm est négligeable</span><span class="l-en">Where charm is negligible</span><span class="l-es">Dónde el charm es despreciable</span><span class="l-de">Wo Charm vernachlässigbar ist</span></h5>
+        <ul>
+          <li class="l-fr"><strong>Deep ITM / deep OTM</strong> : le delta y est déjà proche de 1 ou de 0, il n'a plus nulle part où aller.</li>
+          <li class="l-fr"><strong>Échéances longues</strong> : la décroissance est trop lente pour produire un flux intraday.</li>
+          <li class="l-fr"><strong>Séances à forte volatilité</strong> : le flux gamma écrase le flux charm et le rend illisible.</li>
+          <li class="l-en"><strong>Deep ITM / deep OTM</strong>: delta is already near 1 or 0, with nowhere left to go.</li>
+          <li class="l-en"><strong>Long tenors</strong>: decay is far too slow to generate intraday flow.</li>
+          <li class="l-en"><strong>High-volatility sessions</strong>: gamma flow swamps charm flow and makes it unreadable.</li>
+          <li class="l-es"><strong>Muy ITM / muy OTM</strong>: el delta ya está cerca de 1 o de 0 y no tiene adónde ir.</li>
+          <li class="l-es"><strong>Vencimientos largos</strong>: el decaimiento es demasiado lento para generar flujo intradía.</li>
+          <li class="l-es"><strong>Sesiones de alta volatilidad</strong>: el flujo de gamma aplasta al de charm y lo vuelve ilegible.</li>
+          <li class="l-de"><strong>Tief ITM / tief OTM</strong> – das Delta liegt bereits nahe 1 oder 0 und hat keinen Spielraum mehr.</li>
+          <li class="l-de"><strong>Lange Laufzeiten</strong> – der Zerfall ist viel zu langsam, um Intraday-Flow zu erzeugen.</li>
+          <li class="l-de"><strong>Sessions mit hoher Volatilität</strong> – der Gamma-Flow überlagert den Charm-Flow und macht ihn unlesbar.</li>
+        </ul>
+      </div>
+    </div>
+  <aside class="gd"><p class="gd-k"><hub-t class="l-fr">Dans GexDash</hub-t><hub-t class="l-en">In GexDash</hub-t><hub-t class="l-es">En GexDash</hub-t><hub-t class="l-de">In GexDash</hub-t></p><p><hub-t class="l-fr">Le module Flux dessine l'exposition Gamma, Vanna ou Charm des dealers, prix par prix et heure par heure, avec sa suite jusqu'à la clôture en pointillé. Cette suite suppose que l'open interest et la volatilité ne bougent plus : c'est une pression mécanique, pas une prévision.</hub-t><hub-t class="l-en">The Flux module draws dealer Gamma, Vanna or Charm exposure, price by price and hour by hour, with its continuation to the close as a dotted line. That continuation assumes open interest and volatility stay put: it is a mechanical pressure, not a forecast.</hub-t><hub-t class="l-es">El módulo Flux dibuja la exposición Gamma, Vanna o Charm de los dealers, precio a precio y hora a hora, con su continuación hasta el cierre en línea de puntos. Esa continuación supone que el open interest y la volatilidad no se mueven: es una presión mecánica, no una previsión.</hub-t><hub-t class="l-de">Das Modul Flux zeichnet das Gamma-, Vanna- oder Charm-Exposure der Dealer, Preis für Preis und Stunde für Stunde, samt gepunkteter Fortsetzung bis zum Schluss. Diese Fortsetzung nimmt an, dass Open Interest und Volatilität stillstehen: ein mechanischer Druck, keine Prognose.</hub-t></p></aside></div>
+</section>
+<section id="vomma">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">08</span>
+      <h2><span class="l-fr">Vomma &amp; les Greeks d'ordre supérieur</span><span class="l-en">Vomma &amp; the higher-order Greeks</span><span class="l-es">Vomma &amp; los Greeks de orden superior</span><span class="l-de">Vomma &amp; die Greeks höherer Ordnung</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Vomma est au vega ce que le gamma est au delta : la courbure. Il compte quand l'IV ne dérive pas, quand elle <em>gappe</em>.</p>
+      <p class="ch-sub l-en">Vomma is to vega what gamma is to delta: the curvature. It matters when IV doesn't drift, when it <em>gaps</em>.</p>
+      <p class="ch-sub l-es">Vomma es al vega lo que el gamma es al delta: la curvatura. Importa cuando la IV no deriva, cuando hace <em>gap</em>.</p>
+      <p class="ch-sub l-de">Vomma verhält sich zu Vega wie Gamma zu Delta: Es ist die Krümmung. Es zählt, wenn die IV nicht driftet – wenn sie <em>gappt</em>.</p>
+    </div>
+    <div>
+      <p class="l-fr"><strong>Vomma</strong> (aussi appelé <em>Volga</em>) mesure la sensibilité du vega à une variation de l'IV : la dérivée seconde de la valeur de l'option par rapport à la volatilité implicite. Une position à vomma élevé ne gagne pas du vega en ligne droite : quand l'IV monte, son vega croît <em>plus vite</em> qu'il ne le ferait sans convexité. Le P&amp;L se courbe vers le haut dans un choc de vol au lieu de répondre à taux fixe.</p>
+      <p class="l-en"><strong>Vomma</strong> (also called <em>Volga</em>) measures vega's sensitivity to a change in IV: the second derivative of option value with respect to implied volatility. A high-vomma position doesn't gain vega in a straight line: as IV rises, its vega grows <em>faster</em> than it would without convexity. P&amp;L curves upward in a vol shock instead of responding at a fixed rate.</p>
+      <p class="l-es"><strong>Vomma</strong> (también llamado <em>Volga</em>) mide la sensibilidad del vega a un cambio de la IV: la segunda derivada del valor de la opción respecto a la volatilidad implícita. Una posición con vomma alto no gana vega en línea recta: cuando la IV sube, su vega crece <em>más rápido</em> de lo que lo haría sin convexidad. El P&amp;L se curva hacia arriba en un shock de vol en lugar de responder a una tasa fija.</p>
+      <p class="l-de"><strong>Vomma</strong> (auch <em>Volga</em> genannt) misst die Sensitivität des Vegas gegenüber einer Änderung der IV: die zweite Ableitung des Optionswerts nach der impliziten Volatilität. Eine Position mit hohem Vomma gewinnt Vega nicht linear – steigt die IV, wächst ihr Vega <em>schneller</em>, als es ohne Konvexität der Fall wäre. Der P&amp;L krümmt sich im Vola-Schock nach oben, statt mit fester Rate zu reagieren.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-vomma"></div>
+      <figcaption>
+        <span class="l-fr">Pourquoi un hedge de queue mal construit ne paie pas. Les deux positions sont vega long, mais seule la dorée porte de la convexité. Dans une IV qui <b>dérive</b>, l'écart est mince. Dans une IV qui <b>gappe</b> (ligne rouge), le mouvement saute par-dessus le régime linéaire et atterrit directement dans la zone convexe. <b>Long vega mais vomma plat = un hedge qui déçoit exactement le jour où on en a besoin.</b></span>
+        <span class="l-en">Why a badly built tail hedge doesn't pay. Both positions are long vega, but only the gold one carries convexity. When IV <b>drifts</b>, the gap is thin. When IV <b>gaps</b> (red line), the move jumps over the linear regime and lands straight in the convex zone. <b>Long vega but flat vomma = a hedge that disappoints on exactly the day you need it.</b></span>
+        <span class="l-es">Por qué un hedge de cola mal construido no paga. Ambas posiciones son largas en vega, pero solo la dorada tiene convexidad. Cuando la IV <b>deriva</b>, la diferencia es pequeña. Cuando la IV <b>hace gap</b> (línea roja), el movimiento salta por encima del régimen lineal y aterriza directamente en la zona convexa. <b>Largo en vega pero con vomma plano = un hedge que decepciona justo el día en que lo necesitas.</b></span>
+        <span class="l-de">Warum ein schlecht gebautes Tail-Hedge nicht auszahlt. Beide Positionen sind long Vega, aber nur die goldene trägt Konvexität. Wenn die IV <b>driftet</b>, ist der Unterschied gering. Wenn die IV <b>gappt</b> (rote Linie), springt die Bewegung über das lineare Regime hinweg und landet direkt in der konvexen Zone. <b>Long Vega, aber flaches Vomma = ein Hedge, das genau an dem Tag enttäuscht, an dem du es brauchst.</b></span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div>
+      <p class="l-fr">Vomma est <strong>presque nul à la monnaie</strong> : il se concentre dans les ailes, sur les strikes <strong>hors de la monnaie</strong>, et sur les <strong>échéances moyennes et longues</strong>. Les options courtes le perdent vite parce que leur vega s'évapore. <em>C'est l'exact opposé du gamma</em>, qui vit à la monnaie et sur le court terme : <strong>vomma persiste là où le gamma s'est déjà effondré</strong>. C'est aussi la source du problème du dealer, car couvrir l'un ne couvre pas l'autre : des options courtes à la monnaie pour le gamma, des ailes longues hors de la monnaie pour le vomma.</p>
+      <p class="l-en">Vomma is <strong>almost nil at the money</strong>: it concentrates in the wings, on <strong>out-of-the-money</strong> strikes, and in <strong>medium and long-dated</strong> expiries. Short-dated options lose it fast because their vega evaporates. <em>This is the exact opposite of gamma</em>, which lives at the money and at short tenors: <strong>vomma persists where gamma has already collapsed</strong>. It is also the source of the dealer's problem, since hedging one does not hedge the other: short-dated at-the-money options for gamma, long-dated out-of-the-money wings for vomma.</p>
+      <p class="l-es">El vomma es <strong>casi nulo en el dinero</strong>: se concentra en las alas, en los strikes <strong>out-of-the-money</strong>, y en los <strong>vencimientos medios y largos</strong>. Las opciones cortas lo pierden rápido porque su vega se evapora. <em>Es exactamente lo contrario del gamma</em>, que vive en el dinero y en el corto plazo: <strong>el vomma persiste donde el gamma ya se ha desplomado</strong>. También es la fuente del problema del dealer, porque cubrir uno no cubre el otro: opciones cortas en el dinero para el gamma, alas largas out-of-the-money para el vomma.</p>
+      <p class="l-de">Vomma ist <strong>am Geld fast null</strong>: Es konzentriert sich in den Flügeln, bei Strikes <strong>aus dem Geld</strong>, und in <strong>mittleren und langen Verfällen</strong>. Kurzlaufende Optionen verlieren es schnell, weil ihr Vega verdunstet. <em>Das ist das genaue Gegenteil von Gamma</em>, das am Geld und bei kurzen Laufzeiten lebt: <strong>Vomma bleibt, wo Gamma schon zusammengebrochen ist</strong>. Es ist auch die Quelle des Dealer-Problems, denn das eine zu hedgen hedgt das andere nicht: kurzlaufende Optionen am Geld für Gamma, langlaufende Flügel aus dem Geld für Vomma.</p>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Greek d'ordre supérieur</th><th>Mesure</th><th>Quand ça compte</th></tr>
+          <tr class="l-en"><th>Higher-order Greek</th><th>Measures</th><th>When it matters</th></tr>
+          <tr class="l-es"><th>Greek de orden superior</th><th>Mide</th><th>Cuándo importa</th></tr>
+          <tr class="l-de"><th>Greek höherer Ordnung</th><th>Misst</th><th>Wann es zählt</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>Speed</td><td>∂Gamma / ∂Sous-jacent</td><td>Marchés larges et rapides où le gamma se déplace dans la séance</td></tr>
+          <tr class="l-fr"><td>Color</td><td>∂Gamma / ∂Temps</td><td>Gestion d'un book jusqu'à l'expiration</td></tr>
+          <tr class="l-fr"><td>Zomma</td><td>∂Gamma / ∂IV</td><td>Books qui reposent sur une couverture gamma stable pendant un spike de vol</td></tr>
+          <tr class="l-fr"><td>Vera</td><td>∂Rho / ∂IV</td><td>Environnements sensibles aux taux, échéances longues</td></tr>
+          <tr class="l-fr"><td>Ultima</td><td>∂Vomma / ∂IV</td><td>Régimes de volatilité extrêmes, produits structurés</td></tr>
+          <tr class="l-en"><td>Speed</td><td>∂Gamma / ∂Underlying</td><td>Large, fast markets where gamma shifts within a session</td></tr>
+          <tr class="l-en"><td>Color</td><td>∂Gamma / ∂Time</td><td>Managing a book into expiration</td></tr>
+          <tr class="l-en"><td>Zomma</td><td>∂Gamma / ∂IV</td><td>Books relying on stable gamma hedges through a vol spike</td></tr>
+          <tr class="l-en"><td>Vera</td><td>∂Rho / ∂IV</td><td>Rate-sensitive environments, long-dated options</td></tr>
+          <tr class="l-en"><td>Ultima</td><td>∂Vomma / ∂IV</td><td>Extreme vol regimes, structured products</td></tr>
+          <tr class="l-es"><td>Speed</td><td>∂Gamma / ∂Subyacente</td><td>Mercados amplios y rápidos donde el gamma se desplaza dentro de la sesión</td></tr>
+          <tr class="l-es"><td>Color</td><td>∂Gamma / ∂Tiempo</td><td>Gestión de un libro hasta el vencimiento</td></tr>
+          <tr class="l-es"><td>Zomma</td><td>∂Gamma / ∂IV</td><td>Libros que dependen de coberturas gamma estables durante un spike de vol</td></tr>
+          <tr class="l-es"><td>Vera</td><td>∂Rho / ∂IV</td><td>Entornos sensibles a los tipos de interés, opciones de vencimiento largo</td></tr>
+          <tr class="l-es"><td>Ultima</td><td>∂Vomma / ∂IV</td><td>Regímenes de volatilidad extremos, productos estructurados</td></tr>
+          <tr class="l-de"><td>Speed</td><td>∂Gamma / ∂Basiswert</td><td>Große, schnelle Märkte, in denen sich das Gamma innerhalb einer Session verschiebt</td></tr>
+          <tr class="l-de"><td>Color</td><td>∂Gamma / ∂Zeit</td><td>Management eines Buchs bis zum Verfall</td></tr>
+          <tr class="l-de"><td>Zomma</td><td>∂Gamma / ∂IV</td><td>Bücher, die bei einem Vola-Spike auf stabile Gamma-Hedges angewiesen sind</td></tr>
+          <tr class="l-de"><td>Vera</td><td>∂Rho / ∂IV</td><td>Zinssensitive Umfelder, langlaufende Optionen</td></tr>
+          <tr class="l-de"><td>Ultima</td><td>∂Vomma / ∂IV</td><td>Extreme Volatilitätsregime, strukturierte Produkte</td></tr>
+        </tbody>
+      </table>
+      <p class="l-fr">Pour la quasi-totalité des traders, les Greeks primaires et leurs termes croisés (Vanna, Charm, Vomma) fournissent largement assez de signal. Les ordres supérieurs concernent les desks institutionnels qui gèrent de gros books structurés sur de nombreuses échéances.</p>
+      <p class="l-en">For nearly every trader, the primary Greeks and their cross terms (Vanna, Charm, Vomma) provide more than enough signal. The higher orders matter to institutional desks running large structured books across many expiries.</p>
+      <p class="l-es">Para casi cualquier trader, los Greeks primarios y sus términos cruzados (Vanna, Charm, Vomma) aportan señal de sobra. Los órdenes superiores interesan a los desks institucionales que gestionan grandes libros estructurados en muchos vencimientos.</p>
+      <p class="l-de">Für nahezu jeden Trader liefern die primären Greeks und ihre Kreuzterme (Vanna, Charm, Vomma) mehr als genug Signal. Die höheren Ordnungen sind für institutionelle Desks relevant, die große strukturierte Bücher über viele Verfälle hinweg managen.</p>
+    </div>
+  </div>
+</section>
+<section id="tenor">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">09</span>
+      <h2><span class="l-fr">Quel Greek domine, et quand</span><span class="l-en">Which Greek dominates, and when</span><span class="l-es">Qué Greek domina, y cuándo</span><span class="l-de">Welches Greek dominiert, und wann</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">L'erreur structurelle la plus fréquente n'est pas de mal lire un Greek : c'est de lire le bon Greek sur la mauvaise échéance.</p>
+      <p class="ch-sub l-en">The most common structural mistake isn't misreading a Greek: it's reading the right Greek at the wrong tenor.</p>
+      <p class="ch-sub l-es">El error estructural más frecuente no es leer mal un Greek: es leer el Greek correcto en el vencimiento equivocado.</p>
+      <p class="ch-sub l-de">Der häufigste strukturelle Fehler ist nicht, ein Greek falsch zu lesen: Es ist, das richtige Greek bei der falschen Laufzeit zu lesen.</p>
+    </div>
+    <figure class="figure anim-scene">
+      <div data-fig="og-map"></div>
+      <figcaption>
+        <span class="l-fr">La carte de dominance. À gauche de la ligne, le prix commande : gamma et charm décident du range et de la dérive. À droite, c'est la volatilité : vanna et vega décident du drift multi-jours. <b>Mélanger les deux cadres à travers les horizons de temps est la première cause de mauvaise lecture structurelle</b> : lire le GEX 0DTE pour justifier un swing de trois semaines n'a aucun sens mécanique.</span>
+        <span class="l-en">The dominance map. Left of the line, price is in charge: gamma and charm decide the range and the drift. Right of it, volatility is: vanna and vega decide the multi-day drift. <b>Mixing the two frameworks across time horizons is the number-one cause of structural misreads</b>: reading 0DTE GEX to justify a three-week swing makes no mechanical sense.</span>
+        <span class="l-es">El mapa de dominancia. A la izquierda de la línea manda el precio: gamma y charm deciden el rango y la deriva. A la derecha manda la volatilidad: vanna y vega deciden la deriva de varios días. <b>Mezclar los dos marcos a través de distintos horizontes temporales es la primera causa de malas lecturas estructurales</b>: leer el GEX 0DTE para justificar un swing de tres semanas no tiene ningún sentido mecánico.</span>
+        <span class="l-de">Die Dominanzkarte. Links der Linie hat der Preis das Sagen: Gamma und Charm bestimmen Range und Drift. Rechts davon ist es die Volatilität: Vanna und Vega bestimmen die mehrtägige Drift. <b>Die beiden Rahmen über verschiedene Zeithorizonte zu vermischen ist die Ursache Nummer eins für strukturelle Fehllesungen</b> – das 0DTE-GEX zu lesen, um einen Dreiwochen-Swing zu rechtfertigen, ergibt mechanisch keinen Sinn.</span>
+      </figcaption>
+      <button class="replay" type="button">↻ <span class="l-fr">REJOUER</span><span class="l-en">REPLAY</span><span class="l-es">REPETIR</span><span class="l-de">WIEDERHOLEN</span></button>
+    </figure>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr class="l-fr"><th>Échéance</th><th>Greeks dominants</th><th>Ce qui pilote le prix</th><th>Ce que tu dois suivre</th></tr>
+          <tr class="l-en"><th>Tenor</th><th>Dominant Greeks</th><th>What drives price</th><th>What you should track</th></tr>
+          <tr class="l-es"><th>Vencimiento</th><th>Greeks dominantes</th><th>Qué mueve el precio</th><th>Qué debes seguir</th></tr>
+          <tr class="l-de"><th>Laufzeit</th><th>Dominante Greeks</th><th>Was den Preis treibt</th><th>Was du verfolgen solltest</th></tr>
+        </thead>
+        <tbody>
+          <tr class="l-fr"><td>0 DTE</td><td class="mid">Gamma + Charm</td><td>Pins et cassures du jour. VEX négligeable.</td><td>GEX et niveaux de prix</td></tr>
+          <tr class="l-fr"><td>1–7 DTE</td><td>Gamma, Vanna émergent</td><td>Zone de transition : les deux canaux actifs</td><td>GEX <em>et</em> régime de IV</td></tr>
+          <tr class="l-fr"><td>7–30 DTE</td><td>Vanna + Vega, Gamma résiduel</td><td>Le chemin de l'IV commence à piloter la dérive</td><td>VEX, flux charm sur expirations hebdo</td></tr>
+          <tr class="l-fr"><td>30–180 DTE</td><td class="mid">Vanna + Vega</td><td>Gamma faible. Le chemin de l'IV est le moteur principal.</td><td>VEX et régime de IV</td></tr>
+          <tr class="l-en"><td>0 DTE</td><td class="mid">Gamma + Charm</td><td>Pins and breaks of the day. VEX negligible.</td><td>GEX and price levels</td></tr>
+          <tr class="l-en"><td>1–7 DTE</td><td>Gamma, Vanna emerging</td><td>Transition zone, both channels live</td><td>GEX <em>and</em> IV regime</td></tr>
+          <tr class="l-en"><td>7–30 DTE</td><td>Vanna + Vega, residual Gamma</td><td>The IV path starts driving the drift</td><td>VEX, charm flows on weekly expiries</td></tr>
+          <tr class="l-en"><td>30–180 DTE</td><td class="mid">Vanna + Vega</td><td>Gamma is low. The IV path is the main engine.</td><td>VEX and IV regime</td></tr>
+          <tr class="l-es"><td>0 DTE</td><td class="mid">Gamma + Charm</td><td>Pins y rupturas del día. VEX insignificante.</td><td>GEX y niveles de precio</td></tr>
+          <tr class="l-es"><td>1–7 DTE</td><td>Gamma, Vanna emergente</td><td>Zona de transición, ambos canales activos</td><td>GEX <em>y</em> régimen de IV</td></tr>
+          <tr class="l-es"><td>7–30 DTE</td><td>Vanna + Vega, Gamma residual</td><td>El recorrido de la IV empieza a dirigir la deriva</td><td>VEX, flujos de charm en vencimientos semanales</td></tr>
+          <tr class="l-es"><td>30–180 DTE</td><td class="mid">Vanna + Vega</td><td>Gamma bajo. El recorrido de la IV es el motor principal.</td><td>VEX y régimen de IV</td></tr>
+          <tr class="l-de"><td>0 DTE</td><td class="mid">Gamma + Charm</td><td>Pins und Ausbrüche des Tages. VEX vernachlässigbar.</td><td>GEX und Preislevel</td></tr>
+          <tr class="l-de"><td>1–7 DTE</td><td>Gamma, Vanna entsteht</td><td>Übergangszone – beide Kanäle aktiv</td><td>GEX <em>und</em> IV-Regime</td></tr>
+          <tr class="l-de"><td>7–30 DTE</td><td>Vanna + Vega, Rest-Gamma</td><td>Der IV-Pfad beginnt, die Drift zu steuern</td><td>VEX, Charm-Flows bei wöchentlichen Verfällen</td></tr>
+          <tr class="l-de"><td>30–180 DTE</td><td class="mid">Vanna + Vega</td><td>Gamma ist niedrig. Der IV-Pfad ist der Hauptmotor.</td><td>VEX und IV-Regime</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="regles">
+  <div class="wrap">
+    <div class="ch"><span class="ch-num">10</span>
+      <h2><span class="l-fr">Les quatre règles d'or</span><span class="l-en">The four golden rules</span><span class="l-es">Las cuatro reglas de oro</span><span class="l-de">Die vier goldenen Regeln</span></h2>
+    </div>
+    <div>
+      <p class="ch-sub l-fr">Tout le module se comprime en quatre principes. Si tu ne retiens rien d'autre, retiens ceux-là.</p>
+      <p class="ch-sub l-en">The whole module compresses into four principles. If you keep nothing else, keep these.</p>
+      <p class="ch-sub l-es">Todo el módulo se comprime en cuatro principios. Si no te quedas con nada más, quédate con estos.</p>
+      <p class="ch-sub l-de">Das ganze Modul verdichtet sich auf vier Prinzipien. Wenn du dir sonst nichts merkst, merk dir diese.</p>
+    </div>
+    <ol class="steps">
+<li><h4><hub-t class="l-fr">Le GEX définit le potentiel, le VIX définit la réalité</hub-t><hub-t class="l-en">GEX defines potential, VIX defines reality</hub-t><hub-t class="l-es">El GEX define el potencial, el VIX define la realidad</hub-t><hub-t class="l-de">Das GEX definiert das Potenzial, der VIX definiert die Realität</hub-t></h4><p><hub-t class="l-fr">Le gamma te dit ce que la structure <em>pourrait</em> faire : où elle est stable, où elle peut accélérer. Le VIX et la volatilité réalisée te disent dans quel régime le marché est <em>effectivement</em>. Les deux doivent être d'accord avant qu'un signal structurel devienne un trade à forte conviction.</hub-t><hub-t class="l-en">Gamma tells you what the structure <em>could</em> do: where it's stable, where it could accelerate. VIX and realised vol tell you which regime the market is <em>actually</em> in. Both must agree before a structural signal becomes a high-conviction trade.</hub-t><hub-t class="l-es">El gamma te dice qué <em>podría</em> hacer la estructura: dónde es estable, dónde puede acelerar. El VIX y la volatilidad realizada te dicen en qué régimen está <em>realmente</em> el mercado. Ambos deben coincidir antes de que una señal estructural se convierta en un trade de alta convicción.</hub-t><hub-t class="l-de">Gamma sagt dir, was die Struktur tun <em>könnte</em>: wo sie stabil ist, wo sie beschleunigen kann. VIX und realisierte Vola sagen dir, in welchem Regime sich der Markt <em>tatsächlich</em> befindet. Beide müssen übereinstimmen, bevor aus einem strukturellen Signal ein Trade mit hoher Überzeugung wird.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">0–5 DTE = monde gamma. 7–180 DTE = monde vanna</hub-t><hub-t class="l-en">0–5 DTE = gamma world. 7–180 DTE = vanna world</hub-t><hub-t class="l-es">0–5 DTE = mundo gamma. 7–180 DTE = mundo vanna</hub-t><hub-t class="l-de">0–5 DTE = Gamma-Welt. 7–180 DTE = Vanna-Welt</hub-t></h4><p><hub-t class="l-fr">Calibre ton analyse sur le Greek dominant de ton échéance. Sur les options courtes, suis le GEX et les niveaux de prix. Sur les moyennes, suis le VEX et le régime de IV. <em>Mélanger les cadres entre horizons de temps est la source la plus fréquente d'erreur de lecture structurelle.</em></hub-t><hub-t class="l-en">Calibrate your analysis to the dominant Greek for your tenor. In short-dated options, track GEX and price levels. In medium-dated, track VEX and the IV regime. <em>Mixing frameworks across time horizons is the single most common source of structural misreads.</em></hub-t><hub-t class="l-es">Calibra tu análisis según el Greek dominante de tu vencimiento. En opciones de vencimiento corto, sigue el GEX y los niveles de precio. En las de vencimiento medio, sigue el VEX y el régimen de IV. <em>Mezclar marcos entre horizontes temporales es la fuente más frecuente de errores de lectura estructural.</em></hub-t><hub-t class="l-de">Richte deine Analyse am dominanten Greek deiner Laufzeit aus. Bei kurzlaufenden Optionen verfolgst du GEX und Preislevel. Bei mittleren Laufzeiten verfolgst du VEX und das IV-Regime. <em>Rahmen über Zeithorizonte hinweg zu vermischen ist die häufigste Einzelursache für strukturelle Fehllesungen.</em></hub-t></p></li>
+<li><h4><hub-t class="l-fr">Trade là où les Greeks et le régime de vol sont d'accord</hub-t><hub-t class="l-en">Trade where the Greeks and the vol regime agree</hub-t><hub-t class="l-es">Opera donde los Greeks y el régimen de vol coinciden</hub-t><hub-t class="l-de">Handle dort, wo Greeks und Vola-Regime übereinstimmen</hub-t></h4><p><hub-t class="l-fr">Une position gamma long dans un environnement de vol basse et de GEX stable est structurellement bien placée. La même position dans un environnement de vol haute et de GEX négatif combat deux vents contraires en même temps. L'analyse Greek est puissante quand elle <em>confirme</em> le contexte de volatilité, pas quand elle le contredit.</hub-t><hub-t class="l-en">A long-gamma position in a low-vol, stable-GEX environment is structurally well placed. The same position in a high-vol, negative-GEX environment is fighting two headwinds at once. Greek analysis is powerful when it <em>confirms</em> the volatility context, not when it contradicts it.</hub-t><hub-t class="l-es">Una posición larga en gamma en un entorno de vol baja y GEX estable está estructuralmente bien situada. La misma posición en un entorno de vol alta y GEX negativo lucha contra dos vientos en contra a la vez. El análisis Greek es potente cuando <em>confirma</em> el contexto de volatilidad, no cuando lo contradice.</hub-t><hub-t class="l-de">Eine Long-Gamma-Position in einem Umfeld mit niedriger Vola und stabilem GEX ist strukturell gut platziert. Dieselbe Position in einem Umfeld mit hoher Vola und negativem GEX kämpft gleichzeitig gegen zwei Gegenwinde. Greek-Analyse ist stark, wenn sie den Volatilitätskontext <em>bestätigt</em>, nicht wenn sie ihm widerspricht.</hub-t></p></li>
+<li><h4><hub-t class="l-fr">Les charts d'abord</hub-t><hub-t class="l-en">Charts first</hub-t><hub-t class="l-es">Primero los gráficos</hub-t><hub-t class="l-de">Erst die Charts</hub-t></h4><p><hub-t class="l-fr">Forme ta thèse à partir de la structure de prix, <em>puis</em> utilise la donnée Greek pour la confirmer ou la contredire. La donnée structurelle est actionnable quand elle valide ce que le chart suggère déjà, <strong>jamais en remplacement de la lecture du price action</strong>. Un niveau GEX sans thèse de prix n'est pas un setup, c'est un chiffre.</hub-t><hub-t class="l-en">Form your thesis from price structure, <em>then</em> use Greek data to confirm or challenge it. Structural data is actionable when it validates what the chart is already suggesting, <strong>never as a substitute for reading price action</strong>. A GEX level without a price thesis isn't a setup, it's a number.</hub-t><hub-t class="l-es">Forma tu tesis a partir de la estructura de precio y <em>después</em> usa los datos Greek para confirmarla o ponerla en duda. Los datos estructurales son accionables cuando validan lo que el gráfico ya sugiere, <strong>nunca como sustituto de la lectura del price action</strong>. Un nivel GEX sin tesis de precio no es un setup, es un número.</hub-t><hub-t class="l-de">Bilde deine These aus der Preisstruktur, <em>danach</em> nutzt du die Greek-Daten, um sie zu bestätigen oder zu hinterfragen. Strukturdaten sind handlungsrelevant, wenn sie bestätigen, was der Chart ohnehin andeutet – <strong>niemals als Ersatz für das Lesen der Price Action</strong>. Ein GEX-Level ohne Preisthese ist kein Setup, sondern eine Zahl.</hub-t></p></li>
+</ol>
+    <div class="callout r">
+      <span class="k"><span class="l-fr">Avertissement</span><span class="l-en">Warning</span><span class="l-es">Advertencia</span><span class="l-de">Warnung</span></span>
+      <p class="l-fr">Les Greeks décrivent des <strong>mécaniques structurelles, pas des résultats garantis</strong>. Un marché peut aller contre son positionnement structurel pendant longtemps, en particulier quand un catalyseur macro écrase les flux de couverture. Utilise les Greeks pour comprendre <em>l'équilibre des forces</em>, jamais pour prédire un niveau de prix exact.</p>
+      <p class="l-en">The Greeks describe <strong>structural mechanics, not guaranteed outcomes</strong>. A market can move against its structural positioning for a long time, particularly when a macro catalyst overrides hedging flows. Use the Greeks to understand <em>the balance of forces</em>, never to predict an exact price level.</p>
+      <p class="l-es">Los Greeks describen <strong>mecánicas estructurales, no resultados garantizados</strong>. Un mercado puede ir en contra de su posicionamiento estructural durante mucho tiempo, en particular cuando un catalizador macro aplasta los flujos de cobertura. Usa los Greeks para entender <em>el equilibrio de fuerzas</em>, nunca para predecir un nivel de precio exacto.</p>
+      <p class="l-de">Die Greeks beschreiben <strong>strukturelle Mechaniken, keine garantierten Ergebnisse</strong>. Ein Markt kann lange gegen seine strukturelle Positionierung laufen, besonders wenn ein Makro-Katalysator die Hedging-Flows überstimmt. Nutze die Greeks, um <em>das Kräftegleichgewicht</em> zu verstehen, niemals um ein exaktes Preislevel vorherzusagen.</p>
+    </div>
+  </div>
+</section>
+</body></html>

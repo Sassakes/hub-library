@@ -775,8 +775,8 @@ main:focus {
 }
 .track {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 24px 64px;
+  grid-template-columns: minmax(0, 372px) minmax(0, 1fr);
+  gap: 24px 52px;
   padding-block: clamp(36px, 4.6vw, 56px);
   scroll-margin-top: 56px;
 }
@@ -794,19 +794,19 @@ main:focus {
   line-height: 1.2;
   letter-spacing: -0.028em;
 }
-.track > header > p {
+.track > header p {
   margin-top: 8px;
   font-size: 15.5px;
   line-height: 1.5;
   color: var(--text-2);
   text-wrap: pretty;
 }
-.track > header > .track-meta {
+.track > header .track-meta {
   margin-top: 12px;
   font-size: 14px;
   color: var(--text-3);
 }
-.track > header > .track-count {
+.track > header .track-count {
   margin-top: 14px;
   max-width: 200px;
   font-size: 14px;
@@ -1165,8 +1165,8 @@ main:focus {
     padding-inline: 10px;
   }
   .track {
-    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
-    gap: 24px 36px;
+    grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+    gap: 24px 32px;
   }
   .rc.wide {
     display: none;

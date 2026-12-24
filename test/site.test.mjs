@@ -7,9 +7,13 @@ import postcss from "postcss";
 import { dict } from "../lib/i18n-dict.js";
 import { LANGS, resolveLang } from "../lib/i18n-constants.js";
 import { LESSONS, TRACKS, docTitle, isAutoTitle, pathOf, slugOf, trackName } from "../lib/curriculum.js";
-import { MENTIONS, buildLesson, frenchSpaces, scopeCss } from "../lib/lesson.js";
-import { GLOSSARY, IN_LEXICON } from "../lib/glossary.js";
+import { MENTIONS, buildLesson, scopeCss } from "../lib/lesson.js";
+import { frenchSpaces, tie, typeQuotes, typo } from "../lib/typo.js";
+import { GLOSSARY, LEXICON } from "../lib/glossary.js";
 import { CANDLES, CELLS, LEVELS, SWEEP } from "../lib/readings-data.js";
+import { CONTENT_DATE, REVISED, WRITTEN, withContent } from "../lib/content.js";
+import { FIGURES } from "../lib/figures/index.js";
+import { FILMS, LESSON_FILM, filmHtml, filmNamed, filmOf } from "../lib/films.js";
 import { find, score } from "../lib/search.js";
 import { DISCORD_URL } from "../lib/site.js";
 
@@ -138,7 +142,6 @@ test("une leçon citée devient un lien, la bonne", () => {
   assert.doesNotMatch(make("fr", { hrefOf: () => null }).body, /<a /);
   assert.doesNotMatch(buildLesson(MODULE, { lang: "fr", slug: "breakout-mastery-2", hrefOf: (s) => `/fr/${s}` }).body, /Breakout Mastery 2<\/a>/); // jamais vers elle-même
   for (const slug of Object.keys(MENTIONS)) assert.ok(LESSONS[slug], slug);
-  for (const k of IN_LEXICON) assert.ok(GLOSSARY[k], k);
 });
 
 test("la feuille du module reste chez lui, sous celle du site", () => {
@@ -158,12 +161,139 @@ test("un fichier fait autrement passe en iframe, il ne casse rien", () => {
   assert.deepEqual(buildLesson("<h1>Seul</h1><p>rien</p>", { lang: "fr", slug: "y" }), { native: false });
 });
 
+test("ce qui ne se coupe jamais en fin de ligne, et les guillemets de chaque langue", () => {
+  const nb = (x) => x.replaceAll("_", "\u00a0");
+  assert.equal(typo("un compte de 2 000 $, 80 % du temps, 1 250 000 $", "es"), nb("un compte de 2_000_$, 80_% du temps, 1_250_000_$"));
+  assert.equal(typo("24 bougies de 5 minutes", "fr"), "24 bougies de 5 minutes");
+  assert.equal(typo("Les bases : le contrat", "fr"), nb("Les bases_: le contrat"));
+  const q = Object.fromEntries(LANGS.map((l) => [l, typeQuotes('le "retail" ("lui")', l)]));
+  assert.deepEqual(q, { fr: nb("le «_retail_» («_lui_»)"), en: "le \u201cretail\u201d (\u201clui\u201d)", es: "le «retail» («lui»)", de: "le \u201eretail\u201c (\u201elui\u201c)" });
+});
+
 test("les espaces insécables du français", () => {
   assert.equal(frenchSpaces("« oui » : 50 %"), "«\u00a0oui\u00a0»\u00a0: 50\u00a0%");
+  assert.equal(tie("puis-je, au-dessus, lui-même, sous-jacent", "fr"), "puis-\u2060je, au-\u2060dessus, lui-\u2060même, sous-jacent");
+  assert.equal(tie("well-on", "en"), "well-on");
+  assert.equal(typo("bloc de 50 M$, 400 k$", "fr"), "bloc de 50\u00a0M$, 400\u00a0k$");
   assert.match(make("fr").body, /«&nbsp;oui&nbsp;»&nbsp;: non/);
   // Un nom de leçon qui en contient un se reconnaît toujours.
   const cited = MODULE.replace("« oui » : non", "Voir Market Structure : BOS &amp; CHOCH.");
   assert.match(buildLesson(cited, { lang: "fr", slug: "x", hrefOf: (s) => `/fr/${pathOf(s)}` }).body, /<a href="\/fr\/market-structure">Market Structure&nbsp;: BOS &amp; CHOCH<\/a>/);
+});
+
+/* ── Les leçons du dépôt ── */
+
+const MODULES = readdirSync("content/modules").map((f) => f.replace(/\.html$/, ""));
+const source = (slug) => readFileSync(`content/modules/${slug}.html`, "utf8");
+const memo = new Map();
+const lessonIn = (slug, lang) => {
+  const k = `${slug} ${lang}`;
+  if (!memo.has(k)) memo.set(k, buildLesson(source(slug), { lang, slug, hrefOf: (s) => `/${lang}/${pathOf(s)}` }));
+  return memo.get(k);
+};
+const plain = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<span class="gl-pop">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, " ");
+
+test("chaque leçon du dépôt est déclarée, et dit la même chose dans les quatre langues", () => {
+  assert.deepEqual([...REVISED, ...WRITTEN.map((x) => x.slug)].sort(), [...MODULES].sort());
+  for (const slug of MODULES) {
+    assert.ok(LESSONS[slug], `${slug} : pas dans lib/curriculum.js`);
+    const fr = lessonIn(slug, "fr");
+    for (const l of LANGS) {
+      const x = lessonIn(slug, l);
+      assert.ok(x.native && x.thesis && x.lead, `${slug} ${l}`);
+      assert.equal(x.chapters.length, fr.chapters.length, `${slug} ${l} : chapitres`);
+      assert.equal(x.figures, fr.figures, `${slug} ${l} : figures`);
+      assert.ok(x.words > fr.words * 0.7, `${slug} ${l} : ${x.words} mots contre ${fr.words}`);
+      assert.doesNotMatch(x.intro + x.body, /data-fig|hub-t|class="l-|undefined|\[object/, `${slug} ${l}`);
+    }
+  }
+});
+
+test("une leçon du dépôt remplace celle de l'admin, sauf s'il l'a renvoyée depuis", () => {
+  const doc = (slug, at, order) => ({ id: slug, slug, title: slug, categoryId: "cat_kw3ojes", order, createdAt: at, blobUrl: "x" });
+  const m = { categories: [{ id: "cat_kw3ojes", name: "OPTIONS / GEX", order: 0 }], docs: [doc("04-lire-une-carte-gamma", 1, 3), doc("01-les-greeks", CONTENT_DATE + 1, 0), doc("un-module-a-lui", 1, 4)] };
+  const { docs, categories } = withContent(m);
+  const of = (slug) => docs.find((d) => d.slug === slug);
+  assert.ok(of("04-lire-une-carte-gamma").local);
+  assert.ok(!of("01-les-greeks").local);
+  assert.ok(!of("un-module-a-lui").local);
+  assert.equal(categories[0].id, "bases");
+  const order = docs.filter((d) => d.categoryId === "cat_kw3ojes").sort((a, b) => a.order - b.order).map((d) => d.slug);
+  assert.deepEqual(order, ["01-les-greeks", "04-lire-une-carte-gamma", "expected-move", "un-module-a-lui"]);
+  // Une bibliothèque vide le reste, et une leçon reprise dans l'admin n'apparaît pas deux fois.
+  assert.equal(withContent({ categories: [], docs: [] }).docs.length, 0);
+  assert.equal(withContent({ ...m, docs: [...m.docs, doc("expected-move", 1, 9)] }).docs.filter((d) => d.slug === "expected-move").length, 1);
+  assert.equal(m.docs.length, 3); // le manifest de l'admin n'est pas touché
+});
+
+test("les figures : aucune inconnue, aucune oubliée, numérotées dans l'ordre", () => {
+  const used = new Set(MODULES.flatMap((slug) => [...source(slug).matchAll(/data-fig="([^"]+)"/g)].map((x) => x[1])));
+  assert.deepEqual(Object.keys(FIGURES).filter((k) => !used.has(k)), []);
+  assert.deepEqual([...used].filter((k) => !FIGURES[k]), []);
+  for (const slug of MODULES) {
+    // le numéro écrit à la main dans le module ne double jamais celui du moteur
+    for (const l of LANGS) assert.doesNotMatch(lessonIn(slug, l).body, /\b(?:FIG|ABB)\.\s*\d/, `${slug} ${l}`);
+    const n = [...lessonIn(slug, "fr").body.matchAll(/class="fig-n">Fig\.(?:\u00a0|&nbsp;)(\d+)/g)].map((x) => Number(x[1]));
+    assert.deepEqual(n, n.map((_, i) => i + 1), slug);
+    assert.doesNotMatch(source(slug), />\s*FIG\.? ?\d+ ?[—–]/i, `${slug} : un numéro écrit à la main`);
+  }
+});
+
+test("un sigle mène à une fiche du glossaire qui existe", () => {
+  for (const l of LANGS) {
+    const ids = new Set(lessonIn("gb-time-lexique", l).terms.map((x) => x.id));
+    for (const [k, id] of Object.entries(LEXICON)) assert.ok(GLOSSARY[k] && ids.has(id), `${k} → #${id} (${l})`);
+  }
+});
+
+test("deux cadres empilés sur un téléphone : la légende dit haut et bas, plus gauche et droite", () => {
+  const lesson = (l) => lessonIn("expected-move", l).body;
+  assert.match(lesson("fr"), /<span class="at-w">À gauche<\/span><span class="at-t">En haut<\/span>/);
+  assert.match(lesson("de"), /<span class="at-w">Rechts<\/span><span class="at-t">Unten<\/span>/);
+  for (const slug of MODULES) for (const l of LANGS) assert.doesNotMatch(lessonIn(slug, l).body, /data-stack/, `${slug} ${l}`);
+});
+
+test("les textes : ni tiret long, ni promesse, ni niveau qui « tient » toujours", () => {
+  // « jamais garanti » est permis, un taux de réussite ou un gain annoncé ne l'est pas.
+  const promise = /(profits?|gains?|returns?) garantis?|guaranteed (win|profit|return)|win ?rate (de|of) \d|taux de réussite de \d|sans risque|risk-free|sin riesgo|risikolos|argent facile|easy money|\d+ ?% (du temps|des cas|of the time|de los casos|der Fälle)/i;
+  for (const slug of MODULES)
+    for (const l of LANGS) {
+      const x = lessonIn(slug, l);
+      const t = plain(`${x.lead} ${x.intro} ${x.body}`);
+      if (l !== "es") assert.doesNotMatch(t, /\s—\s/, `${slug} ${l}`);
+      assert.doesNotMatch(t, promise, `${slug} ${l}`);
+    }
+});
+
+test("chaque leçon a son film : mêmes instants que la scène, une phrase par étape, neuf fichiers", () => {
+  for (const slug of MODULES) if (slug !== "gb-time-lexique") assert.ok(filmOf(slug, "fr"), `${slug} : pas de film`);
+  // un film ouvre une leçon, ou vit dans un chapitre ; aucun n'attend
+  const inside = MODULES.flatMap((slug) => [...source(slug).matchAll(/data-film="([^"]+)"/g)].map((x) => ({ slug, name: x[1] })));
+  assert.deepEqual(new Set([...Object.values(LESSON_FILM), ...inside.map((x) => x.name)]), new Set(Object.keys(FILMS)));
+  for (const { slug, name } of inside) {
+    assert.notEqual(LESSON_FILM[slug], name, `${slug} : le même film deux fois`);
+    const from = Object.keys(LESSON_FILM).find((s) => LESSON_FILM[s] === name);
+    for (const l of LANGS) {
+      const { body } = lessonIn(slug, l);
+      assert.match(body, new RegExp(`data-mount="[^"]*&quot;name&quot;:&quot;${name}&quot;`), `${slug} ${l} : ${name}`);
+      if (from) assert.ok(body.includes(`class="film-more"`) && body.includes(`href="/${l}/${pathOf(from)}"`), `${slug} ${l} : pas de lien vers ${from}`);
+    }
+  }
+  for (const [name, f] of Object.entries(FILMS)) {
+    const py = readFileSync(`films/scenes/${name}.py`, "utf8");
+    assert.equal(Number(py.match(/name, dur, poster = "[a-z0-9]+", ([\d.]+)/)[1]), f.dur, `${name} : durée`);
+    assert.deepEqual(JSON.parse(py.match(/^    steps = (\[.*\])/m)[1]), f.steps, `${name} : étapes`);
+    for (const l of LANGS) {
+      assert.ok(f.title[l], `${name} ${l}`);
+      assert.equal(f.text[l].length, f.steps.length, `${name} ${l}`);
+      assert.ok(f.text[l].every((x) => x.length > 15 && x.length <= 118), `${name} ${l} : ${f.text[l].map((x) => x.length)}`);
+    }
+    // empilés sur un téléphone, deux modules ne sont plus « à gauche » et « à droite »
+    if (/fa, fb|\(0, -306/.test(py)) for (const l of LANGS) assert.match(filmHtml(filmNamed(name, l), { play: "", lang: l }), /class="at-t"/, `${name} ${l}`);
+    for (const s of ["w", "t"]) for (const e of ["av1.mp4", "mp4", "webp"]) assert.ok(statSync(`public/films/${name}-${s}.${e}`).size > 8000, `${name}-${s}.${e}`);
+    // l'aperçu de l'accueil et l'image de partage (films/small.py)
+    for (const f of ["s.mp4", "s.webp", "og.jpg"]) assert.ok(statSync(`public/films/${name}-${f}`).size > 8000, `${name}-${f}`);
+  }
 });
 
 /* ── Le graphique de l'accueil dit vrai ── */
