@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { mountFilm } from "@/lib/film-player";
+import { mountQuiz } from "@/lib/quiz-player";
 import { fitFigure } from "@/lib/fit-text";
 import { glossaryTips } from "@/lib/tips";
 
@@ -47,6 +48,27 @@ export function LessonRuntime({ slug, chapters }) {
       void scene.offsetWidth;
       scene.classList.add("play");
     });
+
+    // ── Les listes à cocher : l'état reste dans ce navigateur, leçon par leçon ──
+    const boxes = Array.from(root.querySelectorAll(".check input"));
+    if (boxes.length) {
+      const key = `hub:check:${slug}`;
+      let kept = [];
+      try {
+        kept = JSON.parse(localStorage.getItem(key) || "[]");
+      } catch {}
+      boxes.forEach((b, i) => {
+        b.checked = kept.includes(i);
+        on(b, "change", () => {
+          try {
+            localStorage.setItem(key, JSON.stringify(boxes.flatMap((x, j) => (x.checked ? [j] : []))));
+          } catch {}
+        });
+      });
+    }
+
+    // ── La salle d'entraînement ──
+    if (root.querySelector("[data-quiz-mount]")) off.push(mountQuiz(root, slug));
 
     // ── Les films de chapitre ──
     for (const el of root.querySelectorAll(".film-in")) off.push(mountFilm(el, JSON.parse(el.dataset.mount)));

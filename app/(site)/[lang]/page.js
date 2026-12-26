@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import Shell, { Arrow } from "@/components/shell";
 import Readings from "@/components/readings";
 import { ReadingsChart } from "@/components/readings-chart";
 import TrackFilm from "@/components/track-film";
+import { filmFile } from "@/lib/films";
 import { getLibrary } from "@/lib/library";
 import { getLearners } from "@/lib/learners";
 import { dict, fmtMinutes, fmtNumber } from "@/lib/i18n-dict";
@@ -22,7 +24,7 @@ export async function generateMetadata({ params: { lang } }) {
 
 function Row({ lesson, t, lang }) {
   return (
-    <a className="lr" href={lesson.href} data-lesson={lesson.slug} data-title={lesson.title} data-film={lesson.film || undefined} data-ref={lesson.reference ? "" : undefined} suppressHydrationWarning>
+    <a className="lr" href={lesson.href} data-lesson={lesson.slug} data-title={lesson.title} data-film={lesson.film ? filmFile(lesson.film, "s", lang) : undefined} data-ref={lesson.reference ? "" : undefined} suppressHydrationWarning>
       <span className="lr-n" aria-hidden="true">
         {lesson.reference ? (
           <svg viewBox="0 0 16 16" width="16" height="16">
@@ -52,12 +54,50 @@ function Row({ lesson, t, lang }) {
   );
 }
 
+/** Le parcours du moment, en grand : ses étapes à gauche, son film à droite. Passer sur une étape montre le sien. */
+function Feature({ track, t, lang, film }) {
+  const stages = track.stages.map((s) => ({ ...s, lesson: track.lessons.find((l) => l.slug === s.from) })).filter((s) => s.lesson);
+  if (!stages.length) return null;
+  const [first] = track.lessons;
+  return (
+    <section className="wrap feat" aria-labelledby="feat">
+      <div className="feat-in">
+        <div className="feat-t">
+          <h2 id="feat">{track.name}</h2>
+          <p>{t.feature.text}</p>
+          <ol>
+            {stages.map((s) => (
+              <li key={s.from}>
+                <a href={s.lesson.href} data-film={s.lesson.film ? filmFile(s.lesson.film, "s", lang) : undefined}>
+                  <b>{s.name}</b>
+                  <span>{s.text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="feat-cta">
+            <a className="btn light" href={first.href}>
+              {t.feature.cta}
+              <Arrow />
+            </a>
+            <a className="link" href={`#${track.key}`}>
+              {t.lessons(track.lessons.length)}, {fmtMinutes(track.minutes, lang)}
+            </a>
+          </div>
+        </div>
+        <TrackFilm name={filmFile(track.feature, "s", lang)} href={first.href} scope=".feat" t={film} />
+      </div>
+    </section>
+  );
+}
+
 export default async function Home({ params: { lang } }) {
   const t = dict[lang];
   const [lib, learners] = await Promise.all([getLibrary(lang), getLearners()]);
   const { tracks, lessons, scripts, links } = lib;
   const first = lessons[0];
   const film = { play: t.play, pause: t.pause };
+  const feature = tracks.find((x) => x.feature);
   const fmt = (n) => fmtNumber(n, lang).replace("-", "\u2212");
 
   const readings = ["flow", "footprint", "ict", "gamma"].map((key) => {
@@ -104,6 +144,8 @@ export default async function Home({ params: { lang } }) {
         </div>
       </section>
 
+      {feature && <Feature track={feature} t={t} lang={lang} film={film} />}
+
       <section className="wrap tracks" id="lessons">
         <div className="head">
           <h2>{t.tracksTitle}</h2>
@@ -121,12 +163,24 @@ export default async function Home({ params: { lang } }) {
                 </p>
                 <p className="track-count" data-count="" hidden suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<b>0</b> ${t.of} ${tr.lessons.length}<i aria-hidden="true"></i>` }} />
               </div>
-              {tr.film && <TrackFilm name={tr.film} href={[...tr.lessons, ...tr.references].find((l) => l.film === tr.film)?.href} scope=".track" t={film} />}
+              {tr.film && <TrackFilm name={filmFile(tr.film, "s", lang)} href={[...tr.lessons, ...tr.references].find((l) => l.film === tr.film)?.href} scope=".track" t={film} />}
             </header>
             <div className="lrs">
-              {tr.lessons.map((l) => (
-                <Row key={l.slug} lesson={l} t={t} lang={lang} />
-              ))}
+              {tr.lessons.map((l) => {
+                const i = tr.stages.findIndex((s) => s.from === l.slug);
+                return (
+                  <Fragment key={l.slug}>
+                    {i >= 0 && (
+                      <p className="lr-stage">
+                        <i>{i + 1}</i>
+                        <b>{tr.stages[i].name}</b>
+                        <span>{tr.stages[i].text}</span>
+                      </p>
+                    )}
+                    <Row lesson={l} t={t} lang={lang} />
+                  </Fragment>
+                );
+              })}
               {tr.references.length > 0 && (
                 <>
                   <p className="lr-label">{t.references}</p>

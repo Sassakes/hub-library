@@ -9,7 +9,7 @@ const nextConfig = {
     serverComponentsExternalPackages: ["cheerio", "postcss"],
     // Lus sur le disque par lib/og.js : à emporter dans la fonction, Vercel ne le devine pas.
     // Les leçons du dépôt (lib/content.js) servent à toutes les pages : l'accueil en compte les minutes.
-    outputFileTracingIncludes: { "/**": ["./content/modules/*.html"], "/og/**": ["./app/fonts/*.woff", "./public/gd-mark.png", "./public/films/*-og.jpg"] },
+    outputFileTracingIncludes: { "/**": ["./content/modules/*.html"], "/og/**": ["./app/fonts/*.woff", "./public/gd-mark.png", "./public/films/*-og.jpg", "./public/films/desk/*-og-*.jpg", "./public/desk/atlas/og-*.jpg"] },
   },
   async headers() {
     return [

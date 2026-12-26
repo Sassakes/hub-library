@@ -13,7 +13,8 @@ import { GLOSSARY, LEXICON } from "../lib/glossary.js";
 import { CANDLES, CELLS, LEVELS, SWEEP } from "../lib/readings-data.js";
 import { CONTENT_DATE, REVISED, WRITTEN, withContent } from "../lib/content.js";
 import { FIGURES } from "../lib/figures/index.js";
-import { FILMS, LESSON_FILM, filmHtml, filmNamed, filmOf } from "../lib/films.js";
+import { DESK_QUIZ, SHOTS } from "../lib/desk-quiz.js";
+import { FILMS, LESSON_FILM, filmFile, filmHtml, filmNamed, filmOf } from "../lib/films.js";
 import { find, score } from "../lib/search.js";
 import { DISCORD_URL } from "../lib/site.js";
 
@@ -265,8 +266,14 @@ test("les textes : ni tiret long, ni promesse, ni niveau qui « tient » toujour
     }
 });
 
+// deux familles : les films dessinés (films/scenes) et ceux tournés dans l'app, en français et en anglais
+const DRAWN = Object.entries(FILMS).filter(([, f]) => !f.app);
+const FILMED = Object.entries(FILMS).filter(([, f]) => f.app);
+
 test("chaque leçon a son film : mêmes instants que la scène, une phrase par étape, neuf fichiers", () => {
-  for (const slug of MODULES) if (slug !== "gb-time-lexique") assert.ok(filmOf(slug, "fr"), `${slug} : pas de film`);
+  // le glossaire, le mémo et l'atlas s'en passent ; la salle d'entraînement a les siens
+  const none = new Set(["gb-time-lexique", "desk-routine", "desk-entrainement", "desk-atlas"]);
+  for (const slug of MODULES) assert.equal(Boolean(filmOf(slug, "fr")), !none.has(slug), `${slug} : film`);
   // un film ouvre une leçon, ou vit dans un chapitre ; aucun n'attend
   const inside = MODULES.flatMap((slug) => [...source(slug).matchAll(/data-film="([^"]+)"/g)].map((x) => ({ slug, name: x[1] })));
   assert.deepEqual(new Set([...Object.values(LESSON_FILM), ...inside.map((x) => x.name)]), new Set(Object.keys(FILMS)));
@@ -275,11 +282,11 @@ test("chaque leçon a son film : mêmes instants que la scène, une phrase par �
     const from = Object.keys(LESSON_FILM).find((s) => LESSON_FILM[s] === name);
     for (const l of LANGS) {
       const { body } = lessonIn(slug, l);
-      assert.match(body, new RegExp(`data-mount="[^"]*&quot;name&quot;:&quot;${name}&quot;`), `${slug} ${l} : ${name}`);
+      assert.ok(body.includes(`&quot;w&quot;:&quot;${filmFile(name, "w", l)}&quot;`), `${slug} ${l} : ${name}`);
       if (from) assert.ok(body.includes(`class="film-more"`) && body.includes(`href="/${l}/${pathOf(from)}"`), `${slug} ${l} : pas de lien vers ${from}`);
     }
   }
-  for (const [name, f] of Object.entries(FILMS)) {
+  for (const [name, f] of DRAWN) {
     const py = readFileSync(`films/scenes/${name}.py`, "utf8");
     assert.equal(Number(py.match(/name, dur, poster = "[a-z0-9]+", ([\d.]+)/)[1]), f.dur, `${name} : durée`);
     assert.deepEqual(JSON.parse(py.match(/^    steps = (\[.*\])/m)[1]), f.steps, `${name} : étapes`);
@@ -289,10 +296,84 @@ test("chaque leçon a son film : mêmes instants que la scène, une phrase par �
       assert.ok(f.text[l].every((x) => x.length > 15 && x.length <= 118), `${name} ${l} : ${f.text[l].map((x) => x.length)}`);
     }
     // empilés sur un téléphone, deux modules ne sont plus « à gauche » et « à droite »
-    if (/fa, fb|\(0, -306/.test(py)) for (const l of LANGS) assert.match(filmHtml(filmNamed(name, l), { play: "", lang: l }), /class="at-t"/, `${name} ${l}`);
+    if (/fa, fb|\(0, -306/.test(py)) for (const l of LANGS) assert.match(filmHtml(filmNamed(name, l), { t: dict[l], lang: l }), /class="at-t"/, `${name} ${l}`);
     for (const s of ["w", "t"]) for (const e of ["av1.mp4", "mp4", "webp"]) assert.ok(statSync(`public/films/${name}-${s}.${e}`).size > 8000, `${name}-${s}.${e}`);
     // l'aperçu de l'accueil et l'image de partage (films/small.py)
     for (const f of ["s.mp4", "s.webp", "og.jpg"]) assert.ok(statSync(`public/films/${name}-${f}`).size > 8000, `${name}-${f}`);
+  }
+});
+
+test("les films tournés dans l'app : les mêmes repères dans les quatre langues, chaque fichier en français et en anglais", () => {
+  const size = (f) => statSync(`public/films/desk/${f}`).size;
+  // « 2 · Footprint » : le numéro écrit dans l'image
+  const marks = (x) => (x.match(/(?<![\d:])\d(?= · )/g) || []).join("");
+  for (const [name, f] of FILMED) {
+    assert.ok(f.steps[0] === 0 && f.steps.every((s, i) => !i || s > f.steps[i - 1] + 1.2) && f.steps.at(-1) < f.dur - 2, `${name} : étapes`);
+    for (const l of LANGS) {
+      assert.ok(f.title[l], `${name} ${l}`);
+      assert.equal(f.text[l].length, f.steps.length, `${name} ${l}`);
+      assert.ok(f.text[l].every((x) => x.length > 15 && x.length <= 118), `${name} ${l} : ${f.text[l].map((x) => x.length)}`);
+      assert.deepEqual(f.text[l].map(marks), f.text.fr.map(marks), `${name} ${l} : repères`);
+      const html = filmHtml(filmNamed(name, l), { t: dict[l], lang: l });
+      assert.ok(html.includes(`/films/desk/${name}-w-${l === "fr" ? "fr" : "en"}`), `${name} ${l} : film`);
+    }
+    for (const l of ["fr", "en"]) {
+      for (const s of ["w", "t", "s"]) for (const e of ["mp4", "webp"]) assert.ok(size(`${name}-${s}-${l}.${e}`) > 8000, `${name}-${s}-${l}.${e}`);
+      assert.ok(size(`${name}-og-${l}.jpg`) > 8000, `${name}-og-${l}`);
+    }
+  }
+});
+
+test("la salle d'entraînement : une seule bonne réponse, expliquée, et la leçon où la revoir", () => {
+  const asked = [...source("desk-entrainement").matchAll(/data-quiz="([^"]+)"/g)].map((x) => x[1]);
+  assert.deepEqual([...asked].sort(), Object.keys(DESK_QUIZ).sort());
+  // la bonne réponse change de place : on ne peut pas la deviner
+  const at = Object.values(DESK_QUIZ).map((q) => q.a.findIndex((a) => a.ok));
+  assert.ok(new Set(at).size === 3 && Math.max(...[0, 1, 2].map((i) => at.filter((x) => x === i).length)) <= at.length / 2, `places ${at}`);
+  for (const [name, q] of Object.entries(DESK_QUIZ)) {
+    assert.equal(q.a.filter((a) => a.ok).length, 1, name);
+    assert.ok(q.stop > 4 && q.stop < q.dur - 4, `${name} : arrêt`);
+    assert.ok(LESSONS[q.lesson], `${name} : ${q.lesson}`);
+    for (const l of LANGS) for (const x of [q.ctx, q.q, q.why, ...q.a.map((a) => a.t)]) assert.ok(x[l]?.length > 10, `${name} ${l}`);
+    for (const l of ["fr", "en"]) for (const s of ["w", "t"]) for (const e of ["mp4", "webp"]) assert.ok(statSync(`public/films/desk/${name}-${s}-${l}.${e}`).size > 8000, `${name}-${s}-${l}.${e}`);
+  }
+  for (const l of LANGS) {
+    const { body } = lessonIn("desk-entrainement", l);
+    assert.equal(body.match(/data-quiz-mount=/g).length, asked.length, l);
+    assert.equal(body.match(/ data-ok=""/g).length, asked.length, l);
+    assert.equal(JSON.parse(body.match(/class="qz-score" data-say="([^"]+)"/)[1].replace(/&quot;/g, '"')).length, asked.length + 1, l);
+  }
+});
+
+test("les photos de l'app existent, à la taille annoncée", () => {
+  const used = new Set(MODULES.flatMap((slug) => [...source(slug).matchAll(/data-shot="([^"]+)"/g)].map((x) => x[1])));
+  assert.deepEqual([...used].sort(), Object.keys(SHOTS).sort());
+  for (const name of used)
+    for (const l of ["fr", "en"]) {
+      const b = readFileSync(`public/desk/${name}-${l}.webp`);
+      // en-tête WebP « VP8 » (avec perte) : la taille est à l'octet 26
+      assert.equal(b.toString("latin1", 12, 16), "VP8 ", name);
+      assert.deepEqual([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], SHOTS[name], `${name}-${l}`);
+    }
+});
+
+test("l'atlas : une image par signe, en français et en anglais, aucune oubliée, et le compte annoncé", () => {
+  const used = [...source("desk-atlas").matchAll(/data-cut="([^"]+)"/g)].map((x) => x[1]);
+  assert.equal(new Set(used).size, used.length);
+  const files = readdirSync("public/desk/atlas").filter((f) => f.endsWith(".webp"));
+  assert.deepEqual(files.sort(), used.flatMap((n) => [`${n}-en.webp`, `${n}-fr.webp`]).sort());
+  for (const f of files) {
+    const b = readFileSync(`public/desk/atlas/${f}`);
+    assert.deepEqual([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], [640, 400], f);
+  }
+  assert.equal(used.length, 38); // « trente-huit » est écrit en toutes lettres dans quatre langues
+  for (const l of ["fr", "en"]) assert.ok(statSync(`public/desk/atlas/og-${l}.jpg`).size > 8000, `image de partage ${l}`);
+  for (const l of LANGS) {
+    const { body, signs } = lessonIn("desk-atlas", l);
+    assert.equal(body.match(/<div class="sgn" id="s-/g).length, used.length, l);
+    // la recherche mène à chacun
+    assert.deepEqual(signs.map((x) => x.id), used.map((n) => `s-${n}`), l);
+    assert.ok(signs.every((x) => x.name && x.text.length > 15), l);
   }
 });
 

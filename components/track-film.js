@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /**
  * L'aperçu d'un film : il signe chaque parcours de l'accueil et annonce la leçon
  * suivante. Il joue sans le son quand il est à l'écran. Avec `scope`, passer sur une
- * leçon de ce bloc montre la sienne. Mis en pause une fois, tous le restent. Mouvement
+ * leçon de ce bloc montre la sienne. `name` : le fichier de l'aperçu, sans son extension. Mis en pause une fois, tous le restent. Mouvement
  * réduit ou données limitées : les images seules, qui suivent quand même.
  */
 let still = null;
@@ -25,7 +25,7 @@ export default function TrackFilm({ name, href, scope, t }) {
     let busy = false;
     let wait = 0;
 
-    const file = (n, ext) => `/films/${n}-s.${ext}`;
+    const file = (n, ext) => `${n}.${ext}`;
     const play = () => {
       if (still || !seen || busy) return;
       if (v.dataset.film !== now) {
@@ -108,10 +108,10 @@ export default function TrackFilm({ name, href, scope, t }) {
   }, [name, scope, t]);
 
   return (
-    <div className="tf" ref={ref}>
+    <div className={name.includes("/desk/") ? "tf tf-app" : "tf"} ref={ref}>
       <div className="tf-view" aria-hidden="true">
         {/* le script remplace cette image quand on passe d'une leçon à l'autre */}
-        <img src={`/films/${name}-s.webp`} alt="" width="800" height="450" loading="lazy" decoding="async" />
+        <img src={`${name}.webp`} alt="" width="800" height="450" loading="lazy" decoding="async" />
         <video muted loop playsInline preload="none" tabIndex={-1} />
       </div>
       {/* pour la main seulement : le titre, à côté, mène au même endroit */}

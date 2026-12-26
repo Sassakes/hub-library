@@ -1,0 +1,967 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Le parcours « Le desk order flow » : l'app filmée, et les blocs qui aident à la lire.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Un film de l'app : un écran net, sans fondu sur les bords ───────────── */
+
+.film.app .film-view {
+  --fw: max(min(100%, (100svh - 268px) * 16 / 9), min(100%, 720px));
+}
+.film.app .film-box {
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #040307;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 24px 70px -30px rgba(107, 70, 220, 0.55);
+}
+.film.app .film-btn {
+  right: 12px;
+  bottom: 12px;
+}
+.film-ctl {
+  position: absolute;
+  right: 60px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.film-ctl button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.72);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+.film-ctl .film-slow {
+  padding-inline: 14px;
+}
+.film-ctl .film-slow[aria-pressed="true"] {
+  background: #fff;
+  color: #140b2e;
+}
+.film-ctl svg,
+.lesson .film-ctl svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.film-ctl button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.film:not(.playing) .film-ctl,
+.film-ctl:focus-within {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .film-view:hover .film-ctl {
+    opacity: 1;
+  }
+  .film-ctl button:hover {
+    background: rgba(60, 54, 92, 0.9);
+  }
+  .film-ctl .film-slow[aria-pressed="true"]:hover {
+    background: #e9e2ff;
+  }
+}
+@media (hover: none) {
+  .film-ctl {
+    opacity: 0.85;
+  }
+}
+.film.app .film-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 28px;
+  margin-top: 22px;
+}
+/* quatre, sept, huit ou treize phrases : sur quatre colonnes, aucune ne reste seule sur sa ligne trop tôt */
+@media (min-width: 1020px) {
+  .film.app .film-steps:has(> :is(:nth-child(4), :nth-child(7), :nth-child(8), :nth-child(13)):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.film-view:fullscreen {
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  margin: 0;
+  background: #000;
+}
+.film-view:fullscreen .film-box {
+  width: min(100vw, 100vh * 16 / 9);
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 860px) {
+  .film.app .film-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .film.app .film-view {
+    --fw: 100%;
+  }
+  .film.app .film-box {
+    border-radius: var(--r);
+  }
+  .film.app .film-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 14px;
+  }
+  .film-ctl {
+    right: 62px;
+    bottom: 12px;
+  }
+  .film-ctl button {
+    height: 40px;
+    min-width: 40px;
+  }
+  .film.app .film-btn {
+    right: 12px;
+    bottom: 12px;
+  }
+  .film-view:fullscreen .film-box {
+    width: min(100vw, 100vh * 4 / 5);
+  }
+}
+
+/* l'aperçu d'un film de l'app, sur l'accueil et en fin de leçon */
+.tf-app .tf-view {
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+  overflow: hidden;
+  border-radius: var(--r-btn);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+/* ── Le même instant, dans les quatre modules ───────────────────────────── */
+
+.lesson .where {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 26px 0 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--line-2);
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.lesson .wh {
+  padding: 20px 22px 22px;
+  background: linear-gradient(180deg, #0f0c1a, #0a0812);
+}
+.lesson .wh > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.lesson .wh > b::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+  color: var(--violet-2, #a78bfa);
+}
+.lesson .wh-chart > b::before {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 2v3m0 6v3M4 5h0a1 1 0 011 1v4a1 1 0 01-2 0V6a1 1 0 011-1zM12 1.5V4m0 5v3.5M12 4a1 1 0 011 1v3a1 1 0 01-2 0V5a1 1 0 011-1z'/%3E%3C/svg%3E");
+}
+.lesson .wh-fp > b::before {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h5v3H2zM9 2h5v3H9zM2 6.5h5v3H2zM9 6.5h5v3H9zM2 11h5v3H2zM9 11h5v3H9z'/%3E%3C/svg%3E");
+}
+.lesson .wh-dom > b::before {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 2h4v2H9zM9 5h6v2H9zM3 9h4v2H3zM1 12h6v2H1z'/%3E%3C/svg%3E");
+}
+.lesson .wh-tape > b::before {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 4h12M2 8h7M2 12h10'/%3E%3C/svg%3E");
+}
+.lesson .wh p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.lesson .wh p b {
+  font-weight: 500;
+  color: var(--text);
+}
+@media (max-width: 720px) {
+  .lesson .where {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson .wh {
+    padding: 18px 18px 20px;
+  }
+}
+
+/* ── À toi : l'exercice, puis la liste à cocher ─────────────────────────── */
+
+.lesson .exo {
+  margin: 26px 0 0;
+  padding: 22px 24px 24px;
+  border-radius: var(--r);
+  background: linear-gradient(135deg, rgba(124, 92, 224, 0.2), rgba(124, 92, 224, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.28);
+}
+.lesson .exo-k {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #c4b1ff;
+}
+.lesson .exo p:not(.exo-k) {
+  margin: 0;
+  color: var(--text);
+}
+.lesson .exo p + p:not(:nth-child(2)) {
+  margin-top: 10px;
+}
+.lesson .check,
+.lesson .chapter > ul.check {
+  display: grid;
+  gap: 2px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson .check > li {
+  margin: 0;
+  padding: 0;
+}
+.lesson .check > li::before {
+  content: none;
+}
+.lesson .check label {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 11px 12px;
+  border-radius: var(--r-btn);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease);
+}
+.lesson .check input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+.lesson .check input::before {
+  content: "";
+  width: 12px;
+  height: 7px;
+  margin-top: -3px;
+  border: solid #140b2e;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.16s var(--ease);
+}
+.lesson .check input:checked {
+  background: #fff;
+  box-shadow: none;
+}
+.lesson .check input:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+.lesson .check input:checked + span {
+  color: var(--text-3);
+}
+@media (hover: hover) {
+  .lesson .check label:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* ── La carte d'un plan ─────────────────────────────────────────────────── */
+
+.lesson .plan {
+  margin: 26px 0 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #0b0914;
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.lesson .pl {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 22px;
+}
+.lesson .pl + .pl {
+  border-top: 1px solid var(--line);
+}
+.lesson .pl dt {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson .pl dt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--c, #6d6690);
+}
+.lesson .pl-trig {
+  --c: #ffb648;
+}
+.lesson .pl-in {
+  --c: #fff;
+}
+.lesson .pl-stop {
+  --c: #ff5d6c;
+}
+.lesson .pl-out {
+  --c: #35d0a5;
+}
+.lesson .pl-no {
+  --c: #8b5cf6;
+}
+.lesson .pl dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.lesson .pl dd b {
+  font-weight: 500;
+  color: var(--text);
+}
+@media (max-width: 620px) {
+  .lesson .pl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 14px 18px 16px;
+  }
+}
+
+/* ── Les étapes du parcours, dans la liste de l'accueil ──────────────────── */
+
+.lr-stage {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: baseline;
+  margin: 30px 0 8px 16px;
+}
+.lrs > .lr-stage:first-child {
+  margin-top: 4px;
+}
+.lr-stage i {
+  font-style: normal;
+  font-size: 14px;
+  text-align: center;
+  color: #a78bfa;
+}
+.lr-stage b {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+.lr-stage span {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+/* ── Le plan d'un desk : les tuiles de l'app, à l'échelle ────────────────── */
+
+.lesson .desk-map .dm {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  gap: 6px;
+  aspect-ratio: 16 / 8.6;
+  padding: 10px;
+  border-radius: var(--r);
+  background: #07060d;
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.lesson .dm > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(124, 92, 224, 0.2), rgba(124, 92, 224, 0.07));
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.3);
+}
+.lesson .dm b {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson .dm span {
+  font-size: 14px;
+  color: var(--text-3);
+}
+.lesson .dm + .dm {
+  margin-top: 10px;
+}
+@media (max-width: 620px) {
+  .lesson .desk-map .dm {
+    aspect-ratio: 4 / 3.4;
+    gap: 4px;
+    padding: 6px;
+  }
+  .lesson .dm > div {
+    padding: 8px;
+  }
+  .lesson .dm b {
+    font-size: 14px;
+  }
+  .lesson .dm span {
+    font-size: 12px;
+  }
+}
+
+/* ── Une photo de l'app ─────────────────────────────────────────────────── */
+
+/* la photo a son propre cadre : la figure n'en ajoute pas */
+.lesson .figure.shot {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.lesson .figure.shot figcaption {
+  padding-inline: 0;
+}
+.lesson .shot-a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #040307;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 24px 60px -34px rgba(107, 70, 220, 0.6);
+}
+.lesson .shot-a img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lesson .shot-tall .shot-a {
+  max-width: 620px;
+}
+/* elle s'ouvre en grand : la même icône que sur les films */
+.lesson .shot-a::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.72)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")
+    center / 15px no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.lesson .shot-a:focus-visible::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .lesson .shot-a:hover::after {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .lesson .shot-a::after {
+    opacity: 0.85;
+  }
+}
+@media (max-width: 620px) {
+  /* bord à bord, comme les autres figures ; la légende garde sa marge */
+  .lesson .shot-a {
+    border-radius: 0;
+  }
+  .lesson .figure.shot figcaption {
+    padding-inline: var(--gut);
+  }
+}
+
+/* ── L'atlas : un signe, son image, deux phrases ───────────────────────── */
+
+.lesson .atlas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 22px;
+  margin: 26px 0 0;
+}
+.lesson .sgn {
+  scroll-margin-top: 90px;
+}
+.lesson .sgn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-float);
+  background: #040307;
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.lesson .sgn h3 {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.lesson .sgn p {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.lesson .sgn .sg-do p {
+  color: var(--text);
+}
+.lesson .sgn .sg-to {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.lesson .sgn:target img {
+  box-shadow: 0 0 0 2px #a78bfa;
+}
+/* le sommaire se colle en haut de l'écran : l'image d'un signe s'arrête dessous */
+@media (max-width: 1020px) {
+  .lesson .sgn {
+    scroll-margin-top: 134px;
+  }
+}
+@media (max-height: 500px) and (max-width: 1020px) {
+  .lesson .sgn {
+    scroll-margin-top: 68px;
+  }
+}
+@media (max-width: 900px) {
+  .lesson .atlas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .lesson .atlas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+}
+
+/* ── La salle d'entraînement ────────────────────────────────────────────── */
+
+.lesson .quiz {
+  max-width: none;
+  margin: 28px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #0b0914;
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.lesson .quiz + .quiz {
+  margin-top: 40px;
+}
+.lesson .quiz .film-view {
+  --fw: 100%;
+}
+.lesson .quiz .film-box {
+  border-radius: 0;
+  box-shadow: 0 1px 0 var(--line-2);
+  cursor: pointer;
+}
+.quiz .qz-stop {
+  position: absolute;
+  inset: auto auto 14px 14px;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  color: #140b2e;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.quiz.ask .qz-stop {
+  opacity: 1;
+  transform: none;
+}
+.lesson .qz {
+  padding: 22px 26px 26px;
+}
+.lesson .qz-ctx {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-3);
+}
+.lesson .qz-ctx span {
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #a78bfa;
+}
+.lesson .qz-q {
+  margin: 6px 0 0;
+  max-width: 40ch;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--text);
+}
+.lesson .qz-a,
+.lesson .chapter .qz-a {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.lesson .qz-a > li {
+  margin: 0;
+  padding: 0;
+}
+.lesson .qz-a > li::before {
+  content: none;
+}
+.lesson .qz-a button {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 44px 12px 18px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+@media (hover: hover) {
+  .quiz:not(.answered) .qz-a button:hover {
+    background: rgba(167, 139, 250, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.45);
+  }
+}
+.lesson .quiz.answered .qz-a button {
+  color: var(--text-3);
+  cursor: default;
+}
+.lesson .quiz .qz-a button.good {
+  background: rgba(53, 208, 165, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(53, 208, 165, 0.6);
+  color: var(--text);
+}
+.lesson .quiz .qz-a button.bad {
+  background: rgba(255, 93, 108, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 93, 108, 0.55);
+  color: var(--text);
+}
+.lesson .qz-a button::after {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+}
+.lesson .qz-a button.good::after {
+  content: "✓";
+  color: #35d0a5;
+}
+.lesson .qz-a button.bad::after {
+  content: "✕";
+  color: #ff5d6c;
+}
+.lesson .live-quiz:not(.answered) .qz-why {
+  display: none;
+}
+.lesson .qz-why {
+  margin-top: 18px;
+}
+.lesson .qz-why p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.lesson .qz-why b {
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson .qz-why .qz-more {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--text-3);
+}
+.lesson .qz-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 24px 0 26px;
+  padding: 20px 24px;
+  border-radius: var(--r);
+  background: #0b0914;
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.lesson .qz-score p {
+  margin: 0;
+  color: var(--text-2);
+}
+.lesson .qz-score.on p {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+@media (max-width: 620px) {
+  .lesson .qz {
+    padding: 18px 18px 20px;
+  }
+  .lesson .qz-q {
+    font-size: 19px;
+  }
+  .lesson .quiz .film-box {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ── Accueil : le parcours du moment ────────────────────────────────────── */
+
+.feat {
+  padding-top: clamp(8px, 2vw, 24px);
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+.feat-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
+  align-items: center;
+  gap: 32px 48px;
+}
+.feat h2 {
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.feat-t > p {
+  margin-top: 14px;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.feat ol {
+  margin: 22px 0 0 -14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+.feat li {
+  counter-increment: s;
+}
+.feat li > a {
+  position: relative;
+  display: block;
+  padding: 10px 14px 11px 44px;
+  border-radius: var(--r-btn);
+  color: inherit;
+  transition: background-color 0.18s var(--ease);
+}
+.feat li > a::before {
+  content: counter(s);
+  position: absolute;
+  left: 16px;
+  top: 11px;
+  font-size: 15px;
+  color: #a78bfa;
+}
+.feat li b {
+  display: block;
+  font-weight: 500;
+  color: var(--text);
+}
+.feat li span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+@media (hover: hover) {
+  .feat li > a:hover {
+    background: rgba(255, 255, 255, 0.045);
+  }
+}
+.feat-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 24px;
+}
+.feat .tf {
+  margin: 0;
+  background: none;
+}
+.feat .tf-view {
+  border-radius: var(--r);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 40px 110px -46px rgba(124, 82, 255, 0.75);
+}
+@media (max-width: 980px) {
+  .feat-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feat .tf {
+    order: -1;
+  }
+}
+
+/* ── Un tableau : des rangées, puis des fiches sur un téléphone ─────────── */
+
+@media (max-width: 620px) {
+  .lesson .table:has(> .rows) {
+    margin-inline: 0;
+    padding-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .lesson table.rows thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .lesson .table table.rows,
+  .lesson table.rows :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .lesson table.rows tr {
+    padding: 16px 0 17px;
+    border-top: 1px solid var(--line);
+  }
+  .lesson table.rows tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .lesson table.rows td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+  .lesson table.rows td + td {
+    margin-top: 8px;
+  }
+  .lesson table.rows td:first-child {
+    font-weight: 500;
+    color: var(--text);
+  }
+  /* une rangée numérotée : le chiffre et le nom sur une même ligne */
+  .lesson table.rows.num td:nth-child(-n + 2) {
+    display: inline;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .lesson table.rows.num td:first-child {
+    margin-right: 10px;
+    color: #a78bfa;
+  }
+  .lesson table.rows.num td:nth-child(2)::before {
+    content: none;
+  }
+  .lesson table.rows td[data-l]::before {
+    content: attr(data-l);
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-3);
+  }
+}
+
+/* ── Les réglages à recopier ────────────────────────────────────────────── */
+
+.lesson table.copy td:first-child {
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text);
+}
+.lesson table.copy td:last-child {
+  color: var(--text);
+}
+@media (max-width: 620px) {
+  /* le module, puis son réglage et sa valeur sur une même ligne */
+  .lesson table.rows.copy tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 3px 16px;
+    padding: 13px 0 14px;
+  }
+  .lesson table.rows.copy td:first-child {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+  .lesson table.rows.copy td + td {
+    margin: 0;
+  }
+  .lesson table.rows.copy td:nth-child(2) {
+    color: var(--text-3);
+  }
+  .lesson table.rows.copy td[data-l]::before {
+    content: none;
+  }
+}
