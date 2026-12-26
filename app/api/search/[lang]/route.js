@@ -5,10 +5,10 @@ import { GLOSSARY, LEXICON } from "@/lib/glossary";
 
 export const revalidate = 300;
 
-/** L'index de la recherche d'une langue : leçons, chapitres, sigles et fiches du glossaire. */
+/** L'index de la recherche d'une langue : leçons, chapitres, sigles, fiches du glossaire et signes de l'atlas. */
 export async function GET(_req, { params: { lang } }) {
   if (!LANGS.includes(lang)) return NextResponse.json({ error: "unknown language" }, { status: 404 });
-  const [lib, lexicon] = await Promise.all([getLibrary(lang), getLesson(lang, "glossary")]);
+  const [lib, lexicon, atlas] = await Promise.all([getLibrary(lang), getLesson(lang, "glossary"), getLesson(lang, "screen-atlas")]);
   const all = [...lib.lessons, ...lib.references];
   const i = LANGS.indexOf(lang) + 1;
 
@@ -31,6 +31,8 @@ export async function GET(_req, { params: { lang } }) {
     ...Object.entries(GLOSSARY)
       .filter(([k]) => !has.has(LEXICON[k]))
       .map(([k, g]) => ({ name: k, more: g[0], show: `${g[0]} : ${g[i]}`, href: homeOf(k) })),
+    // Un signe vu à l'écran, et qu'on ne sait pas nommer autrement.
+    ...(atlas?.signs || []).map((x) => ({ name: x.name, show: x.text, href: `${atlas.href}#${x.id}` })),
   ];
 
   return NextResponse.json({

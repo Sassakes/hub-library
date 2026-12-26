@@ -7,5 +7,5 @@ import { mountFilm } from "@/lib/film-player";
 export default function Film({ film, html, title }) {
   const ref = useRef(null);
   useEffect(() => mountFilm(ref.current, film), [film]);
-  return <figure className="film" ref={ref} aria-label={title} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <figure className={film.app ? "film app" : "film"} ref={ref} aria-label={title} dangerouslySetInnerHTML={{ __html: html }} />;
 }

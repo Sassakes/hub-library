@@ -31,6 +31,19 @@ phrases sont à côté, dans `lib/films.js`, en quatre langues.
    qui s'empilent sur un téléphone : l'ajouter à `STACKED`.
 3. `npm test` : il compare les instants et vérifie que les neuf fichiers existent.
 
+## Les films tournés dans l'app
+
+Le parcours « Le desk order flow » ne dessine rien : c'est GexDash, la vraie app, filmée sur deux séances écrites pour
+la leçon. Ses étiquettes (« Vendeurs absorbés », « IMB », les icebergs) sont celles que l'app a posées elle-même.
+
+- Fichiers : `public/films/desk/<nom>-<w|t>-<fr|en>.mp4` et `.webp`, l'aperçu `<nom>-s-…`, l'image de partage
+  `<nom>-og-….jpg`. L'interface est en français pour les lecteurs français, en anglais pour les trois autres langues.
+- Leurs phrases sont dans `lib/desk-films.js`. Un chiffre en tête (« 2 · Footprint ») renvoie au repère numéroté dans
+  l'image : `npm test` vérifie qu'il est le même dans les quatre langues.
+- H.264 seulement, que tous les navigateurs savent lire.
+- Les signes de l'atlas (`public/desk/atlas`, 640 × 400) sont découpés dans les mêmes prises.
+- Le plateau de tournage n'est pas ici : il fait tourner le code de l'app, qui est privé.
+
 ## Règles
 
 - Une idée par film. S'il en faut deux, ce sont deux films.

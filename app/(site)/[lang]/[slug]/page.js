@@ -4,7 +4,7 @@ import Film from "@/components/film";
 import TrackFilm from "@/components/track-film";
 import { Finish, GlossaryFilter, LessonRuntime } from "@/components/lesson-runtime";
 import { FIGURE_DEFS } from "@/lib/figures/index.js";
-import { filmHtml, filmOf } from "@/lib/films";
+import { filmFile, filmHtml, filmOf } from "@/lib/films";
 import { getLesson, getLibrary } from "@/lib/library";
 import { dict, fmtDate, fmtMinutes } from "@/lib/i18n-dict";
 import { jsonLd, lessonLd, pageMeta } from "@/lib/meta";
@@ -84,7 +84,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
         </p>
       </header>
 
-      {film && <Film film={{ ...pick(film, ["name", "dur", "steps"]), t: pick(t, ["play", "pause"]) }} html={filmHtml(film, { play: t.play, lang, first: true })} title={film.title} />}
+      {film && <Film film={{ ...pick(film, ["src", "app", "dur", "steps"]), t: pick(t, ["play", "pause"]) }} html={filmHtml(film, { t, lang, first: true })} title={film.title} />}
 
       {lesson.native ? (
         <>
@@ -151,7 +151,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
                 )}
                 <Finish slug={lesson.slug} next={next?.href || null} t={pick(t, ["finish", "finishLast", "finished", "undo", "nextUp"])} />
               </div>
-              {next?.film && <TrackFilm name={next.film} href={next.href} t={pick(t, ["play", "pause"])} />}
+              {next?.film && <TrackFilm name={filmFile(next.film, "s", lang)} href={next.href} t={pick(t, ["play", "pause"])} />}
             </div>
           ) : null}
           <nav className="fin-nav" aria-label={t.allLessons}>

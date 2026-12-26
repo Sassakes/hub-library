@@ -1,7 +1,7 @@
 # The Hub
 
-Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Vingt-quatre leçons, chacune avec
-son film, et un glossaire, en français, anglais, espagnol et allemand.
+Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Quarante-quatre leçons,
+presque toutes avec leur film, et un glossaire, en français, anglais, espagnol et allemand.
 
 Next.js 14 (App Router), JavaScript, Vercel Blob (l'ordre des leçons et les modules envoyés), Redis Upstash (un compteur).
 Aucune base de données. **Ce dépôt est public : jamais un secret ici.**
@@ -28,6 +28,8 @@ fichier envoyé.
 | `lib/figures/` | les figures, en SVG : une fonction par figure, dessinée large puis étroite, quatre langues |
 | `lib/films.js`, `films/` | les films : leurs étapes et leurs phrases, puis les sources qui les dessinent |
 | `lib/film-player.js` | le lecteur, en tête de leçon et dans les chapitres |
+| `lib/desk.js`, `lib/desk-films.js` | le parcours « Le desk order flow » : ses leçons, ses étapes, ses films tournés dans l'app |
+| `lib/desk-quiz.js`, `lib/quiz-player.js` | la salle d'entraînement : huit situations filmées, à trancher, et les photos de l'app |
 | `components/track-film.js` | l'aperçu de chaque parcours, sur l'accueil, et de la leçon suivante |
 | `lib/og.js` | l'image de partage : une image du film à droite, le titre à gauche |
 | `lib/glossary.js` | les sigles, leur définition, et la fiche du glossaire qui les développe |
@@ -36,7 +38,7 @@ fichier envoyé.
 | `lib/tips.js` | la bulle d'un sigle (souris, clavier, doigt) |
 | `lib/progress.js` | la progression, gardée sur l'appareil (`localStorage.gexHub`), jamais envoyée |
 | `lib/typo.js`, `lib/sides.js` | les espaces insécables et les guillemets de chaque langue ; gauche et droite, ou haut et bas |
-| `app/site.css`, `app/lesson.css`, `app/figure.css`, `app/film.css` | l'habillage ; `app/(admin)/admin/admin.css` pour l'admin |
+| `app/site.css`, `app/lesson.css`, `app/figure.css`, `app/film.css`, `app/desk.css` | l'habillage ; `app/(admin)/admin/admin.css` pour l'admin |
 
 ## Corriger une leçon
 
@@ -58,7 +60,9 @@ l'écrire dans la légende. « À gauche » et « à droite » deviennent « en 
 deux cadres s'empilent.
 
 Un film s'écrit `<div data-film="nom"></div>`, là où un chapitre n'a rien à montrer. Si c'est celui d'une autre leçon, le
-site ajoute le lien vers elle.
+site ajoute le lien vers elle. Une photo de l'app s'écrit `<div data-shot="nom"></div>`, une situation à trancher
+`<div data-quiz="nom"></div>` (`lib/desk-quiz.js`), un signe de l'atlas `<div data-cut="nom"></div>` (`public/desk/atlas`),
+un renvoi vers une leçon `<a data-to="slug">`.
 
 ## Règles
 
