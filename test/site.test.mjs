@@ -104,8 +104,24 @@ test("une leçon ne garde que sa langue, sans l'habillage du module", () => {
   assert.match(en.intro, /aria-label="one"/);
   assert.match(fr.intro, /viewBox="0 0 90 20"/); // la casse du SVG survit
   assert.match(fr.intro, /<linearGradient/);
-  assert.match(fr.intro, /Rejouer/);
-  assert.match(en.intro, /Replay/);
+});
+
+test("rien ne s'arrête sur un bouton « Rejouer » : figures et films tournent en boucle", () => {
+  // le bouton d'un module s'en va ; à sa place, celui qui met la figure en pause, dans la langue
+  const labels = { fr: "Arrêter la figure", en: "Pause the figure", es: "Pausar la figura", de: "Abbildung anhalten" };
+  for (const lang of LANGS) {
+    const { intro } = make(lang);
+    assert.doesNotMatch(intro, /replay|REJOUER|Rejouer/);
+    assert.equal(intro.match(/class="fig-btn"/g).length, 1);
+    assert.ok(intro.includes(`aria-label="${labels[lang]}"`), lang);
+  }
+  // un film joué tel quel boucle ; celui d'une question boucle une fois la réponse donnée
+  for (const file of ["lib/films.js", "components/track-film.js"]) {
+    const videos = readFileSync(new URL(`../${file}`, import.meta.url), "utf8").match(/<video[^>]*>/g);
+    assert.ok(videos.length);
+    for (const v of videos) assert.match(v, /\bloop\b/, file);
+  }
+  assert.match(readFileSync(new URL("../lib/quiz-player.js", import.meta.url), "utf8"), /v\.loop = c != null/);
 });
 
 test("un libellé de figure oublié en français suit la langue de la leçon", () => {

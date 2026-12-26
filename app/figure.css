@@ -206,6 +206,75 @@
   }
 }
 
+/* En boucle : elle s'efface, puis se redessine (lib/figure-player.js). Son bouton ne se montre qu'au
+   survol, au clavier, après un toucher, ou quand on l'a arrêtée. */
+.anim-scene {
+  position: relative;
+}
+.anim-scene .fg {
+  transition: opacity 0.4s var(--ease);
+}
+.anim-scene.out .fg {
+  opacity: 0;
+}
+.fig-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.82);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--ease),
+    background-color 0.18s var(--ease);
+}
+.lesson .fig-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.fig-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.fig-btn .i-play,
+.paused > .fig-btn .i-pause {
+  display: none;
+}
+.paused > .fig-btn .i-play {
+  display: block;
+}
+.fig-btn:focus-visible,
+:is(.paused, .show) > .fig-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .anim-scene:hover > .fig-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .fig-btn:hover {
+    background: rgba(60, 54, 92, 0.9);
+  }
+}
+/* Sans mouvement, ou sans script, il n'y a rien à arrêter. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .fig-btn {
+    display: none;
+  }
+}
+
 /* L'entrée : les bougies s'écrivent de gauche à droite, puis ce qu'il faut y voir. */
 @media (prefers-reduced-motion: no-preference) {
   .arm:not(.play) .fg :is(.k, .a) {

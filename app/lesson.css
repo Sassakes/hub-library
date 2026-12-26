@@ -567,45 +567,10 @@
   margin-top: 18px;
   padding-inline: clamp(18px, 3vw, 30px);
 }
-.lesson .figure > .fg ~ .replay {
-  margin-left: clamp(18px, 3vw, 30px);
-}
 .lesson .fig {
   border: 0;
   border-radius: var(--r-btn);
   background: #0b0b10;
-}
-.lesson .replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  margin: 14px 0 0 8px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--r-btn);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 13.5px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--text-2);
-}
-.lesson .replay {
-  white-space: nowrap;
-}
-.lesson .replay svg {
-  flex: none;
-  width: 14px;
-}
-@media (hover: hover) {
-  .lesson .replay:hover {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.09);
-  }
-}
-.lesson .replay:active {
-  transform: scale(0.985);
 }
 .lesson :focus-visible {
   outline: 2px solid var(--focus);
@@ -1382,10 +1347,6 @@
   .lesson :is(.figure, .hero-chart, .chart-wrap) > :is(figcaption, .chart-head) {
     padding-inline: var(--gut);
   }
-  .lesson .replay,
-  .lesson .figure > .fg ~ .replay {
-    margin-left: var(--gut);
-  }
   .lesson :is(.card, .panel, .fcard, .rule, .pcard) {
     padding: 18px;
   }
@@ -1439,7 +1400,6 @@
 }
 /* Au doigt : 44 px pour tout ce qui se touche. */
 @media (pointer: coarse) {
-  .lesson .replay,
   .lesson .toggle button {
     min-height: 44px;
     padding-inline: 16px;
