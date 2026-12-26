@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { mountFigures } from "@/lib/figure-player";
 import { mountFilm } from "@/lib/film-player";
 import { mountQuiz } from "@/lib/quiz-player";
 import { fitFigure } from "@/lib/fit-text";
 import { glossaryTips } from "@/lib/tips";
 
 /**
- * Ce qui vit dans une leçon : les figures (jouées à l'écran, réglées à sa largeur),
+ * Ce qui vit dans une leçon : les figures (jouées en boucle à l'écran, réglées à sa largeur),
  * les bulles des sigles, le chapitre courant, la progression. Le contenu, lui,
  * est du HTML servi tel quel : sans JavaScript, la leçon se lit en entier.
  */
@@ -22,32 +23,7 @@ export function LessonRuntime({ slug, chapters }) {
     };
 
     // ── Figures ──
-    const scenes = root.querySelectorAll(".anim-scene");
-    const io = new IntersectionObserver(
-      (es) => {
-        for (const e of es) {
-          if (!e.isIntersecting) continue;
-          e.target.classList.add("play");
-          io.unobserve(e.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
-    // Plus bas que l'écran : la figure attend, vide, qu'on y arrive. Déjà visible : elle reste.
-    for (const s of scenes) {
-      if (s.getBoundingClientRect().top > window.innerHeight) s.classList.add("arm");
-      io.observe(s);
-    }
-    off.push(() => io.disconnect());
-    on(root, "click", (e) => {
-      const b = e.target.closest?.(".replay");
-      const scene = b?.closest(".anim-scene") || b?.closest(".figure");
-      if (!scene) return;
-      scene.classList.add("arm");
-      scene.classList.remove("play");
-      void scene.offsetWidth;
-      scene.classList.add("play");
-    });
+    off.push(mountFigures(root));
 
     // ── Les listes à cocher : l'état reste dans ce navigateur, leçon par leçon ──
     const boxes = Array.from(root.querySelectorAll(".check input"));
