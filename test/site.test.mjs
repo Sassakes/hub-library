@@ -6,16 +6,16 @@ import path from "node:path";
 import postcss from "postcss";
 import { dict } from "../lib/i18n-dict.js";
 import { LANGS, resolveLang } from "../lib/i18n-constants.js";
-import { LESSONS, TRACKS, docTitle, isAutoTitle, pathOf, slugOf, trackName } from "../lib/curriculum.js";
+import { GROUPS, LESSONS, TRACKS, docTitle, isAutoTitle, pathOf, slugOf, trackName } from "../lib/curriculum.js";
 import { MENTIONS, buildLesson, scopeCss } from "../lib/lesson.js";
 import { frenchSpaces, tie, typeQuotes, typo } from "../lib/typo.js";
 import { GLOSSARY, LEXICON } from "../lib/glossary.js";
-import { CANDLES, CELLS, LEVELS, SWEEP } from "../lib/readings-data.js";
 import { CONTENT_DATE, REVISED, WRITTEN, withContent } from "../lib/content.js";
 import { SETUPS_LESSONS } from "../lib/setups.js";
 import { FIGURES } from "../lib/figures/index.js";
 import { DESK_QUIZ, SHOTS } from "../lib/desk-quiz.js";
-import { FILMS, LESSON_FILM, filmFile, filmHtml, filmNamed, filmOf } from "../lib/films.js";
+import { FILMS, LESSON_FILM, OPENING, filmFile, filmHtml, filmNamed, filmOf, openingFilm, openingHtml } from "../lib/films.js";
+import { PROGRESS_SCRIPT } from "../lib/progress.js";
 import { find, score } from "../lib/search.js";
 import { DISCORD_URL } from "../lib/site.js";
 
@@ -403,7 +403,9 @@ test("l'atlas : une image par signe, en français et en anglais, aucune oubliée
     const b = readFileSync(`public/desk/atlas/${f}`);
     assert.deepEqual([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], [640, 400], f);
   }
-  assert.equal(used.length, 48); // « quarante-huit » est écrit en toutes lettres dans quatre langues
+  assert.equal(used.length, 48);
+  // écrit en toutes lettres dans la leçon, et dans son résumé : l'accueil, Google et le partage le montrent
+  for (const [l, word] of Object.entries({ fr: "quarante-huit", en: "forty-eight", es: "cuarenta y ocho", de: "achtundvierzig" })) assert.match(LESSONS["desk-atlas"].summary[l], new RegExp(word, "i"), l);
   for (const l of ["fr", "en"]) assert.ok(statSync(`public/desk/atlas/og-${l}.jpg`).size > 8000, `image de partage ${l}`);
   for (const l of LANGS) {
     const { body, signs } = lessonIn("desk-atlas", l);
@@ -414,28 +416,68 @@ test("l'atlas : une image par signe, en français et en anglais, aucune oubliée
   }
 });
 
-/* ── Le graphique de l'accueil dit vrai ── */
+/* ── L'accueil et les parcours ── */
 
-test("les légendes de l'accueil décrivent bien les bougies dessinées", () => {
-  CANDLES.forEach(([o, h, l, c], i) => assert.ok(h >= Math.max(o, c) && l <= Math.min(o, c), `bougie ${i}`));
-  const [, , low, close, delta] = CANDLES[SWEEP];
-  const bid = CELLS.reduce((s, x) => s + x[1], 0);
-  const ask = CELLS.reduce((s, x) => s + x[2], 0);
-  assert.equal(ask - bid, delta); // le delta affiché = le footprint affiché
-  assert.equal(delta, -980);
-  assert.equal(CELLS.at(-1)[1] + CELLS.at(-2)[1], 914);
-  assert.equal(low, Math.min(...CANDLES.map((x) => x[2]))); // « au plus bas »
-  assert.ok(low < LEVELS.prevLow && close > LEVELS.prevLow); // balayé puis repris
-  assert.ok(CANDLES.slice(LEVELS.bosFrom, LEVELS.bosAt).every((x) => x[3] <= LEVELS.bos || x === CANDLES[20]));
-  assert.ok(CANDLES[LEVELS.bosAt][3] > LEVELS.bos); // la structure casse en clôture
-  assert.deepEqual(LEVELS.gap, [CANDLES[19][1], CANDLES[21][2]]); // le gap : haut de la 1re, bas de la 3e
-  const back = CANDLES[LEVELS.retest];
-  assert.ok(back[2] < LEVELS.gap[1] && back[2] >= LEVELS.gap[0]); // il revient dedans
-  assert.ok(CANDLES.every((x) => x[1] <= LEVELS.call && x[2] >= LEVELS.put)); // entre les deux murs
-  for (const l of LANGS) {
-    assert.match(dict[l].readings.flow[1], /980/);
-    assert.match(dict[l].readings.footprint[1], /914/);
+test("chaque parcours a sa place sur l'accueil, une phrase courte dans les quatre langues, et un film", () => {
+  for (const [id, tr] of Object.entries(TRACKS)) {
+    assert.ok(tr.group === undefined || GROUPS.includes(tr.group), id);
+    for (const l of LANGS) assert.ok((tr.line || tr.text)[l].length <= 64, `${id} ${l} : ${(tr.line || tr.text)[l]}`);
+    if (tr.film) assert.ok(FILMS[tr.film], `${id} : film inconnu, ${tr.film}`);
   }
+  assert.deepEqual(new Set(Object.keys(dict.fr.groups)), new Set(GROUPS));
+  assert.equal(TRACKS.bases.group, "start"); // on débute par là
+  // une étape commence à une leçon de son parcours
+  for (const tr of Object.values(TRACKS)) for (const s of tr.stages || []) assert.ok(LESSONS[s.from], s.from);
+});
+
+test("le film de l'accueil : les instants de sa scène, une phrase par étape dans les quatre langues, ses sept fichiers", () => {
+  const scene = readFileSync("films/scenes/accueil.py", "utf8");
+  assert.deepEqual(JSON.parse(scene.match(/steps = (\[[^\]]+\])/)[1]), OPENING.steps);
+  assert.equal(Number(scene.match(/dur, poster = "accueil", ([\d.]+)/)[1]), OPENING.dur);
+  for (const l of LANGS) {
+    const film = openingFilm(l);
+    assert.equal(film.text.length, OPENING.steps.length, l);
+    assert.ok(film.text.every((s) => s.length <= 68), l);
+    assert.doesNotMatch(film.text.join(" "), /—|garanti|guarantee|toujours|always|siempre|immer/i);
+    const html = openingHtml(film, dict[l]);
+    assert.equal(html.match(/<li>/g).length, 4);
+    // une seule phrase se voit à la fois : le lecteur d'écran lit les quatre d'un bloc, ailleurs dans la page
+    assert.equal(html.match(/<p aria-hidden="true">/g).length, 4);
+  }
+  for (const f of ["h.mp4", "h.av1.mp4", "h.webp", "m.mp4", "m.av1.mp4", "m.webp", "og.jpg"]) assert.ok(statSync(`public/films/accueil-${f}`).size > 10_000, f);
+});
+
+test("reprendre : la leçon ouverte, sinon celle qui suit la dernière finie, dans la liste que la page donne", () => {
+  const list = [["a", "bases", "/fr/a", "A"], ["b", "bases", "/fr/b", "B"], ["c", "flow", "/fr/c", "C"], ["d", "flow", "/fr/d", "D"]];
+  const run = (saved) => {
+    const el = (o) => ({ dataset: {}, hidden: true, href: "", b: { textContent: "" }, style: { p: {}, setProperty(k, v) { this.p[k] = v; } }, ...o });
+    const go = el({ querySelector: () => go.b });
+    const tracks = ["bases", "flow"].map((key) => {
+      const count = el({ firstElementChild: { textContent: "" } });
+      return el({ dataset: { track: key }, count, querySelector: () => count });
+    });
+    const doc = {
+      getElementById: (id) => (id === "lesson-list" ? { textContent: JSON.stringify(list) } : null),
+      querySelector: () => go,
+      querySelectorAll: (s) => (s === "[data-track]" ? tracks : []),
+      documentElement: { toggleAttribute() {} },
+    };
+    const win = {};
+    new Function("document", "localStorage", "window", "addEventListener", PROGRESS_SCRIPT)(doc, { getItem: () => JSON.stringify(saved), setItem() {} }, win, () => {});
+    return { go: go.hidden ? null : [go.href, go.b.textContent], p: tracks.map((x) => x.style.p["--p"]), seen: tracks.map((x) => !x.count.hidden) };
+  };
+  assert.equal(run({}).go, null);
+  assert.deepEqual(run({ a: { d: 1, t: 1 } }).go, ["/fr/b", "B"]);
+  assert.deepEqual(run({ a: { d: 1, t: 1 }, c: { i: 2, id: "x", t: 5 } }), { go: ["/fr/c#x", "C"], p: [0.5, 0], seen: [true, true] });
+  // la dernière finie est la dernière de la liste : on revient à la première pas encore faite
+  assert.deepEqual(run({ d: { d: 1, t: 9 }, a: { d: 1, t: 1 } }).go, ["/fr/b", "B"]);
+  assert.equal(run(Object.fromEntries(list.map(([s]) => [s, { d: 1, t: 1 }]))).go, null);
+});
+
+test("les anciennes adresses d'un parcours mènent à sa page", () => {
+  const home = readFileSync("app/(site)/[lang]/page.js", "utf8");
+  assert.match(home, /location\.replace/);
+  for (const f of ["components/shell.js", "app/(site)/[lang]/[slug]/page.js", "middleware.js"]) assert.doesNotMatch(readFileSync(f, "utf8"), /#\$\{(tr|track|TRACKS\[cat\])\??\.key/, f);
 });
 
 /* ── Téléphone et tablette ── */
@@ -448,7 +490,7 @@ test("chaque figure a son cadre défilant, sauf l'icône d'un bouton", () => {
 });
 
 test("au doigt : aucun survol ne reste collé, aucune marge d'ancre comptée deux fois, champs de 16 px", () => {
-  for (const f of ["app/site.css", "app/lesson.css", "app/(admin)/admin/admin.css"]) {
+  for (const f of ["app/site.css", "app/home.css", "app/lesson.css", "app/(admin)/admin/admin.css"]) {
     postcss.parse(readFileSync(f, "utf8")).walkRules(/:hover/, (r) => {
       let p = r.parent;
       while (p && !/hover: hover/.test(p.params || "")) p = p.parent;

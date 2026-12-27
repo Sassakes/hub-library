@@ -148,7 +148,7 @@
   }
 }
 
-/* l'aperçu d'un film de l'app, sur l'accueil et en fin de leçon */
+/* l'aperçu d'un film de l'app : accueil, parcours, fin de leçon */
 .tf-app .tf-view {
   mix-blend-mode: normal;
   -webkit-mask-image: none;
@@ -375,35 +375,6 @@
     gap: 4px;
     padding: 14px 18px 16px;
   }
-}
-
-/* ── Les étapes du parcours, dans la liste de l'accueil ──────────────────── */
-
-.lr-stage {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 0 14px;
-  align-items: baseline;
-  margin: 30px 0 8px 16px;
-}
-.lrs > .lr-stage:first-child {
-  margin-top: 4px;
-}
-.lr-stage i {
-  font-style: normal;
-  font-size: 14px;
-  text-align: center;
-  color: #a78bfa;
-}
-.lr-stage b {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--text);
-}
-.lr-stage span {
-  grid-column: 2;
-  font-size: 15px;
-  color: var(--text-3);
 }
 
 /* ── Le plan d'un desk : les tuiles de l'app, à l'échelle ────────────────── */
@@ -781,95 +752,6 @@
   }
 }
 
-/* ── Accueil : le parcours du moment ────────────────────────────────────── */
-
-.feat {
-  padding-top: clamp(8px, 2vw, 24px);
-  padding-bottom: clamp(48px, 7vw, 88px);
-}
-.feat-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
-  align-items: center;
-  gap: 32px 48px;
-}
-.feat h2 {
-  font-size: clamp(28px, 3.2vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-.feat-t > p {
-  margin-top: 14px;
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-.feat ol {
-  margin: 22px 0 0 -14px;
-  padding: 0;
-  list-style: none;
-  counter-reset: s;
-}
-.feat li {
-  counter-increment: s;
-}
-.feat li > a {
-  position: relative;
-  display: block;
-  padding: 10px 14px 11px 44px;
-  border-radius: var(--r-btn);
-  color: inherit;
-  transition: background-color 0.18s var(--ease);
-}
-.feat li > a::before {
-  content: counter(s);
-  position: absolute;
-  left: 16px;
-  top: 11px;
-  font-size: 15px;
-  color: #a78bfa;
-}
-.feat li b {
-  display: block;
-  font-weight: 500;
-  color: var(--text);
-}
-.feat li span {
-  display: block;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-3);
-}
-@media (hover: hover) {
-  .feat li > a:hover {
-    background: rgba(255, 255, 255, 0.045);
-  }
-}
-.feat-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 22px;
-  margin-top: 24px;
-}
-.feat .tf {
-  margin: 0;
-  background: none;
-}
-.feat .tf-view {
-  border-radius: var(--r);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 40px 110px -46px rgba(124, 82, 255, 0.75);
-}
-@media (max-width: 980px) {
-  .feat-in {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .feat .tf {
-    order: -1;
-  }
-}
-
 /* ── Un tableau : des rangées, puis des fiches sur un téléphone ─────────── */
 
 @media (max-width: 620px) {
@@ -963,17 +845,6 @@
   }
   .lesson table.rows.copy td[data-l]::before {
     content: none;
-  }
-}
-
-/* ── Accueil : le deuxième parcours mis en avant, en miroir ─────────────── */
-
-@media (min-width: 981px) {
-  .feat.flip .feat-in {
-    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
-  }
-  .feat.flip .tf {
-    order: -1;
   }
 }
 

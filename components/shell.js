@@ -38,7 +38,7 @@ export default function Shell({ lang, path = "", here, tracks = [], children }) 
             <nav aria-label={t.footerLearn}>
               <h2>{t.footerLearn}</h2>
               {tracks.map((tr) => (
-                <a key={tr.key} href={`/${lang}#${tr.key}`}>
+                <a key={tr.key} href={tr.href}>
                   {tr.name || t.other}
                 </a>
               ))}

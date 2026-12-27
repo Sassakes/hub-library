@@ -233,7 +233,7 @@
   }
 }
 
-/* ── L'aperçu : un parcours sur l'accueil, la leçon suivante en fin de page ── */
+/* ── L'aperçu : un parcours, ou la leçon suivante en fin de page ─────────── */
 
 .tf {
   position: relative;
@@ -308,14 +308,7 @@
   isolation: auto;
   background: none;
 }
-/* Tablette debout : le parcours à gauche, son film à droite. */
 @media (min-width: 621px) and (max-width: 860px) {
-  .track > header:has(.tf) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    align-items: center;
-    gap: 32px;
-  }
   .tf {
     margin-block: 0;
   }

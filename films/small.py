@@ -22,6 +22,12 @@ def small(base):
     cv2.imwrite(base + "-og.jpg", cv2.resize(img, (1200, 675), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 82])
 
 
+def share(base):
+    """L'accueil n'a que ses deux cadrages à lui : son image de partage vient de celui de l'ordinateur, sur le noir de la page."""
+    img = cv2.resize(cv2.imread(base + "-h.webp"), (900, 675), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(base + "-og.jpg", cv2.copyMakeBorder(img, 0, 0, 150, 150, cv2.BORDER_CONSTANT, value=(10, 7, 7)), [cv2.IMWRITE_JPEG_QUALITY, 82])
+
+
 if __name__ == "__main__":
     names = sys.argv[1:] or sorted(os.path.basename(p)[:-6] for p in glob.glob(os.path.join(OUT, "*-w.mp4")))
     for n in names:

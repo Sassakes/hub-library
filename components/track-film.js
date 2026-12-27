@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /**
  * L'aperçu d'un film : il signe chaque parcours de l'accueil et annonce la leçon
  * suivante. Il joue sans le son quand il est à l'écran. Avec `scope`, passer sur une
- * leçon de ce bloc montre la sienne. `name` : le fichier de l'aperçu, sans son extension. Mis en pause une fois, tous le restent. Mouvement
+ * leçon de ce bloc montre la sienne (`.on` dit laquelle). `name` : le fichier de l'aperçu, sans son extension. Mis en pause une fois, tous le restent. Mouvement
  * réduit ou données limitées : les images seules, qui suivent quand même.
  */
 let still = null;
@@ -65,6 +65,8 @@ export default function TrackFilm({ name, href, scope, t }) {
       if (!row) return;
       wait = setTimeout(
         () => {
+          for (const r of area.querySelectorAll("[data-film].on")) r.classList.remove("on");
+          row.classList.add("on");
           if (link) link.href = row.href;
           show(row.dataset.film);
         },

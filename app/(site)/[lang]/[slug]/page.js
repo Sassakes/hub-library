@@ -38,7 +38,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
 
   const crumbs = [
     { name: t.crumbHome, href: `/${lang}` },
-    ...(track ? [{ name: track.name || t.other, href: `/${lang}#${track.key}` }] : []),
+    ...(track ? [{ name: track.name || t.other, href: track.href }] : []),
     { name: lesson.title, href: lesson.href },
   ];
   const meta = [
@@ -61,7 +61,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
   );
 
   return (
-    <Shell lang={lang} path={lesson.path} here={isGlossary ? "glossary" : undefined} tracks={tracks}>
+    <Shell lang={lang} path={lesson.path} here={isGlossary ? "glossary" : "track"} tracks={tracks}>
       {!lesson.hidden && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lessonLd({ lang, lesson, crumbs, film })) }} />}
       <div className="read" aria-hidden="true" />
 
@@ -156,7 +156,7 @@ export default async function LessonPage({ params: { lang, slug } }) {
           ) : null}
           <nav className="fin-nav" aria-label={t.allLessons}>
             {prev && <a href={prev.href}>{t.prevLesson}</a>}
-            <a href={`/${lang}#${track?.key || "lessons"}`}>{t.allLessons}</a>
+            <a href={track?.href || `/${lang}#lessons`}>{t.allLessons}</a>
             {track && <a href={track.live}>{t.liveTrack}</a>}
           </nav>
         </div>

@@ -75,7 +75,7 @@ export default function Nav({ lang, paths, t, appUrl, here }) {
   }, [open, close]);
 
   const links = [
-    { key: "home", label: t.navLessons, href: `/${lang}#lessons` },
+    { key: "track", label: t.navLessons, href: `/${lang}#lessons` },
     { key: "glossary", label: t.navGlossary, href: `/${lang}/glossary` },
     { key: "tools", label: t.navTools, href: `/${lang}#tools` },
   ];
@@ -104,7 +104,7 @@ export default function Nav({ lang, paths, t, appUrl, here }) {
         </a>
         <nav className="nav-links" aria-label={t.navMain}>
           {links.map((l) => (
-            <a key={l.key} href={l.href} aria-current={here === l.key ? "page" : undefined}>
+            <a key={l.key} href={l.href} aria-current={here === l.key ? (l.key === "track" ? "true" : "page") : undefined}>
               {l.label}
             </a>
           ))}

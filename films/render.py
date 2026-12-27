@@ -33,4 +33,6 @@ for f in a.fmt:
         studio.still(s, s.poster, base + ".webp", 1, 84)
         if f == "w":
             small.small(base[:-2])
+        if f == "h":
+            small.share(base[:-2])
         print(json.dumps(dict(scene=a.scene, fmt=f, s=round(time.time() - t0), av1=os.path.getsize(base + ".av1.mp4") // 1024, h264=os.path.getsize(base + ".mp4") // 1024)))
