@@ -54,17 +54,17 @@ function Row({ lesson, t, lang }) {
   );
 }
 
-/** Le parcours du moment, en grand : ses étapes à gauche, son film à droite. Passer sur une étape montre le sien. */
-function Feature({ track, t, lang, film }) {
+/** Un parcours mis en avant : ses étapes d'un côté, son film de l'autre. Passer sur une étape montre le sien. */
+function Feature({ track, t, lang, film, flip }) {
   const stages = track.stages.map((s) => ({ ...s, lesson: track.lessons.find((l) => l.slug === s.from) })).filter((s) => s.lesson);
   if (!stages.length) return null;
   const [first] = track.lessons;
   return (
-    <section className="wrap feat" aria-labelledby="feat">
+    <section className={flip ? "wrap feat flip" : "wrap feat"} aria-labelledby={`feat-${track.key}`}>
       <div className="feat-in">
         <div className="feat-t">
-          <h2 id="feat">{track.name}</h2>
-          <p>{t.feature.text}</p>
+          <h2 id={`feat-${track.key}`}>{track.name}</h2>
+          <p>{t.feature.text[track.key] || track.text}</p>
           <ol>
             {stages.map((s) => (
               <li key={s.from}>
@@ -97,7 +97,7 @@ export default async function Home({ params: { lang } }) {
   const { tracks, lessons, scripts, links } = lib;
   const first = lessons[0];
   const film = { play: t.play, pause: t.pause };
-  const feature = tracks.find((x) => x.feature);
+  const features = tracks.filter((x) => x.feature);
   const fmt = (n) => fmtNumber(n, lang).replace("-", "\u2212");
 
   const readings = ["flow", "footprint", "ict", "gamma"].map((key) => {
@@ -144,7 +144,9 @@ export default async function Home({ params: { lang } }) {
         </div>
       </section>
 
-      {feature && <Feature track={feature} t={t} lang={lang} film={film} />}
+      {features.map((x, i) => (
+        <Feature key={x.key} track={x} t={t} lang={lang} film={film} flip={i % 2 === 1} />
+      ))}
 
       <section className="wrap tracks" id="lessons">
         <div className="head">

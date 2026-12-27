@@ -12,6 +12,7 @@ import { frenchSpaces, tie, typeQuotes, typo } from "../lib/typo.js";
 import { GLOSSARY, LEXICON } from "../lib/glossary.js";
 import { CANDLES, CELLS, LEVELS, SWEEP } from "../lib/readings-data.js";
 import { CONTENT_DATE, REVISED, WRITTEN, withContent } from "../lib/content.js";
+import { SETUPS_LESSONS } from "../lib/setups.js";
 import { FIGURES } from "../lib/figures/index.js";
 import { DESK_QUIZ, SHOTS } from "../lib/desk-quiz.js";
 import { FILMS, LESSON_FILM, filmFile, filmHtml, filmNamed, filmOf } from "../lib/films.js";
@@ -287,8 +288,8 @@ const DRAWN = Object.entries(FILMS).filter(([, f]) => !f.app);
 const FILMED = Object.entries(FILMS).filter(([, f]) => f.app);
 
 test("chaque leçon a son film : mêmes instants que la scène, une phrase par étape, neuf fichiers", () => {
-  // le glossaire, le mémo et l'atlas s'en passent ; la salle d'entraînement a les siens
-  const none = new Set(["gb-time-lexique", "desk-routine", "desk-entrainement", "desk-atlas"]);
+  // le glossaire, les mémos et l'atlas s'en passent ; les salles d'entraînement ont les leurs
+  const none = new Set(["gb-time-lexique", "desk-routine", "desk-entrainement", "desk-atlas", "setups-entrainement", "setups-fiches"]);
   for (const slug of MODULES) assert.equal(Boolean(filmOf(slug, "fr")), !none.has(slug), `${slug} : film`);
   // un film ouvre une leçon, ou vit dans un chapitre ; aucun n'attend
   const inside = MODULES.flatMap((slug) => [...source(slug).matchAll(/data-film="([^"]+)"/g)].map((x) => ({ slug, name: x[1] })));
@@ -340,9 +341,9 @@ test("les films tournés dans l'app : les mêmes repères dans les quatre langue
   }
 });
 
-test("la salle d'entraînement : une seule bonne réponse, expliquée, et la leçon où la revoir", () => {
-  const asked = [...source("desk-entrainement").matchAll(/data-quiz="([^"]+)"/g)].map((x) => x[1]);
-  assert.deepEqual([...asked].sort(), Object.keys(DESK_QUIZ).sort());
+test("les salles d'entraînement : une seule bonne réponse, expliquée, et la leçon où la revoir", () => {
+  const rooms = ["desk-entrainement", "setups-entrainement"].map((slug) => [slug, [...source(slug).matchAll(/data-quiz="([^"]+)"/g)].map((x) => x[1])]);
+  assert.deepEqual(rooms.flatMap(([, asked]) => asked).sort(), Object.keys(DESK_QUIZ).sort());
   // la bonne réponse change de place : on ne peut pas la deviner
   const at = Object.values(DESK_QUIZ).map((q) => q.a.findIndex((a) => a.ok));
   assert.ok(new Set(at).size === 3 && Math.max(...[0, 1, 2].map((i) => at.filter((x) => x === i).length)) <= at.length / 2, `places ${at}`);
@@ -353,12 +354,32 @@ test("la salle d'entraînement : une seule bonne réponse, expliquée, et la le�
     for (const l of LANGS) for (const x of [q.ctx, q.q, q.why, ...q.a.map((a) => a.t)]) assert.ok(x[l]?.length > 10, `${name} ${l}`);
     for (const l of ["fr", "en"]) for (const s of ["w", "t"]) for (const e of ["mp4", "webp"]) assert.ok(statSync(`public/films/desk/${name}-${s}-${l}.${e}`).size > 8000, `${name}-${s}-${l}.${e}`);
   }
-  for (const l of LANGS) {
-    const { body } = lessonIn("desk-entrainement", l);
-    assert.equal(body.match(/data-quiz-mount=/g).length, asked.length, l);
-    assert.equal(body.match(/ data-ok=""/g).length, asked.length, l);
-    assert.equal(JSON.parse(body.match(/class="qz-score" data-say="([^"]+)"/)[1].replace(/&quot;/g, '"')).length, asked.length + 1, l);
+  for (const [slug, asked] of rooms)
+    for (const l of LANGS) {
+      const { body } = lessonIn(slug, l);
+      assert.equal(body.match(/data-quiz-mount=/g).length, asked.length, `${slug} ${l}`);
+      assert.equal(body.match(/ data-ok=""/g).length, asked.length, `${slug} ${l}`);
+      assert.equal(JSON.parse(body.match(/class="qz-score" data-say="([^"]+)"/)[1].replace(/&quot;/g, '"')).length, asked.length + 1, `${slug} ${l}`);
+    }
+});
+
+test("une leçon mène aux setups qui s'en servent, et la fiche les réunit tous", () => {
+  const aimed = new Set();
+  for (const slug of MODULES) {
+    const to = [...source(slug).matchAll(/<a data-to="([^"]+)" data-title>/g)].map((x) => x[1]);
+    if (!to.length) continue;
+    to.forEach((s) => aimed.add(s));
+    assert.ok(!to.includes(slug), `${slug} : renvoi vers elle-même`);
+    for (const l of LANGS) {
+      const { body } = lessonIn(slug, l);
+      for (const s of to) assert.ok(body.includes(`href="/${l}/${pathOf(s)}"><b>`), `${slug} ${l} → ${s}`);
+      assert.doesNotMatch(body, /data-title|<a [^>]*><b><\/b>/, `${slug} ${l} : un titre manque`);
+    }
   }
+  // chaque leçon du parcours est le but d'une autre ; chaque setup a sa ligne sur la fiche
+  assert.deepEqual(Object.keys(SETUPS_LESSONS).filter((s) => !aimed.has(s)), []);
+  const card = source("setups-fiches");
+  for (const s of Object.keys(SETUPS_LESSONS)) if (/^setup-|^gamma-(?!grille|confluence)/.test(s)) assert.ok(card.includes(`data-to="${s}"`), `fiche : ${s}`);
 });
 
 test("les photos de l'app existent, à la taille annoncée", () => {
@@ -382,7 +403,7 @@ test("l'atlas : une image par signe, en français et en anglais, aucune oubliée
     const b = readFileSync(`public/desk/atlas/${f}`);
     assert.deepEqual([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], [640, 400], f);
   }
-  assert.equal(used.length, 38); // « trente-huit » est écrit en toutes lettres dans quatre langues
+  assert.equal(used.length, 48); // « quarante-huit » est écrit en toutes lettres dans quatre langues
   for (const l of ["fr", "en"]) assert.ok(statSync(`public/desk/atlas/og-${l}.jpg`).size > 8000, `image de partage ${l}`);
   for (const l of LANGS) {
     const { body, signs } = lessonIn("desk-atlas", l);
