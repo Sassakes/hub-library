@@ -20,8 +20,10 @@ OUT=/tmp/planche.png python3 sheet.py carnet 1 4 8 11   # relire
 python3 render.py carnet                                 # rendre : ~3 min par format sur deux cœurs
 ```
 
-Deux cadrages par film : `w` (1600 × 900) et `t` (1080 × 1350, téléphone). Rien n'y est écrit dans une langue : les
-phrases sont à côté, dans `lib/films.js`, en quatre langues.
+Deux cadrages par film : `w` (1600 × 900) et `t` (1080 × 1350, téléphone). Le film de l'accueil a les siens, posés à côté du
+titre : `h` (1440 × 1080) et `m` (1080 × 1080), rendus par `python3 render.py accueil --fmt h m`. Il n'appartient à aucune
+leçon (`OPENING` dans `lib/films.js`). Rien n'est écrit dans l'image dans une langue ou une autre : les phrases sont à
+côté, dans `lib/films.js`, en quatre langues.
 
 ## Ajouter ou corriger un film
 

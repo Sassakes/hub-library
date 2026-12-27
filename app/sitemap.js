@@ -13,7 +13,8 @@ export default async function sitemap() {
   const lib = await getLibrary("en");
   const all = [...lib.lessons, ...lib.references];
   const last = Math.max(0, ...all.map((l) => l.updated || 0));
-  const pages = [{ path: "", updated: last }, ...all];
+  const tracks = lib.tracks.map((t) => ({ path: `tracks/${t.key}`, updated: Math.max(0, ...t.lessons.map((l) => l.updated || 0)) }));
+  const pages = [{ path: "", updated: last }, ...tracks, ...all];
   return pages.flatMap((p) => {
     const urls = abs(pathsFor(p.path));
     return LANGS.map((l) => ({

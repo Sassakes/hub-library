@@ -17,8 +17,8 @@ export default function NotFound() {
       </a>
       <h1>{t.notFoundTitle}</h1>
       <p>{t.notFoundText}</p>
-      <a className="btn light" href={`/${l}`}>
-        {t.allLessons}
+      <a className="btn light" href={`/${l}#lessons`}>
+        {t.choose}
       </a>
     </main>
   );

@@ -19,6 +19,8 @@ export function middleware(req) {
     // /fr/01-les-greeks (le nom du fichier) → /fr/option-greeks
     const own = parts[1] && pathOf(parts[1]);
     if (parts.length === 2 && own !== parts[1]) return go(`/${parts[0]}/${own}`, 308);
+    // /fr/tracks, sans dire lequel : la liste est sur l'accueil.
+    if (parts.length === 2 && parts[1] === "tracks") return go(`/${parts[0]}#lessons`, 307);
     return NextResponse.next();
   }
 
@@ -28,7 +30,7 @@ export function middleware(req) {
   if (parts[0] === "view") return go(`/${lang}${parts[1] ? `/${pathOf(parts[1])}` : ""}`, 307);
   if (!parts.length) {
     const cat = searchParams.get("cat");
-    return go(`/${lang}${cat && TRACKS[cat] ? `#${TRACKS[cat].key}` : ""}`, 307);
+    return go(`/${lang}${cat && TRACKS[cat] ? `/tracks/${TRACKS[cat].key}` : ""}`, 307);
   }
   // Une adresse sans langue (/order-flow) : la même, dans la bonne.
   return go(`/${lang}/${parts.map((p) => (parts.length === 1 ? pathOf(slugOf(p)) : p)).join("/")}`, 307);

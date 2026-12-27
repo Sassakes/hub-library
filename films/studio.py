@@ -400,6 +400,7 @@ class Scene:
     """À hériter. `dur` secondes, `fade` de fondu pour refermer la boucle, `poster` l'instant de l'image fixe."""
 
     dur, fade, poster, name = 10.0, 0.7, 4.0, ""
+    void = None  # le fond de la page, quand le film s'y pose sans cadre
 
     def __init__(self, fmt):
         self.fmt = fmt
@@ -426,6 +427,8 @@ def looped(scene, stage, t, sub):
     if k > 0:
         first = render_frame(scene, stage, t - scene.dur, sub)
         img = cv2.addWeighted(img, 1 - smooth(k), first, smooth(k), 0)
+    if scene.void:
+        img = cv2.max(img, (*scene.void, 0))
     return img
 
 
