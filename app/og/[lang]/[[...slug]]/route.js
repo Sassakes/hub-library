@@ -3,11 +3,13 @@ import { getLesson, getLibrary } from "@/lib/library";
 import { dict } from "@/lib/i18n-dict";
 import { filmFile } from "@/lib/films";
 
-// Les leçons sans film à elles : l'atlas montre ses signes, la salle d'entraînement et le mémo une image du parcours.
+// Les leçons sans film à elles : l'atlas montre ses signes, les salles d'entraînement et les mémos une image du parcours.
 const STILL = {
   "desk-atlas": (lang) => `/desk/atlas/og-${lang === "fr" ? "fr" : "en"}`,
   "desk-entrainement": (lang) => filmFile("absorption", "og", lang),
   "desk-routine": (lang) => filmFile("seance_entiere", "og", lang),
+  "setups-entrainement": (lang) => filmFile("valeur", "og", lang),
+  "setups-fiches": (lang) => filmFile("journee", "og", lang),
 };
 
 // L'image de partage : /og/fr pour l'accueil, /og/fr/order-flow pour une leçon.

@@ -1,6 +1,6 @@
 # The Hub
 
-Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Quarante-quatre leçons,
+Le site d'apprentissage de GexDash : [thehub.gexdash.app](https://thehub.gexdash.app). Soixante-quatre leçons,
 presque toutes avec leur film, et un glossaire, en français, anglais, espagnol et allemand.
 
 Next.js 14 (App Router), JavaScript, Vercel Blob (l'ordre des leçons et les modules envoyés), Redis Upstash (un compteur).
@@ -29,7 +29,8 @@ fichier envoyé.
 | `lib/films.js`, `films/` | les films : leurs étapes et leurs phrases, puis les sources qui les dessinent |
 | `lib/film-player.js` | le lecteur, en tête de leçon et dans les chapitres |
 | `lib/desk.js`, `lib/desk-films.js` | le parcours « Le desk order flow » : ses leçons, ses étapes, ses films tournés dans l'app |
-| `lib/desk-quiz.js`, `lib/quiz-player.js` | la salle d'entraînement : huit situations filmées, à trancher, et les photos de l'app |
+| `lib/setups.js`, `lib/setup-films.js` | le parcours « Setups order flow » : lire la tape, six setups d'order flow, six croisements avec le gamma, et leurs films |
+| `lib/desk-quiz.js`, `lib/setup-quiz.js`, `lib/quiz-player.js` | les deux salles d'entraînement : huit situations filmées chacune, à trancher, et les photos de l'app |
 | `components/track-film.js` | l'aperçu de chaque parcours, sur l'accueil, et de la leçon suivante |
 | `lib/og.js` | l'image de partage : une image du film à droite, le titre à gauche |
 | `lib/glossary.js` | les sigles, leur définition, et la fiche du glossaire qui les développe |

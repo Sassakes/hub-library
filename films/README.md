@@ -33,12 +33,12 @@ phrases sont à côté, dans `lib/films.js`, en quatre langues.
 
 ## Les films tournés dans l'app
 
-Le parcours « Le desk order flow » ne dessine rien : c'est GexDash, la vraie app, filmée sur deux séances écrites pour
-la leçon. Ses étiquettes (« Vendeurs absorbés », « IMB », les icebergs) sont celles que l'app a posées elle-même.
+Les parcours « Le desk order flow » et « Setups order flow » ne dessinent rien : c'est GexDash, la vraie app, filmée sur
+cinq séances écrites pour les leçons. Ses étiquettes (« Vendeurs absorbés », « IMB », les icebergs) sont celles que l'app a posées elle-même.
 
 - Fichiers : `public/films/desk/<nom>-<w|t>-<fr|en>.mp4` et `.webp`, l'aperçu `<nom>-s-…`, l'image de partage
   `<nom>-og-….jpg`. L'interface est en français pour les lecteurs français, en anglais pour les trois autres langues.
-- Leurs phrases sont dans `lib/desk-films.js`. Un chiffre en tête (« 2 · Footprint ») renvoie au repère numéroté dans
+- Leurs phrases sont dans `lib/desk-films.js` et `lib/setup-films.js`. Un chiffre en tête (« 2 · Footprint ») renvoie au repère numéroté dans
   l'image : `npm test` vérifie qu'il est le même dans les quatre langues.
 - H.264 seulement, que tous les navigateurs savent lire.
 - Les signes de l'atlas (`public/desk/atlas`, 640 × 400) sont découpés dans les mêmes prises.
